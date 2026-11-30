@@ -3,7 +3,7 @@ title: "SHACL 1.2 User Interfaces"
 source: https://w3c.github.io/data-shapes/shacl12-ui/
 family: shacl
 version: "1.2"
-fetched: 2026-11-23
+fetched: 2026-11-30
 ---
 
 # SHACL 1.2 User Interfaces
@@ -30,99 +30,102 @@ fetched: 2026-11-23
   - 4.2 Node UI Component
   - 4.3 Property UI Component
   - 4.4 Global Configuration
+  - 4.5 Messages
+    - 4.5.1 Declaring Alerts
+    - 4.5.2 Message Anchoring
+    - 4.5.3 Message Severity
 - 5 Scoring System
   - 5.1 Introduction
   - 5.2 Score Conventions
-  - 5.3 Scoring Graph Preparation
-  - 5.4 Validation Function
-  - 5.5 Matcher Function
-  - 5.6 Score Function
-    - 5.6.1 Processing
-  - 5.7 Accept Function
-  - 5.8 Widget Selection
-  - 5.9 Widget Matcher Validation
-- 6 Widgets
-  - 6.1 Editors
-  - 6.2 Viewers
-- 7 Core Constraints
-- 8 Property Paths
-  - 8.1 View Mode
-    - 8.1.1 Predicate and Inverse Paths
-    - 8.1.2 Complex Paths
-  - 8.2 Edit Mode
-    - 8.2.1 Predicate and Inverse Paths
-    - 8.2.2 Alternative Paths
-    - 8.2.3 Other Complex Paths
-- 9 Label and Language Resolution
-  - 9.1 Language Resolution
-  - 9.2 Label Resolution
-    - 9.2.1 Label Property Resolution
-    - 9.2.2 Property Labels
-    - 9.2.3 Value Node Labels
-    - 9.2.4 Local Name Resolution
-- 10 Patterns
-  - 10.1 Root Shapes and Entry-Point Forms
-  - 10.2 Conditional Shape Selection
-  - 10.3 Enumerations, Select Lists, and Autocomplete
-    - 10.3.1 Fetching values from named graphs
-  - 10.4 Grouping, Ordering, and Layout Hints
-  - 10.5 Role-Based Shapes
-  - 10.6 Default Namespace and Local Name Generation
-  - 10.7 Form Messages and Error Handling
-    - 10.7.1 Displaying Validation Results
-- 11 Search Query
-  - 11.1 shui:searchQuery
-  - 11.2 Validation of Search Query Results
-- 12 Suggested Values
-  - 12.1 shui:suggestedValues
-- 13 Built-in Widgets
-  - 13.1 Editors
-    - 13.1.1 shui:AutoCompleteEditor
-    - 13.1.2 shui:BlankNodeEditor
-    - 13.1.3 shui:BooleanEditor
-    - 13.1.4 shui:DatePickerEditor
-    - 13.1.5 shui:DateTimePickerEditor
-    - 13.1.6 shui:DetailsEditor
-    - 13.1.7 shui:EnumSelectEditor
-    - 13.1.8 shui:InstancesSelectEditor
-    - 13.1.9 shui:IRIEditor
-    - 13.1.10 shui:NumberFieldEditor
-    - 13.1.11 shui:RichTextEditor
-    - 13.1.12 shui:SubClassEditor
-    - 13.1.13 shui:TextAreaEditor
-    - 13.1.14 shui:TextAreaWithLangEditor
-    - 13.1.15 shui:TextFieldEditor
-    - 13.1.16 shui:TextFieldWithLangEditor
-  - 13.2 Viewers
-    - 13.2.1 shui:BlankNodeViewer
-    - 13.2.2 shui:DetailsViewer
-    - 13.2.3 shui:HTMLViewer
-    - 13.2.4 shui:HyperlinkViewer
-    - 13.2.5 shui:ImageViewer
-    - 13.2.6 shui:IRIViewer
-    - 13.2.7 shui:LabelViewer
-    - 13.2.8 shui:LangStringViewer
-    - 13.2.9 shui:LiteralViewer
-    - 13.2.10 shui:ValueTableViewer
-- 14 Property Roles
-  - 14.1 Direct Role Annotation
-  - 14.2 Qualified Role Annotation
-  - 14.3 Built-in Property Roles
-    - 14.3.1 shui:LabelRole
-    - 14.3.2 shui:DepictionRole
-    - 14.3.3 shui:ClassificationRole
-    - 14.3.4 shui:DescriptionRole
-    - 14.3.5 shui:IconRole
-  - 14.4 Definitions
-    - 14.4.1 shui:PropertyRole Class
-    - 14.4.2 shui:propertyRole Property
-- 15 Registries
-  - 15.1 Community Widget Registry
-- 16 Summary of Syntax Rules from this Specification
-- 17 Security Considerations
-- 18 Privacy Considerations
-- 19 Internationalization Considerations
-- 20 Summary of SHACL Core Syntax to SHACL UI Index
+  - 5.3 Validation Function
+  - 5.4 Matcher Function
+  - 5.5 Score Function
+    - 5.5.1 Processing
+  - 5.6 Accept Function
+  - 5.7 Widget Matcher Validation
+- 6 Widget Selection
+- 7 Widgets
+  - 7.1 Editors
+  - 7.2 Viewers
+- 8 Core Constraints
+- 9 Property Paths
+  - 9.1 View Mode
+    - 9.1.1 Predicate and Inverse Paths
+    - 9.1.2 Complex Paths
+  - 9.2 Edit Mode
+    - 9.2.1 Predicate and Inverse Paths
+    - 9.2.2 Alternative Paths
+    - 9.2.3 Other Complex Paths
+- 10 Label and Language Resolution
+  - 10.1 Language Resolution
+  - 10.2 Label Resolution
+    - 10.2.1 Label Property Resolution
+    - 10.2.2 Property Labels
+    - 10.2.3 Value Node Labels
+    - 10.2.4 Local Name Resolution
+- 11 Patterns
+  - 11.1 Root Shapes and Entry-Point Forms
+  - 11.2 Conditional Shape Selection
+  - 11.3 Enumerations, Select Lists, and Autocomplete
+    - 11.3.1 Fetching values from named graphs
+  - 11.4 Grouping, Ordering, and Layout Hints
+  - 11.5 Hiding Shapes and Property Groups
+  - 11.6 Role-Based Shapes
+  - 11.7 Default Namespace and Local Name Generation
+  - 11.8 Form Messages and Error Handling
+- 12 Search Query
+  - 12.1 shui:searchQuery
+  - 12.2 Validation of Search Query Results
+- 13 Suggested Values
+  - 13.1 shui:suggestedValues
+- 14 Built-in Widgets
+  - 14.1 Editors
+    - 14.1.1 shui:AutoCompleteEditor
+    - 14.1.2 shui:BlankNodeEditor
+    - 14.1.3 shui:BooleanEditor
+    - 14.1.4 shui:DatePickerEditor
+    - 14.1.5 shui:DateTimePickerEditor
+    - 14.1.6 shui:DetailsEditor
+    - 14.1.7 shui:EnumSelectEditor
+    - 14.1.8 shui:InstancesSelectEditor
+    - 14.1.9 shui:IRIEditor
+    - 14.1.10 shui:NumberFieldEditor
+    - 14.1.11 shui:RichTextEditor
+    - 14.1.12 shui:SubClassEditor
+    - 14.1.13 shui:TextAreaEditor
+    - 14.1.14 shui:TextAreaWithLangEditor
+    - 14.1.15 shui:TextFieldEditor
+    - 14.1.16 shui:TextFieldWithLangEditor
+  - 14.2 Viewers
+    - 14.2.1 shui:BlankNodeViewer
+    - 14.2.2 shui:DetailsViewer
+    - 14.2.3 shui:HTMLViewer
+    - 14.2.4 shui:HyperlinkViewer
+    - 14.2.5 shui:ImageViewer
+    - 14.2.6 shui:IRIViewer
+    - 14.2.7 shui:LabelViewer
+    - 14.2.8 shui:LangStringViewer
+    - 14.2.9 shui:LiteralViewer
+    - 14.2.10 shui:ValueTableViewer
+- 15 Property Roles
+  - 15.1 Direct Role Annotation
+  - 15.2 Qualified Role Annotation
+  - 15.3 Built-in Property Roles
+    - 15.3.1 shui:LabelRole
+    - 15.3.2 shui:DepictionRole
+    - 15.3.3 shui:ClassificationRole
+    - 15.3.4 shui:DescriptionRole
+    - 15.3.5 shui:IconRole
+  - 15.4 Definitions
+    - 15.4.1 shui:PropertyRole Class
+    - 15.4.2 shui:propertyRole Property
+- 16 Registries
+  - 16.1 Community Widget Registry
+- 17 Summary of Syntax Rules from this Specification
+- 18 Security Considerations
+- 19 Privacy Considerations
+- 20 Internationalization Considerations
+- 21 Summary of SHACL Core Syntax to SHACL UI Index
 
 ---
 
@@ -233,7 +236,7 @@ sources:
 technical terms for SHACL and RDF, the latter from
 [rdf12-concepts]
 
-The SHACL & RDF terms include: *[binding](https://www.w3.org/TR/shacl/#dfn-binding)* , *[blank node](https://www.w3.org/TR/shacl/#dfn-blank-node)* , *[conformance](https://www.w3.org/TR/shacl/#dfn-conforms)* , *[constraint](https://www.w3.org/TR/shacl/#dfn-constraint)* , *[constraint component](https://www.w3.org/TR/shacl/#dfn-constraint-component)* , *[data graph](https://www.w3.org/TR/shacl/#dfn-data-graph)* , *[datatype](https://www.w3.org/TR/shacl/#dfn-datatype)* , *[failure](https://www.w3.org/TR/shacl/#dfn-failure)* , *[focus node](https://www.w3.org/TR/shacl/#dfn-focus-node)* , *[RDF graph](https://www.w3.org/TR/shacl/#dfn-rdf-graph)* , *[ill-formed](https://www.w3.org/TR/shacl/#dfn-ill-formed)* , *[IRI](https://www.w3.org/TR/shacl/#dfn-iri)* , *[literal](https://www.w3.org/TR/shacl/#dfn-literal)* , *[local name](https://www.w3.org/TR/shacl/#dfn-local-name)* , *[member](https://www.w3.org/TR/shacl/#dfn-members)* , *[node](https://www.w3.org/TR/shacl/#dfn-node)* , *[node shape](https://www.w3.org/TR/shacl/#dfn-node-shape)* , *[object](https://www.w3.org/TR/shacl/#dfn-object)* , *[parameter](https://www.w3.org/TR/shacl/#dfn-parameters)* , *[pre-binding](https://www.w3.org/TR/shacl/#pre-binding)* , *[predicate](https://www.w3.org/TR/shacl/#dfn-predicate)* , *[property path](https://www.w3.org/TR/shacl/#dfn-shacl-property-path)* , *[property shape](https://www.w3.org/TR/shacl/#dfn-property-shape)* , *[RDF term](https://www.w3.org/TR/shacl/#dfn-rdf-term)* , *[SHACL instance](https://www.w3.org/TR/shacl/#dfn-shacl-instance)* , *[SHACL list](https://www.w3.org/TR/shacl/#dfn-shacl-list)* , *[SHACL subclass](https://www.w3.org/TR/shacl/#dfn-shacl-subclass)* , *[shape](https://www.w3.org/TR/shacl/#dfn-shape)* , *[shapes graph](https://www.w3.org/TR/shacl/#dfn-shapes-graph)* , *[solution](https://www.w3.org/TR/shacl/#dfn-solution)* , *[subject](https://www.w3.org/TR/shacl/#dfn-subject)* , *[target](https://www.w3.org/TR/shacl/#dfn-target)* , *[triple](https://www.w3.org/TR/shacl/#dfn-rdf-triple)* , *[validation](https://www.w3.org/TR/shacl/#dfn-validation)* , *[validation report](https://www.w3.org/TR/shacl/#dfn-validation-report)* , *[validation result](https://www.w3.org/TR/shacl/#dfn-validation-results)* , *[validator](https://www.w3.org/TR/shacl/#dfn-validators)* , *[value](https://www.w3.org/TR/shacl/#dfn-value)* , *[value node](https://www.w3.org/TR/shacl/#dfn-value-nodes)* , *§4.4 Global Configuration* .
+The SHACL & RDF terms include: *[binding](https://www.w3.org/TR/shacl/#dfn-binding)* , *[blank node](https://www.w3.org/TR/shacl/#dfn-blank-node)* , *[conformance](https://www.w3.org/TR/shacl/#dfn-conforms)* , *[constraint](https://www.w3.org/TR/shacl/#dfn-constraint)* , *[constraint component](https://www.w3.org/TR/shacl/#dfn-constraint-component)* , *[data graph](https://www.w3.org/TR/shacl/#dfn-data-graph)* , *[datatype](https://www.w3.org/TR/shacl/#dfn-datatype)* , *[failure](https://www.w3.org/TR/shacl/#dfn-failure)* , *[focus node](https://www.w3.org/TR/shacl/#dfn-focus-node)* , *[RDF graph](https://www.w3.org/TR/shacl/#dfn-rdf-graph)* , *[ill-formed](https://www.w3.org/TR/shacl/#dfn-ill-formed)* , *[IRI](https://www.w3.org/TR/shacl/#dfn-iri)* , *[literal](https://www.w3.org/TR/shacl/#dfn-literal)* , *[local name](https://www.w3.org/TR/shacl/#dfn-local-name)* , *[member](https://www.w3.org/TR/shacl/#dfn-members)* , *[node](https://www.w3.org/TR/shacl/#dfn-node)* , *[node expression](https://w3c.github.io/data-shapes/shacl12-core/#dfn-node-expression)* , *[node shape](https://www.w3.org/TR/shacl/#dfn-node-shape)* , *[object](https://www.w3.org/TR/shacl/#dfn-object)* , *[output node](https://w3c.github.io/data-shapes/shacl12-core/#dfn-output-nodes)* , *[parameter](https://www.w3.org/TR/shacl/#dfn-parameters)* , *[pre-binding](https://www.w3.org/TR/shacl/#pre-binding)* , *[predicate](https://www.w3.org/TR/shacl/#dfn-predicate)* , *[property path](https://www.w3.org/TR/shacl/#dfn-shacl-property-path)* , *[property shape](https://www.w3.org/TR/shacl/#dfn-property-shape)* , *[RDF term](https://www.w3.org/TR/shacl/#dfn-rdf-term)* , *[SHACL instance](https://www.w3.org/TR/shacl/#dfn-shacl-instance)* , *[SHACL list](https://www.w3.org/TR/shacl/#dfn-shacl-list)* , *[SHACL subclass](https://www.w3.org/TR/shacl/#dfn-shacl-subclass)* , *[shape](https://www.w3.org/TR/shacl/#dfn-shape)* , *[shapes graph](https://www.w3.org/TR/shacl/#dfn-shapes-graph)* , *[solution](https://www.w3.org/TR/shacl/#dfn-solution)* , *[subject](https://www.w3.org/TR/shacl/#dfn-subject)* , *[target](https://www.w3.org/TR/shacl/#dfn-target)* , *[triple](https://www.w3.org/TR/shacl/#dfn-rdf-triple)* , *[validation](https://www.w3.org/TR/shacl/#dfn-validation)* , *[validation report](https://www.w3.org/TR/shacl/#dfn-validation-report)* , *[validation result](https://www.w3.org/TR/shacl/#dfn-validation-results)* , *[validator](https://www.w3.org/TR/shacl/#dfn-validators)* , *[value](https://www.w3.org/TR/shacl/#dfn-value)* , *[value node](https://www.w3.org/TR/shacl/#dfn-value-nodes)* , *§4.4 Global Configuration* .
 
 Language Resolution
 
@@ -420,7 +423,7 @@ Renderer to generate a simple editable form.
 There are a few SHACL UI concepts working together to render this
 form. First, the labels in the form for the resource name and its
 properties use Label Resolution to generate human-readable
-labels. Second, the §5 Scoring System determines the most suitable editor widgets to render, selecting `shui:DatePickerEditor` (§13.1.4) for the birth date field and `shui:TextFieldEditor` (§13.1.15) for
+labels. Second, the §5 Scoring System determines the most suitable editor widgets to render, selecting `shui:DatePickerEditor` (§14.1.4) for the birth date field and `shui:TextFieldEditor` (§14.1.15) for
 the remaining fields.
 
 Here is how the SHACL Renderer applies the SHACL UI concepts in this
@@ -473,8 +476,8 @@ targets the resource affects the result.
 
 With both the data graph and shapes graph provided to the SHACL
 Renderer, the editable form can use shape constraints for input
-validation; see the related §10.7.1 Displaying Validation Results pattern. The renderer also uses `sh:group` and `sh:order` annotations to
-control the form layout, as defined in the related §10.4 Grouping, Ordering, and Layout Hints pattern. In this example, the name-related properties
+validation; see the related §4.5.2 Message Anchoring section. The renderer also uses `sh:group` and `sh:order` annotations to
+control the form layout, as defined in the related §11.4 Grouping, Ordering, and Layout Hints pattern. In this example, the name-related properties
 are grouped into a **Name** section and ordered
 according to their `sh:order` values, while the birth
 date is rendered separately because it does not belong to a group.
@@ -581,7 +584,7 @@ When rendering the form for the resource `ex:TimBL`, a
 property shape for `schema:affiliation` can identify the
 value as an IRI using `sh:nodeKind sh:IRI`. Without an
 explicit details-editor preference, the Scoring System can then render
-the value using a `shui:IRIEditor` (§13.1.9), allowing the
+the value using a `shui:IRIEditor` (§14.1.9), allowing the
 user to reference another resource without displaying its properties.
 However, it can be useful to show the `ex:W3C` resource
 nested in the same view. To do this, we can configure the same
@@ -644,7 +647,7 @@ property shape to prefer the details editor.
 > .
 >
 > This shapes graph now contains a new property shape for `schema:affiliation` with an IRI node kind constraint and
-> a preference for the `shui:DetailsEditor` (§13.1.6) widget.
+> a preference for the `shui:DetailsEditor` (§14.1.6) widget.
 
 With the new property shape, the SHACL Renderer now nests the `ex:W3C` resource in the same form as the `ex:TimBL` resource.
 
@@ -660,7 +663,7 @@ meaningful forms.
 
 We have only briefly touched on cardinality constraints. Other useful
 but more complex topics include logical constraints and using [Dynamic SHACL](https://w3c.github.io/data-shapes/shacl12-node-expr/#dfn-dynamic-shacl) to populate the values for the enum and autocomplete editors.
-You can find these in the §10 Patterns section.
+You can find these in the §11 Patterns section.
 
 ### Rendering Concepts
 
@@ -713,7 +716,7 @@ Parameters:
 | `shui:timeZone`           | The time zone used to construct new terms with datatype `xsd:dateTime`. The value of `shui:timeZone` is of datatype `xsd:string` and SHOULD be an IANA time-zone identifier.                             |
 | `shui:labelPreference`    | The label properties used to determine the labels to display in widgets and labels to represent node values in the widgets. The value of `shui:labelPreference` is a well-formed SHACL list where all members are [SHACL Property Paths](https://w3c.github.io/data-shapes/shacl12-core/#property-paths). The preferred label property is determined according to the order of priority in the list from beginning (highest) to end (lowest). |
 | `shui:readOnlyGraph`      | The graphs that contain read-only triples. The value of `shui:readOnlyGraph` is a well-formed SHACL list where all members are IRIs. Triples contained in a read-only graph cannot be edited, e.g. because they were inferred by a reasoner. A SHACL Renderer MUST respect the read-only state of triples, indicate it accordingly in the user interface and thereby distinguish editable data from read-only data. |
-| `shui:defaultOrder`       | The effective order assumed for property shapes and property groups that do not specify `sh:order`, as defined in §10.4 Grouping, Ordering, and Layout Hints. The value of `shui:defaultOrder` is of datatype `xsd:decimal` or `xsd:integer`, which are the datatypes that `sh:order` permits. Where it is absent, a property shape or property group without `sh:order` has no effective order. |
+| `shui:defaultOrder`       | The effective order assumed for property shapes and property groups that do not specify `sh:order`, as defined in §11.4 Grouping, Ordering, and Layout Hints. The value of `shui:defaultOrder` is of datatype `xsd:decimal` or `xsd:integer`, which are the datatypes that `sh:order` permits. Where it is absent, a property shape or property group without `sh:order` has no effective order. |
 
 > **Example:**
 >
@@ -723,6 +726,170 @@ Parameters:
 > shui:timeZone "Europe/Vienna" ;
 > shui:labelPreference (skos:prefLabel dct:title rdfs:label) ;
 > shui:defaultOrder 0 .
+
+#### Messages
+
+A *message* is a human-readable text with a severity, which a SHACL Renderer presents in
+association with a part of the rendered user interface, called its anchor. Messages originate from validation results, from alerts declared in the shapes graph, or from
+the application itself.
+The text of a message is selected according to §10.1 Language Resolution.
+
+##### Declaring Alerts
+
+An *alert* is a message that is declared in the shapes graph and presented independent of validation.
+A property shape or node shape declares an alert with its values for `shui:alert`.
+The severity of the alert is its value for `shui:alertSeverity`, or `sh:Info` if it has none.
+A value for `sh:severity` does not affect the alert, as it only applies to validation results.
+
+Values of `shui:alert` are literals with datatype `xsd:string`, `rdf:langString`, `rdf:dirLangString`, or `rdf:HTML`.
+A subject has at most one value for `shui:alertSeverity`, which is an IRI.
+
+A subject SHOULD NOT have more than one value for `shui:alert` with the same language tag,
+nor multiple values with datatype `xsd:string`.
+
+The default severity is `sh:Info`, as an alert without a severity is most likely meant to inform.
+Several alerts for one property UI component can be declared with several property shapes with the same property path, as in the example Alerts declared on property shapes.
+Values of datatype `rdf:HTML` are subject to the §18 Security Considerations.
+
+The mockups in the examples of this section and of §4.5.2 Message Anchoring show one possible
+presentation of messages, in which a dashed outline marks the anchor of each message.
+How and where a SHACL Renderer presents messages is up to the implementation.
+> **Example:**
+>
+> ex:PersonShape
+> a sh:NodeShape ;
+> sh:property ex:EmailShape, ex:EmailDeadlineShape .
+>
+> ex:EmailShape
+> a sh:PropertyShape ;
+> sh:path schema:email ;
+> sh:description "The address we use to contact you."@en ;
+> shui:alert "Use your work address where possible."@en, "Gebruik waar mogelijk je werkadres."@nl .
+>
+> ex:EmailDeadlineShape
+> a sh:PropertyShape ;
+> sh:path schema:email ;
+> shui:alert "This field becomes mandatory in 2027."@en, "Dit veld wordt verplicht in 2027."@nl ;
+> shui:alertSeverity sh:Warning .
+>
+> Both property shapes have the same path, so their alerts are presented with the same property UI component,
+> an informative alert and a warning, each in one language.
+> The description is not an alert. A renderer may for example present it as help text with the field.
+>
+> ![Mockup of a form in which the email field shows an informative message and a warning above its value, and its description as help text below it](https://w3c.github.io/data-shapes/shacl12-ui/images/messages/alerts-property-shape.svg)
+> **Example:**
+>
+> ex:PersonShape
+> a sh:NodeShape ;
+> shui:alert "Records in this dataset are reviewed quarterly."@en .
+>
+> The alert is presented with every node UI component derived from `ex:PersonShape`, with severity `sh:Info`.
+>
+> ![Mockup of a form with an informative message at the top of the person](https://w3c.github.io/data-shapes/shacl12-ui/images/messages/alerts-node-shape.svg)
+
+##### Message Anchoring
+
+An alert declared on a property shape is anchored to every rendered property UI component derived from that shape.
+An alert declared on a node shape is anchored to every rendered node UI component derived from that shape.
+An alert is presented whenever its anchor is rendered, unless its severity is not presented according to §4.5.3 Message Severity.
+
+A SHACL Renderer SHOULD anchor a validation result `r` with focus node `f` as follows, using the first step that applies:
+
+1. If `r` has a value `p` for `sh:resultPath`,
+   and at least one rendered property UI component for focus node `f` has a property path such that it and `p` are [equivalent paths](https://w3c.github.io/data-shapes/shacl12-core/#dfn-equivalent-paths),
+   then each such property UI component.
+   If `r` also has a value `v` for `sh:value`, and such a property UI component renders `v` using its own instance of a `shui:SingleViewer` or `shui:SingleEditor`,
+   then the message is anchored to that widget instance instead of the property UI component.
+   If several property UI components match, a SHACL Renderer MAY use `sh:sourceShape` of `r` to select among them.
+2. Otherwise, if at least one node UI component for focus node `f` is rendered,
+   then each such node UI component.
+3. Otherwise, the form.
+
+A SHACL Renderer MAY summarise or filter validation results anchored to the form.
+A SHACL Renderer MAY anchor the values of `sh:detail` of `r` following the same steps.
+
+The message of a validation result has the values of `sh:resultMessage` as its text and the
+value of `sh:resultSeverity` as its severity.
+
+The following examples assume a form for the focus node `ex:alice` with a property UI component for `schema:email`.
+> **Example:**
+>
+> [] a sh:ValidationResult ;
+> sh:focusNode ex:alice ;
+> sh:resultPath schema:email ;
+> sh:value "alice(at)example.org" ;
+> sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+> sh:resultSeverity sh:Violation ;
+> sh:resultMessage "Not a valid email address."@en .
+>
+> The property UI component for `schema:email` renders the value with its own single-valued widget,
+> so the message is anchored to that widget (step 1). If the values were rendered by a `shui:MultiViewer` such as `shui:ValueTableViewer`, there would be no such widget and the message would be anchored to the property UI component.
+>
+> ![Mockup of a form in which the second email value shows a violation directly below its field](https://w3c.github.io/data-shapes/shacl12-ui/images/messages/anchoring-value.svg)
+> **Example:**
+>
+> [] a sh:ValidationResult ;
+> sh:focusNode ex:alice ;
+> sh:resultPath schema:email ;
+> sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+> sh:resultSeverity sh:Violation ;
+> sh:resultMessage "At least one email address is required."@en .
+>
+> The result has a focus node and a path but no value, so the message is anchored to the property UI component for `schema:email` (step 1).
+>
+> ![Mockup of a form in which the email field without values shows a violation](https://w3c.github.io/data-shapes/shacl12-ui/images/messages/anchoring-property.svg)
+> **Example:**
+>
+> [] a sh:ValidationResult ;
+> sh:focusNode ex:alice ;
+> sh:sourceConstraintComponent sh:XoneConstraintComponent ;
+> sh:resultSeverity sh:Warning ;
+> sh:resultMessage "A person must match exactly one of the contact shapes."@en .
+>
+> The result has no path, so the message is anchored to the node UI component for `ex:alice` (step 2).
+> Results of `sh:closed` usually end up here as well, since their path typically does not match any rendered property UI component.
+>
+> ![Mockup of a form in which a warning is shown at the top of the person](https://w3c.github.io/data-shapes/shacl12-ui/images/messages/anchoring-node.svg)
+> **Example:**
+>
+> [] a sh:ValidationResult ;
+> sh:focusNode ex:acme ;
+> sh:resultPath schema:name ;
+> sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+> sh:resultSeverity sh:Violation ;
+> sh:resultMessage "The employer record is missing a name."@en .
+>
+> The focus node `ex:acme` is referenced from the form but not rendered, so the message is anchored to the form (step 3)
+> rather than being dropped. The same applies to blank nodes in a validation report that was produced from a different copy of the data,
+> as they do not match any rendered node.
+>
+> ![Mockup of a form in which a violation about the employer is shown at the top of the form](https://w3c.github.io/data-shapes/shacl12-ui/images/messages/anchoring-form.svg)
+> **Example:**
+>
+> ex:PersonShape
+> a sh:NodeShape ;
+> sh:property [
+> sh:path [ sh:inversePath ex:parent ] ;
+> sh:name "children"@en ;
+> sh:maxCount 10 ;
+> ] .
+>
+> [] a sh:ValidationResult ;
+> sh:focusNode ex:alice ;
+> sh:resultPath [ sh:inversePath ex:parent ] ;
+> sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+> sh:resultSeverity sh:Violation ;
+> sh:resultMessage "At most 10 children can be listed."@en .
+>
+> Since the path of the property shape is a blank node, the `sh:resultPath` is a [deep copy](https://w3c.github.io/data-shapes/shacl12-core/#results-path) of it, i.e. a different blank node.
+> The two are [equivalent paths](https://w3c.github.io/data-shapes/shacl12-core/#dfn-equivalent-paths), so the message is anchored to the
+> property UI component for the inverse path (step 1).
+> Comparing the blank nodes themselves would never find a match.
+
+##### Message Severity
+
+A SHACL Renderer SHOULD present messages with severity `sh:Info`, `sh:Warning` and `sh:Violation`, and SHOULD NOT present messages with severity `sh:Trace` or `sh:Debug` unless requested by the user.
+A SHACL Renderer presents messages with a severity it does not recognise in the same way as messages with severity `sh:Info`.
 
 TODO: Describe the constraint collection/aggregation behaviour here for both Node and Property UI Component.
 
@@ -757,24 +924,21 @@ Two kinds of matcher are defined:
 
 - **`shui:WidgetScore`** — a matcher that additionally carries a
   `shui:score`. When its shapes match, its widget is recorded with that score
-  by the §5.6 Score Function.
-- **`shui:WidgetAcceptMatcher`** — a matcher used by the §5.7 Accept Function to decide whether a
+  by the §5.5 Score Function.
+- **`shui:WidgetAcceptMatcher`** — a matcher used by the §5.6 Accept Function to decide whether a
   widget is applicable at all. A widget without a `shui:WidgetAcceptMatcher` is
   accepted unconditionally.
 
-The §5.6 Score Function is the entry point to the scoring system.
+The §5.5 Score Function is the entry point to the scoring system.
 It combines both kinds of matcher: a widget is returned only if one of its `shui:WidgetScore` instances
 matches and the widget is accepted according to its `shui:WidgetAcceptMatcher` instances.
 
-A widget can also be attached to a shape directly, using `shui:editor` or `shui:viewer`. Such a widget
-takes part in scoring like any other: the scoring graph is expected to contain a `shui:WidgetScore`
-whose `shui:shapesGraphShape` matches shapes that declare the widget in this way. §5.3 Scoring Graph Preparation supplies such a
-`shui:WidgetScore` for declared widgets that have none, so that a widget attached to a shape is never
-silently ignored.
+A shape can also pin a widget with `shui:editor` or `shui:viewer`. How pinned widgets and the scoring system
+together determine the widget for a value node is described in §6 Widget Selection.
 
 #### Score Conventions
 
-A `shui:score` is any `xsd:integer` or `xsd:decimal`. The §5.6 Score Function simply orders widgets by descending score. The absolute value of a score has no meaning of its own.
+A `shui:score` is any `xsd:integer` or `xsd:decimal`. The §5.5 Score Function simply orders widgets by descending score. The absolute value of a score has no meaning of its own.
 
 The built-in widgets nevertheless follow a small set of conventional *bands*, described below, so that the
 relative order of widgets is predictable. Third-party widget authors SHOULD reuse these bands so that their
@@ -783,12 +947,11 @@ uses a score in the same band as, or a higher band than, that built-in.
 
 Scores are compared **globally** across the whole scoring graph, not per widget. Two widgets whose
 matching `shui:WidgetScore` instances carry the same score are ordered lexicographically by the Unicode code point
-values of their `shui:widget` IRIs, as defined in the §5.6 Score Function.
+values of their `shui:widget` IRIs, as defined in the §5.5 Score Function.
 A band is therefore a shared frame of reference, not a guarantee of a unique position.
 
 | Band   | Meaning                                                                                                                                                                                                  |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **40** | The shape explicitly declares this widget with `shui:editor` or `shui:viewer`. This is also the default value of `shui:defaultWidgetScore` used by §5.3 Scoring Graph Preparation for a declared widget that has no `shui:WidgetScore` of its own, so a declared widget always competes at the top of the ladder. |
 | **30** | Native match: the value's datatype or node kind is exactly what the widget is designed for and the widget is the canonical choice for such values — for example an `xsd:string` value for a text field, an `xsd:date` value for a date picker, or a blank node for the blank-node viewer. |
 | **20** | Strong but secondary match: a good fit for the value or shape that is not the single canonical widget for it — for example a text area for an arbitrary string, or a widget selected from the value's datatype where a more specific widget may also apply. |
 | **10** | Shape-constraint match: the shape constrains the datatype or node kind (for example with `sh:datatype` or `sh:nodeKind`) even though the value itself may be absent or not yet of that type.             |
@@ -802,83 +965,9 @@ To declare that a widget is *not* applicable under some condition, give the widg
 `shui:WidgetAcceptMatcher` whose shapes match the applicable case, rather than a `shui:WidgetScore` with a low or
 negative score.
 
-#### Scoring Graph Preparation
-
-A widget can be attached to a shape directly, with `shui:editor` or `shui:viewer`, without the **scoring graph** saying anything about that widget. Scoring graph preparation extends the **scoring graph** with a `shui:WidgetScore` for each such widget, so that it participates in
-the §5.6 Score Function like any other widget.
-
-A scoring graph MUST be prepared by this function before it is passed to the §5.6 Score Function. Without preparation, a widget that is only
-attached to a shape with `shui:editor` or `shui:viewer` is never returned.
-
-Inputs:
-
-- **Shapes graph** — The RDF graph containing the SHACL shapes.
-- **Scoring graph** — The RDF graph containing the `shui:WidgetMatcher` definitions
-  (`shui:WidgetScore` and `shui:WidgetAcceptMatcher`).
-
-Output:
-
-- A **prepared scoring graph** — the **scoring graph** extended with a
-  `shui:WidgetScore` for each explicitly declared widget that has none.
-
-Steps:
-
-1. Initialize the **prepared scoring graph** as a copy of the **scoring graph**.
-2. Let `D` be the value of the global configuration property `shui:defaultWidgetScore`.
-   If no such value is given, let `D` be `40`, which is the score conventionally used by the
-   `shui:WidgetScore` instances of the §13 Built-in Widgets that match an explicitly
-   declared widget.
-3. For each property `P` in `shui:editor` and `shui:viewer`
-   1. Collect the set of IRI values `W` of the property `P` of the shapes in the **shapes graph**. These are the widgets that are explicitly declared on a shape. A value of `P` at a node that is not a shape does not declare a widget and is ignored. A value of `P` that is not an IRI is also ignored: a widget is identified by an IRI, and a non-IRI value
-      such as a blank node cannot be matched reliably with `sh:hasValue` across graphs.
-   2. For each `W`
-      1. If the **scoring graph** contains an instance of `shui:WidgetScore` whose `shui:widget`
-         value is `W`, continue with the next `W`. The **scoring graph** already defines how `W` is scored.
-      2. Otherwise, add an instance of `shui:WidgetScore` to the **prepared scoring graph** with
-         the following:
-         - `W` as `shui:widget`.
-         - `D` as `shui:score`.
-         - As `shui:shapesGraphShape`, a `sh:NodeShape` with a single property shape whose `sh:path` is `P` and whose `sh:hasValue` is `W`.
-4. Return the **prepared scoring graph**.
-
-> **Example:**
->
-> ex:PersonShapeName
-> a sh:PropertyShape ;
-> sh:path ex:name ;
-> shui:editor ex:MyCustomEditor ;
-> .
->
-> The scoring graph says nothing about `ex:MyCustomEditor`, so preparation adds the following `shui:WidgetScore`, which matches exactly those shapes that declare that widget with `shui:editor`:
->
-> [] a shui:WidgetScore ;
-> shui:widget ex:MyCustomEditor ;
-> shui:score 40 ;
-> shui:shapesGraphShape [
-> a sh:NodeShape ;
-> sh:property [
-> sh:path shui:editor ;
-> sh:hasValue ex:MyCustomEditor ;
-> ] ;
-> ] ;
-> .
-
-The global configuration is defined by [PR #900](https://github.com/w3c/data-shapes/pull/900), which is not merged yet.
-Add `shui:defaultWidgetScore` to its property table once it is.
-
-Scoring graph preparation depends only on the **shapes graph** and the **scoring graph**,
-not on a focus node or a shape node. It is therefore the same for every call of the score function over those two
-graphs, and implementations MAY perform it once and reuse the result. Applying it to an already prepared scoring
-graph makes no further changes.
-
-A widget that the **scoring graph** already scores is left untouched, even when the existing
-`shui:WidgetScore` instances do not cover the declared case. A scoring graph that scores a widget is expected to
-also define how that widget is scored when a shape declares it, conventionally with a `shui:WidgetScore` whose
-`shui:shapesGraphShape` tests the `shui:editor` or `shui:viewer` property.
-
 #### Validation Function
 
-The validation function used by the §5.5 Matcher Function to validate the focus node against a list of shape nodes.
+The validation function used by the §5.4 Matcher Function to validate the focus node against a list of shape nodes.
 
 Inputs:
 
@@ -905,13 +994,13 @@ Shape validation errors should not cause the Matcher function to fail.
 
 #### Matcher Function
 
-The matcher function used by the §5.6 Score Function and
-the §5.7 Accept Function to validate whether a widget score
+The matcher function used by the §5.5 Score Function and
+the §5.6 Accept Function to validate whether a widget score
 applies to a given focus node and shape node.
 
 Inputs:
 
-- **Focus node** — The node to validate.
+- **Focus node** — The node to validate. Optional.
 - **Data graph** — The RDF graph containing the focus node.
 - **Shape node** — The SHACL shape IRI.
 - **Shapes graph** — The RDF graph containing the list of SHACL shapes.
@@ -946,13 +1035,12 @@ shape node. It is the entry point to the scoring system: it returns the widgets 
 
 Inputs:
 
-- **Focus node** — The node to validate, may also be `undefined`.
+- **Focus node** — The node to validate. Optional.
 - **Data graph** — The RDF graph containing the focus node.
 - **Shape node** — The SHACL shape IRI.
 - **Shapes graph** — The RDF graph containing the list of SHACL shapes.
 - **Scoring graph** — The RDF graph containing the `shui:WidgetMatcher` definitions
-  (`shui:WidgetScore` and `shui:WidgetAcceptMatcher`). It MUST be a scoring graph that has been prepared
-  according to §5.3 Scoring Graph Preparation.
+  (`shui:WidgetScore` and `shui:WidgetAcceptMatcher`).
 
 Output:
 
@@ -1017,12 +1105,11 @@ The score function MUST raise an error and terminate the algorithm in the follow
 
 #### Accept Function
 
-The accept function used by the §5.6 Score Function to check if a
-widget is applicable.
+The accept function used by the §5.5 Score Function and by §6 Widget Selection to check if a widget is applicable.
 
 Inputs:
 
-- **Focus node** — The node to validate.
+- **Focus node** — The node to validate. Optional.
 - **Data graph** — The RDF graph containing the focus node.
 - **Shape node** — The SHACL shape IRI.
 - **Shapes graph** — The RDF graph containing the list of SHACL shapes.
@@ -1034,23 +1121,19 @@ Steps:
 
 1. Find the `shui:WidgetAcceptMatcher` instance `M` with a matching `shui:widget` value.
 2. If no such instance `M` exists, return `true`.
-3. Call the matcher function with the following:
+3. If no **focus node** is given and `M` has no value for the
+   `shui:shapesGraphShape` property, return `true`.
+4. Call the matcher function with the following:
    - **Focus node** as **focus node**.
    - **Data graph** as **data graph**.
    - **Shape node** as **shape node**.
    - **Shapes graph** as **shapes graph**.
    - `M` as **matcher node**.
    - **Scoring graph** as **scoring graph**.
-4. Return the return value of the matcher function.
+5. Return the return value of the matcher function.
 
-#### Widget Selection
-
-The widget with the highest score SHOULD be selected as the default widget from the Scoring Algorithm results.
-Implementations MAY allow users to switch to any widget included in the results.
-
-Since multiple score entries may reference the same widget,
-a post-processing step SHOULD be performed to normalize the score results (for example,
-by aggregating or de-duplicating entries by widget) before presenting the widget choices to the user.
+A `shui:WidgetAcceptMatcher` rejects a widget for values it can't handle. Without a focus node, for example
+when a new value is entered, only its `shui:shapesGraphShape` is checked.
 
 #### Widget Matcher Validation
 
@@ -1063,6 +1146,27 @@ Widget matchers are malformed if they fail to validate against the [matcher vali
   `shui:WidgetAcceptMatcher` has exactly one `shui:widget` (an IRI), no `shui:score`, and any
   `shui:dataGraphShape` or `shui:shapesGraphShape` it declares references a valid node.
 
+### Widget Selection
+
+A shape can pin a widget with `shui:editor` or `shui:viewer`. A shape has at most one value for `shui:editor`
+and at most one for `shui:viewer`.
+
+If a shape pins a widget, the SHACL Renderer MUST check for each value node whether it implements
+the pinned widget and whether the pinned widget is accepted, using the §5.6 Accept Function. If both hold, the SHACL Renderer MUST
+select the pinned widget for that value node, and no widget score can rank above it.
+
+If the SHACL Renderer doesn't implement the pinned widget, or the pinned widget is not accepted, the SHACL Renderer MUST NOT use it for that value node. The SHACL Renderer SHOULD then select a
+widget with the §5 Scoring System, as if the shape didn't pin a widget. If the SHACL Renderer doesn't fall back to the scoring system, it MUST report that the value can't be shown or
+edited with the pinned widget, to the end user or to the application that uses the SHACL Renderer.
+
+If a shape doesn't pin a widget, the SHACL Renderer MUST select a widget with the scoring system. The
+widget with the highest score SHOULD be selected.
+
+A SHACL Renderer MAY use the scoring system to offer the end user alternative widgets for a value node, including when the pinned widget is selected. The pinned widget remains the selected widget
+until the end user chooses another one. Since multiple score entries may reference the same widget, a
+post-processing step SHOULD be performed to normalize the score results (for example, by aggregating or
+de-duplicating entries by widget) before presenting the widget choices to the end user.
+
 ### Widgets
 
 TODO: consider moving this section under "SHACL UI Concepts".
@@ -1070,19 +1174,19 @@ TODO: consider moving this section under "SHACL UI Concepts".
 #### Editors
 
 The following sub-sections enumerate the currently defined instances of `shui:Editor` from the SHACL UI namespace.
-Property shapes can explicitly specify the preferred editor for its values using `shui:editor`.
-If no such value has been specified, the system should pick a suitable default viewer based on the §5 Scoring System outlined for each widget.
+Property shapes can pin the editor for their values using `shui:editor`.
+If no such value has been specified, the system should pick a suitable default editor based on the §5 Scoring System outlined for each widget, as described in §6 Widget Selection.
 
 #### Viewers
 
 The following sub-sections enumerate the currently defined instances of `shui:Viewer` from the SHACL UI namespace.
-A property shape can have an explicitly specified preferred viewer for its values in `shui:viewer`.
-If no such value has been specified, the system should pick a suitable default viewer based on the §5 Scoring System outlined for each widget.
+Property shapes can pin the viewer for their values using `shui:viewer`.
+If no such value has been specified, the system should pick a suitable default viewer based on the §5 Scoring System outlined for each widget, as described in §6 Widget Selection.
 
 Most viewers render a single RDF value on the screen, typically as a single widget.
 Form editors offer buttons to edit individual values and to add or delete values.
 However, some viewers need to take more complete control over how multiple values of a property at a focus node are rendered.
-The only example of such a viewer in SHACL UI is `shui:ValueTableViewer` (§13.2.10), which displays
+The only example of such a viewer in SHACL UI is `shui:ValueTableViewer` (§14.2.10), which displays
 all values of a property as an HTML table.
 In such cases, the notions of generic add and delete buttons do not apply.
 Such viewers are called *Multi Viewers* and are declared instances of `shui:MultiViewer` instead of `shui:SingleViewer`.
@@ -1465,9 +1569,9 @@ SKOS concepts, node expressions, and implementation-provided query services. It 
 
 Some of the UI meetings have discussed using node expressions, dynamic SHACL, and SPARQL with the SERVICE clause.
 
-Static enumerations based on `sh:in` are rendered by the EnumSelectEditor (§13.1.7),
-while dynamic lookups of class instances are rendered by the AutoCompleteEditor (§13.1.1).
-Non-constraining suggestions can be provided with `shui:suggestedValues` (§12).
+Static enumerations based on `sh:in` are rendered by the EnumSelectEditor (§14.1.7),
+while dynamic lookups of class instances are rendered by the AutoCompleteEditor (§14.1.1).
+Non-constraining suggestions can be provided with `shui:suggestedValues` (§13).
 > **Issue:**
 
 ##### Fetching values from named graphs
@@ -1606,6 +1710,73 @@ The following example illustrates the interpretation of a missing `sh:order` val
 > **Issue:**
 > **Issue:**
 
+#### Hiding Shapes and Property Groups
+
+*This section is normative, except for the part explicitly marked as non-normative below.*
+
+The property `shui:hidden` indicates that a shape or property group is not
+presented to the user. It has no effect on validation. A shape or property group
+can have at most one value for `shui:hidden`. The value is a node expression that must have either `true` or `false` as its only output node.
+
+Let `expr` be the value of `shui:hidden` in a shape or property
+group, and let the focus node be the focus node of the node UI component that is
+being rendered. If `evalExpr(expr, data graph, focus node, {})` produces `true` as its only output node, the shape or property group is called *hidden*. A property shape that has no value for `shui:hidden` is also hidden if its value for `sh:group` is a hidden property group. Likewise, a property group that has no value for `shui:hidden` is also hidden if its value for `shui:parentGroup` is a hidden property group. A value for `shui:hidden` on the property shape or
+property group itself takes precedence over the one of its (parent) property group.
+
+Unless the user explicitly requests to see hidden shapes, a renderer MUST NOT present a hidden shape to the user. A renderer MUST NOT allow the user to edit the values of a hidden shape. This
+applies to a property UI component if any of the property shapes it is generated
+from is hidden, or has a value for `sh:node` that is a hidden node shape.
+
+For a hidden property group, the group itself, such as its heading or surrounding
+container, is not presented. If a property shape of a hidden property group is not hidden because of its own value for `shui:hidden`, such as `shui:hidden false`, it is presented as if it did not specify `sh:group`.
+Likewise, if a nested property group of a hidden property group is not hidden because of its own value for `shui:hidden`, it is presented as if it did not specify `shui:parentGroup`.
+
+*The remainder of this section is non-normative.*
+
+A typical use of `shui:hidden` is a value that must conform to the shapes but that
+users should not see, such as an internal identifier managed by the application.
+> **Example:**
+>
+> ex:PersonShape
+> a sh:NodeShape ;
+> sh:property [
+> sh:path ex:name ;
+> sh:minCount 1 ;
+> ] ;
+> sh:property [
+> sh:path ex:internalId ;
+> sh:minCount 1 ; shui:hidden true ; ] .
+>
+> Only the `ex:name` field is presented, but every person must still have an `ex:internalId`.
+
+Hiding a property group also hides its property shapes. A property shape can still be
+presented by setting `shui:hidden false` on it, for example to show only some fields
+of a group in a compact version of a form.
+> **Example:**
+>
+> ex:AddressGroup
+> a sh:PropertyGroup ;
+> rdfs:label "Address" ; shui:hidden true ; .
+>
+> ex:PersonShape
+> a sh:NodeShape ;
+> sh:property [
+> sh:path ex:street ;
+> sh:group ex:AddressGroup ;
+> ] ;
+> sh:property [
+> sh:path ex:city ;
+> sh:group ex:AddressGroup ; shui:hidden false ; ] .
+>
+> The `Address` group and the `ex:street` field are not presented. The `ex:city` field is presented on its own, outside of any group.
+
+Implementations may offer a way for the user to explicitly request to see hidden shapes, for
+example for debugging.
+
+Because hidden shapes are still validated, a form can fail validation because of a value the
+user cannot see. Renderers are recommended to report such validation results somewhere
+visible, for example at the level of the form.
+
 #### Role-Based Shapes
 
 The section should explain that a single shapes graph may contain shapes used for different purposes, and implementations may need to
@@ -1618,22 +1789,16 @@ We may need a more broader set of patterns documented for creating, updating, an
 
 #### Form Messages and Error Handling
 
-The pattern should describe how renderers may handle and display form errors, including validation errors and submission errors.
+*This section is non-normative.* How a SHACL Renderer anchors validation results and other messages to the rendered user interface, and which severities it presents,
+is defined in §4.5 Messages.
+
+The pattern should describe when and where validation runs, and how renderers may handle submission errors.
 > **Issue:**
-> **Issue:**
-
-##### Displaying Validation Results
-
-This sub-section should address the *"Mapping validation results to the form"* mentioned in [ISSUE 823](https://github.com/w3c/data-shapes/issues/823).
-
-The pattern should describe how renderers may associate `sh:ValidationResult` entries with property UI components or node UI components,
-using `sh:focusNode`, `sh:resultPath`, `sh:value`, `sh:sourceShape`, `sh:resultSeverity`, and `sh:resultMessage`. It should avoid defining when validation
-runs or how an applications prevents malformed submissions.
 
 ### Search Query
 
 This section defines `shui:searchQuery`, an optional property of a property shape that lets shape authors provide a dedicated SPARQL `SELECT` query for retrieving candidate
-value nodes from live, user-provided search input, for example within an AutoCompleteEditor (§13.1.1).
+value nodes from live, user-provided search input, for example within an AutoCompleteEditor (§14.1.1).
 
 #### shui:searchQuery
 
@@ -1652,7 +1817,7 @@ that are evaluated elsewhere, such as inside a `SERVICE` clause.
 | Variable      | Description                                                                                                                                                                                              |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `$searchTerm` | An `xsd:string` literal containing the current search input entered by the end user.                                                                                                                     |
-| `$language`   | An `xsd:string` literal containing the BCP47 language tag identifying the user's current language preference, as determined by the language resolution mechanism (§9.1). Only the first entry of the language preference list is considered. If the language preference list is empty, the value is the empty string `""`. |
+| `$language`   | An `xsd:string` literal containing the BCP47 language tag identifying the user's current language preference, as determined by the language resolution mechanism (§10.1). Only the first entry of the language preference list is considered. If the language preference list is empty, the value is the empty string `""`. |
 
 Implementations MAY substitute additional implementation-specific variables in the same way. Queries MAY
 also provide additional projected bindings.
@@ -1664,10 +1829,10 @@ returned to the user.
 
 A property shape with a `shui:searchQuery` signals that a live search widget is
 appropriate for that property, even without an explicit `shui:editor` statement. Accordingly, the
-presence of `shui:searchQuery` raises the AutoCompleteEditor (§13.1.1)'s
+presence of `shui:searchQuery` raises the AutoCompleteEditor (§14.1.1)'s
 score, as described in its Score rules.
 
-This specification does not define how §14 Property Roles, such as `shui:LabelRole` (§14.3.1), are resolved or auto-injected into the search query. Renderers MAY combine
+This specification does not define how §15 Property Roles, such as `shui:LabelRole` (§15.3.1), are resolved or auto-injected into the search query. Renderers MAY combine
 value filtering and label retrieval in a single query, using the additional bindings beyond the first
 described above, or retrieve them via different mechanisms.
 > **Example:**
@@ -1691,7 +1856,7 @@ described above, or retrieve them via different mechanisms.
 > """ ;
 > ] .
 >
-> As the user types into the AutoCompleteEditor (§13.1.1) rendered for `ex:TaskShape`'s `Assignee` property, the renderer substitutes the typed text for `$searchTerm` and the current language for `$language`, then evaluates `shui:searchQuery` to query a local full-text index of `ex:Person` instances
+> As the user types into the AutoCompleteEditor (§14.1.1) rendered for `ex:TaskShape`'s `Assignee` property, the renderer substitutes the typed text for `$searchTerm` and the current language for `$language`, then evaluates `shui:searchQuery` to query a local full-text index of `ex:Person` instances
 > by their `rdfs:label`, keeping only persons that have a label in the user's language.
 
 A property shape's permissible value nodes can also be computed dynamically using a [select expression](https://w3c.github.io/data-shapes/shacl12-sparql/#SelectExpression) (`sh:select`) inside `sh:in`, possibly including a SPARQL `SERVICE` clause against an external endpoint, as
@@ -1736,7 +1901,7 @@ support Dynamic SHACL uses the `sh:in` select expression as usual.
 > """ ;
 > ] .
 >
-> As the user types into the AutoCompleteEditor (§13.1.1) rendered for `ex:BookShape`'s `Author` property, the renderer substitutes the typed text for `$searchTerm` and the current language for `$language`, then evaluates `shui:searchQuery` to query the Apache Jena Text index via the `SERVICE` clause.
+> As the user types into the AutoCompleteEditor (§14.1.1) rendered for `ex:BookShape`'s `Author` property, the renderer substitutes the typed text for `$searchTerm` and the current language for `$language`, then evaluates `shui:searchQuery` to query the Apache Jena Text index via the `SERVICE` clause.
 > If the renderer does not support `shui:searchQuery` but does support Dynamic SHACL,
 > the baseline `sh:select` query is used instead, returning all instances of `ex:Person`.
 
@@ -1781,8 +1946,8 @@ in the order of the list. A suggestion does not constrain the values that may be
 values that are not among the suggestions.
 
 When displaying a suggested value that is an IRI, a SHACL Renderer SHOULD display a label determined
-by §9.2 Label Resolution rather than the IRI itself. When the suggested values
-include language-tagged literals, a SHACL Renderer SHOULD use §9.1 Language Resolution to determine which of them to offer.
+by §10.2 Label Resolution rather than the IRI itself. When the suggested values
+include language-tagged literals, a SHACL Renderer SHOULD use §10.1 Language Resolution to determine which of them to offer.
 
 Shape authors SHOULD choose suggested values that are a subset of the value nodes permitted by the other
 constraints on the property shape (such as `sh:class`, `sh:datatype`, or `sh:in`). A suggested value outside that set risks offering end users values that do not
@@ -1790,8 +1955,8 @@ conform to the property shape. A suggestion does not relax any constraint of the
 same validation results as any other value that does not conform. A SHACL Renderer MAY leave out
 suggestions that it knows would violate the constraints of the property shape, for example because `sh:maxCount` has already been reached.
 
-Suggested values can be used with any widget that lets end users choose or enter values. For example, an AutoCompleteEditor (§13.1.1) could list the suggested values before the end user
-has entered any search input, and a text field editor (§13.1.15) could offer them as quick choices. These widgets
+Suggested values can be used with any widget that lets end users choose or enter values. For example, an AutoCompleteEditor (§14.1.1) could list the suggested values before the end user
+has entered any search input, and a text field editor (§14.1.15) could offer them as quick choices. These widgets
 are only examples; this specification does not limit which widgets may use suggested values.
 > **Example:**
 >
@@ -1808,7 +1973,10 @@ are only examples; this specification does not limit which widgets may use sugge
 ### Built-in Widgets
 
 This section enumerates the *built-in* widgets defined in the SHACL UI namespace. Additional
-widgets may be defined by the community; see §15 Registries.
+widgets may be defined by the community; see §16 Registries.
+
+For each widget, the conditions under **Accept matcher** are expressed with a `shui:WidgetAcceptMatcher`,
+and the conditions under **Score** with a `shui:WidgetScore`.
 
 #### Editors
 
@@ -1817,9 +1985,10 @@ SHACL UI namespace.
 
 ##### shui:AutoCompleteEditor
 
+**Accept matcher:** Offered only if there is no value or the value is an IRI.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:AutoCompleteEditor` using a `shui:editor` statement and has a `sh:class` constraint, and the value is an IRI.
 - `20` if the property has `shui:searchQuery`.
 - `10` if the property has a `sh:nodeKind sh:IRI` and a `sh:class` constraint.
 
@@ -1858,20 +2027,21 @@ ex:Person-bornIn
 
 ##### shui:BlankNodeEditor
 
+**Accept matcher:** Offered only if there is no value or the value is a blank node.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:BlankNodeEditor` using a `shui:editor` statement, and the value is a blank node.
 - `1` if the value is a blank node.
 
-**Rendering:** A read-only editor that displays the blank node, similar to §13.2.1 shui:BlankNodeViewer,
+**Rendering:** A read-only editor that displays the blank node, similar to §14.2.1 shui:BlankNodeViewer,
 yet allows the surrounding user interface to at least provide a delete button.
 
 ##### shui:BooleanEditor
 
+**Accept matcher:** Offered only if there is no value or the value is an `xsd:boolean` literal.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:BooleanEditor` using a `shui:editor`
-  statement, and the value is an `xsd:boolean` literal.
 - `20` if the value is an `xsd:boolean` literal.
 - `10` if the property has a `sh:datatype xsd:boolean` constraint.
 
@@ -1899,9 +2069,10 @@ ex:Person-married
 
 ##### shui:DatePickerEditor
 
+**Accept matcher:** Offered only if there is no value or the value is an `xsd:date` literal.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:DatePickerEditor` using a `shui:editor` statement, and the value is an `xsd:date` literal.
 - `20` if the value is an `xsd:date` literal.
 - `10` if the property has a `sh:datatype xsd:date` constraint.
 
@@ -1919,9 +2090,10 @@ ex:Person-dateOfBirth
 
 ##### shui:DateTimePickerEditor
 
+**Accept matcher:** Offered only if there is no value or the value is an `xsd:dateTime` literal.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:DateTimePickerEditor` using a `shui:editor` statement, and the value is an `xsd:dateTime` literal.
 - `20` for `xsd:dateTime` literals.
 - `10` if the property has a `sh:datatype xsd:dateTime` constraint.
 
@@ -1939,9 +2111,10 @@ ex:Customer-lastVisitTime
 
 ##### shui:DetailsEditor
 
+**Accept matcher:** Offered only if there is no value or the value is an IRI or a blank node.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:DetailsEditor` using a `shui:editor` statement, and the value is an IRI or a blank node.
 - `0` if the value is an IRI or a blank node.
 
 **Rendering:** Typically rendered as a nested form that allows editing the properties of the value node inline within the surrounding form.
@@ -2015,9 +2188,10 @@ and also has a `sh:node` constraint that points at a node shape that declares th
 
 ##### shui:EnumSelectEditor
 
+**Accept matcher:** Offered only if the property has a `sh:in` constraint.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:EnumSelectEditor` using a `shui:editor` statement and has a `sh:in` constraint.
 - `30` if the property has a `sh:in` constraint.
 
 **Rendering:** A drop-down editor for enum fields (based on the `sh:in` list, in that order).
@@ -2034,9 +2208,10 @@ ex:AustralianAddressShape-addressRegion
 
 ##### shui:InstancesSelectEditor
 
+**Accept matcher:** Offered only if the property has a `sh:class` constraint and, if there is a value, the value is an IRI.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:InstancesSelectEditor` using a `shui:editor` statement and has a `sh:class` constraint, and the value is an IRI.
 - `0` if the property has a `sh:class` constraint.
 
 **Rendering:** A drop-down editor for all instances of the target class (based on `sh:class` of the property).
@@ -2053,9 +2228,10 @@ ex:Person-homeCountry
 
 ##### shui:IRIEditor
 
+**Accept matcher:** Offered only if there is no value or the value is an IRI.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:IRIEditor` using a `shui:editor` statement, and the value is an IRI.
 - `20` if the value is an IRI, and the property has a `sh:nodeKind sh:IRI` and no `sh:class` constraint.
 - `10` if the property has a `sh:nodeKind sh:IRI` constraint and no `sh:class` constraint.
 - `0` if the value is an IRI.
@@ -2075,10 +2251,10 @@ ex:Thing-seeAlso
 
 ##### shui:NumberFieldEditor
 
+**Accept matcher:** Offered only if there is no value or the value is an `xsd:decimal`, `xsd:integer`, `xsd:double`, or `xsd:float` literal.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:NumberFieldEditor` using a `shui:editor`
-  statement, and the value is an `xsd:decimal`, `xsd:integer`, `xsd:double`, or `xsd:float` literal.
 - `20` if the value is an `xsd:decimal`, `xsd:integer`, `xsd:double`, or `xsd:float` literal.
 - `10` if the property has a `sh:datatype xsd:decimal`, `xsd:integer`, `xsd:double`, or `xsd:float`
   constraint.
@@ -2098,9 +2274,10 @@ ex:Product-price
 
 ##### shui:RichTextEditor
 
+**Accept matcher:** Offered only if there is no value or the value is an `rdf:HTML` literal.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:RichTextEditor` using a `shui:editor` statement, and the value is an `rdf:HTML` literal.
 - `20` if the value is an `rdf:HTML` literal.
 - `10` if the property has a `sh:datatype rdf:HTML` constraint.
 
@@ -2119,9 +2296,9 @@ ex:Concept-definition
 
 ##### shui:SubClassEditor
 
-**Score:**
+**Accept matcher:** Offered only if there is no value or the value is an IRI.
 
-- `40` if the property indicates its preference for `shui:SubClassEditor` using a `shui:editor` statement and has a [`sh:rootClass`](https://w3c.github.io/data-shapes/shacl12-core/#RootClassConstraintComponent) constraint, and the value is an IRI.
+**Score:** None. This widget is only selected when a shape pins it.
 
 **Rendering:** This can be an auto-complete widget to select a class, a class hierarchy widget, or a combination thereof.
 The permissible values are a given class or its subclasses, defaulting to `rdfs:Resource`.
@@ -2138,12 +2315,10 @@ ex:Drug-impactedCell
 
 ##### shui:TextAreaEditor
 
-**Accept matcher:** Offered only if the property does not have a `sh:singleLine true` constraint,
-expressed with a `shui:WidgetAcceptMatcher`.
+**Accept matcher:** Offered only if the property does not have a `sh:singleLine true` constraint.
 
 **Score:**
 
-- `40` if the property indicates its preference for `shui:TextAreaEditor` using a `shui:editor` statement.
 - `30` if the value is an `xsd:string` literal and the property has a `sh:singleLine false` constraint.
 - `20` if the value is an `xsd:string` literal.
 - `5` if the property has `xsd:string` among the permissible datatypes.
@@ -2165,12 +2340,10 @@ ex:Country-description
 
 ##### shui:TextAreaWithLangEditor
 
-**Accept matcher:** Offered only if the property does not have a `sh:singleLine true` constraint,
-expressed with a `shui:WidgetAcceptMatcher`.
+**Accept matcher:** Offered only if the property does not have a `sh:singleLine true` constraint.
 
 **Score:**
 
-- `40` if the property indicates its preference for `shui:TextAreaWithLangEditor` using a `shui:editor` statement.
 - `30` if the value is an `rdf:langString` or `rdf:dirLangString` literal and the property has a `sh:singleLine false` constraint.
 - `20` if the value is an `rdf:langString` or `rdf:dirLangString` literal.
 - `5` if the property has `rdf:langString` or `rdf:dirLangString` among the permissible datatypes.
@@ -2192,12 +2365,10 @@ ex:Country-description
 
 ##### shui:TextFieldEditor
 
-**Accept matcher:** Offered only if the property does not have a `sh:singleLine false` constraint,
-expressed with a `shui:WidgetAcceptMatcher`.
+**Accept matcher:** Offered only if the property does not have a `sh:singleLine false` constraint.
 
 **Score:**
 
-- `40` if the property indicates its preference for `shui:TextFieldEditor` using a `shui:editor` statement.
 - `30` if the value is an `xsd:string` literal.
 - `10` if the property has `xsd:string` among the permissible datatypes.
 - `0` if the property has a custom datatype (not from `xsd` or `rdf` namespaces but for example `geo:wktLiteral`), or if the property has a `sh:nodeKind sh:Literal` constraint.
@@ -2216,12 +2387,10 @@ ex:Country-code
 
 ##### shui:TextFieldWithLangEditor
 
-**Accept matcher:** Offered only if the property does not have a `sh:singleLine false` constraint,
-expressed with a `shui:WidgetAcceptMatcher`.
+**Accept matcher:** Offered only if the property does not have a `sh:singleLine false` constraint.
 
 **Score:**
 
-- `40` if the property indicates its preference for `shui:TextFieldWithLangEditor` using a `shui:editor` statement.
 - `30` if the value is an `rdf:langString` or `rdf:dirLangString` literal.
 - `10` if the property has `rdf:langString` or `rdf:dirLangString` among the permissible datatypes.
 - `1` if the property has `xsd:string` among the permissible datatypes.
@@ -2246,9 +2415,10 @@ The following subsections enumerate the currently built-in instances of `shui:Vi
 
 ##### shui:BlankNodeViewer
 
+**Accept matcher:** Offered only if there is no value or the value is a blank node.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:BlankNodeViewer` using a `shui:viewer` statement, and the value is a blank node.
 - `1` if the value is a blank node.
 
 **Rendering:** A human-readable label of the blank node.
@@ -2258,9 +2428,10 @@ This rendering may include hyperlinks to other resources that can be reached fro
 
 ##### shui:DetailsViewer
 
+**Accept matcher:** Offered only if there is no value or the value is an IRI or a blank node.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:DetailsViewer` using a `shui:viewer` statement, and the value is an IRI or a blank node.
 - `0` if the value is an IRI or a blank node.
 
 **Rendering:** Displays the details of the value node as a nested, form-like structure within the surrounding view.
@@ -2276,9 +2447,10 @@ but the logical grouping and recursive traversal of the applicable shape SHOULD 
 
 ##### shui:HTMLViewer
 
+**Accept matcher:** Offered only if there is no value or the value is an `rdf:HTML` or `xsd:string` literal.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:HTMLViewer` using a `shui:viewer` statement, and the value is an `rdf:HTML` or `xsd:string` literal.
 - `20` if the value is an `rdf:HTML` literal.
 
 **Rendering:** The literal parsed into HTML DOM elements.
@@ -2287,9 +2459,10 @@ Also displays the language if the HTML has a `lang` attribute on its root DOM el
 
 ##### shui:HyperlinkViewer
 
+**Accept matcher:** Offered only if there is no value or the value is an `xsd:anyURI` or `xsd:string` literal.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:HyperlinkViewer` using a `shui:viewer` statement, and the value is an `xsd:anyURI` or `xsd:string` literal.
 - `20` if the value is an `xsd:anyURI` literal.
 - `0` if the value is an `xsd:string` literal.
 
@@ -2299,16 +2472,16 @@ Also displays the language if the HTML has a `lang` attribute on its root DOM el
 
 **Score:**
 
-- `40` if the property indicates its preference for `shui:ImageViewer` using a `shui:viewer` statement.
 - `20` if the value is an IRI or a literal that has a case-insensitive recognized image file extension ending such as `.png`, `.jpg`, `.jpeg`, `.gif`, or `.svg`.
 
 **Rendering:** The image at the given URL, using `<img>` in HTML.
 
 ##### shui:IRIViewer
 
+**Accept matcher:** Offered only if there is no value or the value is an IRI.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:IRIViewer` using a `shui:viewer` statement, and the value is an IRI.
 - `1` if the value is an IRI.
 
 **Rendering:** As a hyperlink to that IRI.
@@ -2316,9 +2489,10 @@ Also includes other ways of interacting with the IRI, such as opening a nested s
 
 ##### shui:LabelViewer
 
+**Accept matcher:** Offered only if there is no value or the value is an IRI.
+
 **Score:**
 
-- `40` if the property indicates its preference for `shui:LabelViewer` using a `shui:viewer` statement, and the value is an IRI.
 - `10` if the value is an IRI.
 
 **Rendering:** As a hyperlink to that URI based on the display label of the resource.
@@ -2330,7 +2504,6 @@ Also includes other ways of interacting with the URI, such as opening a nested s
 
 **Score:**
 
-- `40` if the property indicates its preference for `shui:LangStringViewer` using a `shui:viewer` statement.
 - `20` if the value is an `rdf:langString` or `rdf:dirLangString` literal.
 
 **Rendering:** As the text plus a language indicator (flag or language tag).
@@ -2340,7 +2513,6 @@ For an `rdf:dirLangString` value, the base direction is applied to the rendered 
 
 **Score:**
 
-- `40` if the property indicates its preference for `shui:LiteralViewer` using a `shui:viewer` statement.
 - `1` if the value is a literal.
 
 **Rendering:** The lexical form of the value.
@@ -2349,15 +2521,13 @@ For an `rdf:dirLangString` value, the base direction is applied to the rendered 
 
 This is a Multi Viewer.
 
-**Score:**
-
-- `40` if the property indicates its preference for `shui:ValueTableViewer` using a `shui:viewer` statement.
+**Score:** None. This widget is only selected when a shape pins it.
 
 **Rendering:** All values of the property at the focus node are rendered into a single (HTML) table that can be scrolled
 and paged independently of the rest of the form.
 Each value becomes one row.
 The columns of the table are derived from the node shape specified using `sh:node` for the property,
-in the order specified using `sh:order`, as defined in §10.4 Grouping, Ordering, and Layout Hints.
+in the order specified using `sh:order`, as defined in §11.4 Grouping, Ordering, and Layout Hints.
 
 ![Example of a rendered ValueTableViewer](https://w3c.github.io/data-shapes/shacl12-ui/images/viewers/ValueTableViewer.png)
 
@@ -2429,7 +2599,7 @@ SHACL renderers may use such direct annotations to drive the way specific user-i
 It is possible but not recommended to assign the same property role to multiple property shapes that apply to the same focus node using the direct role annotation form.
 When this is done, the resulting behavior is undefined.
 
-The example below illustrates the common case where a property shape is directly annotated with `shui:LabelRole` (§14.3.1). This informs user-interfaces that the shape's value nodes
+The example below illustrates the common case where a property shape is directly annotated with `shui:LabelRole` (§15.3.1). This informs user-interfaces that the shape's value nodes
 represent human-readable labels for resources.
 > **Example:**
 >
@@ -2438,7 +2608,7 @@ represent human-readable labels for resources.
 > shui:propertyRole shui:LabelRole ;
 > .
 >
-> This example illustrates the common case where a property shape is directly annotated with `shui:LabelRole` (§14.3.1).
+> This example illustrates the common case where a property shape is directly annotated with `shui:LabelRole` (§15.3.1).
 > This informs user-interfaces that the shape's value nodes represent human-readable labels for resources.
 
 #### Qualified Role Annotation
@@ -2447,10 +2617,10 @@ When multiple predicates serve the same role in the data but require a defined p
 
 If multiple property shapes share the same role, they must be sorted in ascending order of their `sh:order` values, and any
 property shape using a qualified role annotation comes before a shape using a direct, unqualified role annotation. For roles that render
-a single value, such as `shui:LabelRole` (§14.3.1), this order determines precedence, and user interfaces should prefer the first shape
-that yields a value. For roles that render all values, such as `shui:ClassificationRole` (§14.3.3), all shapes contribute, and this order
+a single value, such as `shui:LabelRole` (§15.3.1), this order determines precedence, and user interfaces should prefer the first shape
+that yields a value. For roles that render all values, such as `shui:ClassificationRole` (§15.3.3), all shapes contribute, and this order
 only determines the display order of their values. The order of the values within a single shape is left to the implementation.
-In both cases, this use of `sh:order` is unrelated to the presentation order defined in §10.4 Grouping, Ordering, and Layout Hints.
+In both cases, this use of `sh:order` is unrelated to the presentation order defined in §11.4 Grouping, Ordering, and Layout Hints.
 > **Example:**
 >
 > ex:PrefLabel a sh:PropertyShape ;
@@ -2510,7 +2680,7 @@ with a case-insensitive recognized image file extension ending such as `.png`, `
 SHACL Renderers SHOULD render a single depiction for a resource. When multiple values are available, the selection
 of the depiction to render is left to the implementation.
 
-Depictions are typically rendered larger than icons and are not constrained to a square box. In contrast to `shui:IconRole` (§14.3.5), a depiction is expected to be specific to the individual resource rather than shared across instances.
+Depictions are typically rendered larger than icons and are not constrained to a square box. In contrast to `shui:IconRole` (§15.3.5), a depiction is expected to be specific to the individual resource rather than shared across instances.
 
 ![Example of a selected resource rendered with its depiction as a thumbnail next to its label](https://w3c.github.io/data-shapes/shacl12-ui/images/property-roles/label-and-depiction-roles.png)
 
@@ -2567,7 +2737,7 @@ Properties marked with the property role `shui:DescriptionRole` provide textual 
 Common examples include `rdfs:comment`, `skos:definition`, and `schema:description`.
 Values SHOULD have datatype `xsd:string`, `rdf:langString`, `rdf:dirLangString`, or `rdf:HTML`.
 
-SHACL Renderers SHOULD render a single description for a resource, selected using §9.1 Language Resolution when multiple language-tagged values are available. When multiple candidate values remain, the selection of the description to render
+SHACL Renderers SHOULD render a single description for a resource, selected using §10.1 Language Resolution when multiple language-tagged values are available. When multiple candidate values remain, the selection of the description to render
 is left to the implementation.
 
 ![Example of a list of countries rendered as cards, each showing a short description below its label](https://w3c.github.io/data-shapes/shacl12-ui/images/property-roles/description-role.png)
@@ -2596,7 +2766,7 @@ Common examples include `schema:logo` and `foaf:logo`. Values SHOULD be IRIs or 
 SHACL Renderers SHOULD render a single icon for a resource.
 
 Icons are typically rendered at small sizes and are often reused across many resources. Scalable formats such as SVG are therefore
-usually a good choice. In contrast to `shui:DepictionRole` (§14.3.2), icon values are not expected to be distinct per resource.
+usually a good choice. In contrast to `shui:DepictionRole` (§15.3.2), icon values are not expected to be distinct per resource.
 
 ![Example of a list of islands, each rendered with a small icon to the left of its label](https://w3c.github.io/data-shapes/shacl12-ui/images/property-roles/icon-role.png)
 
@@ -2633,7 +2803,7 @@ resource that itself declares a `shui:propertyRole` and an associated `sh:order`
 
 ### Registries
 
-SHACL UI is designed to be extensible. Beyond the §13 Built-in Widgets,
+SHACL UI is designed to be extensible. Beyond the §14 Built-in Widgets,
 additional widgets may be published in community-maintained *registries* that continue to
 evolve after this specification has been published and the Working Group's charter has ended.
 
@@ -2642,9 +2812,9 @@ evolve after this specification has been published and the Working Group's chart
 The [community widget registry](https://github.com/w3c/shacl-resources/tree/main/shacl-ui) collects additional viewers and editors that extend the built-in widgets. It is
 hosted in the `shacl-ui/` directory of the [w3c/shacl-resources](https://github.com/w3c/shacl-resources) repository, where it is
 documented and maintained independently of this specification. Registered widgets are instances
-of the widget classes (§6) defined here, identified in the `shuic` namespace (`http://www.w3.org/ns/shacl-ui-community/`) to keep them separate from the built-in `shui` namespace. Adding a widget requires no change to this specification.
+of the widget classes (§7) defined here, identified in the `shuic` namespace (`http://www.w3.org/ns/shacl-ui-community/`) to keep them separate from the built-in `shui` namespace. Adding a widget requires no change to this specification.
 
-Other extension points, such as §14 Property Roles, may be organized
+Other extension points, such as §15 Property Roles, may be organized
 into registries following the same approach.
 
 ### Summary of Syntax Rules from this Specification
@@ -2659,8 +2829,8 @@ for example submitted by end users, is a risk in itself.
 SHACL UI does not define access control. Not rendering a property does not protect its values; access
 has to be enforced in the data layer.
 
-`rdf:HTML` literals, rendered by the HTMLViewer (§13.2.3), the RichTextEditor (§13.1.11), and the `shui:DescriptionRole` (§14.3.4), can inject
-scripts or event handlers when inserted as is. IRIs turned into links, for example by the HyperlinkViewer (§13.2.4), can use schemes such as `javascript:`.
+`rdf:HTML` literals, rendered by the HTMLViewer (§14.2.3), the RichTextEditor (§14.1.11), and the `shui:DescriptionRole` (§15.3.4), can inject
+scripts or event handlers when inserted as is. IRIs turned into links, for example by the HyperlinkViewer (§14.2.4), can use schemes such as `javascript:`.
 Common mitigations are sanitizing HTML, sandboxing, restricting IRI schemes, and a Content Security
 Policy [CSP3].
 
@@ -2672,7 +2842,7 @@ node expressions, and recursive forms can cause excessive computation, and searc
 evaluated on every keystroke. Implementations can limit this
 with timeouts, result limits, and debouncing.
 
-Implementations may support widgets beyond the §13 Built-in Widgets. How such
+Implementations may support widgets beyond the §14 Built-in Widgets. How such
 custom widgets are loaded is up to the implementation, which is responsible for doing so safely, for
 example by only loading widgets that are trusted and necessary. Their matchers can also be
 computationally heavy and lead to denial of service.
@@ -2689,7 +2859,7 @@ Some features disclose information to third parties:
 
 - A `shui:searchQuery` sends the search input, as it is typed, and the preferred language
   to the endpoint evaluating it and to any endpoint in a `SERVICE` clause.
-- The ImageViewer (§13.2.5), the `shui:DepictionRole` (§14.3.2) and `shui:IconRole` (§14.3.5), and rendered HTML may load resources from IRIs in the data graph, revealing
+- The ImageViewer (§14.2.5), the `shui:DepictionRole` (§15.3.2) and `shui:IconRole` (§15.3.5), and rendered HTML may load resources from IRIs in the data graph, revealing
   the end user's IP address and viewing time to whoever controls the IRI. Implementations can load
   such resources only after a user action, or through a proxy.
 - Identifiers of new resources derived from user input, such as a name, can expose personal information
@@ -2762,6 +2932,6 @@ This section enumerates the SHACL Core syntax elements and links to their corres
 | sh:in                                         |                                                                                                             |
 | sh:rootClass                                  |                                                                                                             |
 | Non-Validating Property Shape Characteristics | |
-| sh:order                                      | §10.4 Grouping, Ordering, and Layout Hints |
-| sh:group                                      | §10.4 Grouping, Ordering, and Layout Hints |
-| sh:PropertyGroup                              | §10.4 Grouping, Ordering, and Layout Hints |
+| sh:order                                      | §11.4 Grouping, Ordering, and Layout Hints |
+| sh:group                                      | §11.4 Grouping, Ordering, and Layout Hints |
+| sh:PropertyGroup                              | §11.4 Grouping, Ordering, and Layout Hints |

@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/shacl12-rules/
 family: shacl
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-11-15
-fetched: 2026-11-23
+spec_date: 2026-11-26
+fetched: 2026-11-30
 ---
 
 # SPARQL 1.2 RL
@@ -35,7 +35,8 @@ fetched: 2026-11-23
   - 4.2 Well-formedness Conditions
     - 4.2.1 In-scope Variables
     - 4.2.2 In-use Variables
-    - 4.2.3 Well-formed Rules
+    - 4.2.3 In-use Blank Nodes
+    - 4.2.4 Well-formed Rules
   - 4.3 Rule Dependency
     - 4.3.1 Dependency Graph
     - 4.3.2 Dependency Graph Algorithm
@@ -539,8 +540,8 @@ directly, rather than derived from data:
 ### 3.9 Matching Base Data
 
 During §6 Rule Set Evaluation it may be
-necessary to pattern match only on the original base graph,
-not on any inferred triples.
+necessary to pattern match only on the original base graph, the
+ground facts, not on any inferred triples.
 
 An example of this is setting a default value.
 The rule must test whether the base graph already contains a value and, if not,
@@ -559,7 +560,7 @@ the rule can then calculate a default value.
 > RULE  { ?x :distanceKilometers ?kilometers }
 > WHERE {
 >     ?x :distanceMiles ?miles .
->     NOT DATA { ?x :distanceKilometers ?km }
+>     NOT GROUND { ?x :distanceKilometers ?km }
 >     SET ( ?kilometers := xsd:integer(?miles * 1.60934))
 > }
 > ```
@@ -568,9 +569,9 @@ the rule can then calculate a default value.
 > :B :distanceKilometers 16 .
 > ```
 
-Using `NOT DATA` allows other parts of the rule body to match inferred triples.
+Using `NOT GROUND` allows other parts of the rule body to match inferred triples.
 It is also possible to perform all rule body matching against the base graph by
-using `WHERE DATA`.
+using `WHERE GROUND`.
 Such rules then only rely on matching from the base graph.
 > **Example:**
 >
@@ -578,7 +579,7 @@ Such rules then only rely on matching from the base graph.
 >
 > ```
 > RULE  { ?x :distanceKilometers ?kilometers }
-> WHERE DATA {
+> WHERE GROUND {
 >     ?x :distanceMiles ?miles .
 >     NOT { ?x :distanceKilometers ?km }
 >     SET ( ?kilometers := xsd:integer(?miles * 1.60934))
@@ -692,7 +693,7 @@ in pattern matching.
 
 A negation element is a rule element.
 It has a *negation element body* composed of a sequence of triple pattern elements and filter elements.
-A negation element has a flag, `.evaldata`,
+A negation element has a flag, `.evalground`,
 to indicate which graph to use for matching
 the negation element body.
 
@@ -752,7 +753,7 @@ for other rule sets that will be included during evaluation.
 
 A rule contains a rule head (often just "head"),
 a rule body (often just "body"),
-and a flag `.evaldata` to indicate which
+and a flag `.evalground` to indicate which
 graph to use for matching triple patterns in the body.
 A rule can be given a URI or a blank node to help identify it.
 
@@ -849,13 +850,13 @@ The following notation is used for the various components of rule sets and rules
 | `ruleset.imports`      | The set of imports of a rule set.                                            |
 | `rule.head`            | The triple templates of the rule head.                                   |
 | `rule.body`            | The rule elements of the rule.                                                   |
-| `rule.evaldata`        | A boolean flag; if *false*, the rule body is matched against the base graph.  |
+| `rule.evalground`      | A boolean flag; if *false*, the rule body is matched against the base graph.  |
 | `rule.id`              | An identifier for the rule, which is a [blank node](https://www.w3.org/TR/rdf12-concepts/#dfn-blank-node) or [IRI](https://www.w3.org/TR/rdf12-concepts/#dfn-iri).                     |
 | `filter.expr`          | The expression of a filter element.                                      |
 | `assign.var`           | The assignment variable of the assignment element.          |
 | `assign.expr`          | The assignment expression.                                                                                             |
 | `negation.inner`       | The negation element body of a negation element.            |
-| `negation.evaldata`    | A boolean flag; if *false*, the `negation.inner` is matched against the base graph.                                               |
+| `negation.evalground`  | A boolean flag; if *false*, the `negation.inner` is matched against the base graph.                                               |
 | `group.keys`           | The set of group keys of a group element.                                 |
 | `group.pattern`        | The group pattern of a group element.                                  |
 | `group.aggregations`   | The aggregation assignments of a group element.               |
@@ -944,7 +945,28 @@ writing *Vin* for *inScope(S, i-1, V0)* and *Uin* for *inUse(S, i-1, V0, U0)*:
 Define *inUse(S, V0, U0)*, the set of variables in-use for *S* as *inUse(S, N, V0, U0)*, the set of variables in-use
 after the last element of the sequence.
 
-#### 4.2.3 Well-formed Rules
+#### 4.2.3 In-use Blank Nodes
+> **Issue:**
+>
+> > **Issue:**
+> >
+> > [(Feature at Risk) Issue 1445](https://github.com/w3c/data-shapes/issues/1445): SRL: "inUse" well-formedness for blank nodes in the rule body [SPARQL-RL](https://github.com/w3c/data-shapes/issues/?q=is%3Aissue+is%3Aopen+label%3A%22SPARQL-RL%22)
+>
+> Blank nodes are treated as a variables in a rule body. When blank
+> nodes are given explicit labels (that is, written as `_:...`),
+> they may appear in any place in rule body element
+> which uses triple patterns.
+> Usage of blank nodes should align with expectations from SPARQL Query.
+>
+> In SPARQL Query, there is a parser rule forbidding reuse of labels
+> across basic graph pattern (BGP) boundaries. This is related to the
+> entailment extension point. The effect in SPARQL Query is that a blank
+> node identifier cannot occur in more than one basic graph pattern.
+>
+> SPARQL-RL does not have basic graph patterns as such, but adjacent
+> triple patterns have a similar effect.
+
+#### 4.2.4 Well-formed Rules
 
 A sequence of rule elements, *S*,
 is a *well-formed sequence*,
@@ -990,7 +1012,7 @@ It allows the first rule `R1` to be executed
 while the rule `R2` might be run again to generate further triples
 which can then cause `R1` to be reevaluated with the new triples from `R2`.
 
-A rule with flag `.evaldata` set to `false` matches using the base graph and the rule has no dependencies.
+A rule with flag `.evalground` set to `false` matches using the base graph and the rule has no dependencies.
 
 In this first example, the first rule has an open dependency
 on the second rule.
@@ -1030,15 +1052,15 @@ A triple pattern *depends on* a triple template if the triple pattern can match 
 
 *Rule dependency*
 
-Rule `R1` *depends on* rule `R2` if `R1.evaldata` is `true` and any triple pattern in the body of `R1`,
-whether as a triple pattern element, inside a negation element `neg` where `neg.evaldata` is `true`,
+Rule `R1` *depends on* rule `R2` if `R1.evalground` is `true` and any triple pattern in the body of `R1`,
+whether as a triple pattern element, inside a negation element `neg` where `neg.evalground` is `true`,
 or inside a group pattern, depends on a triple template in the head of `R2`.
 
 *Closed dependency*
 
 A rule dependency of rule `R1` on rule `R2` is a closed dependency if any of the following conditions hold:
 
-- A triple pattern occurring inside a negation element of `R1` where the negation element flag `.evaldata` is `true` matches a triple template in the rule head of `R2`.
+- A triple pattern occurring inside a negation element of `R1` where the negation element flag `.evalground` is `true` matches a triple template in the rule head of `R2`.
 - Rule `R1` depends on rule `R2` and `R1` is a run-once rule.
 
 *Open dependency*
@@ -1114,7 +1136,7 @@ define buildDependencyGraph(ruleSet):
     foreach rule R1 in ruleSet.rules:
         let bodyDependencies = {}
 
-        if R1.evaldata then:
+        if R1.evalground then:
             # Classify each triple pattern TP in the rule as requiring
             # "open" or "closed" depending on whether it is in a
             # negation element or a group pattern, or not.
@@ -1125,7 +1147,7 @@ define buildDependencyGraph(ruleSet):
                 else if RBE is a filter element:
                     # Do nothing
                 else if RBE is a negation element:
-                    if RBE.evaldata then:
+                    if RBE.evalground then:
                         foreach triple pattern TP in RBE.inner:
                             let item be a pair (TP, "closed")
                             add item to bodyDependencies
@@ -1711,7 +1733,7 @@ define evalRuleElements(B, SEQ, G, GD):
             SEQ1 = {}
             foreach solution μ in SEQ:
                 S = sequence{ μ }
-                if N.evaldata:
+                if N.evalground:
                     NEG = evalRuleElements(N.inner, S, G, GD)
                 else:
                     NEG = evalRuleElements(N.inner, S, GD, GD)
@@ -1800,7 +1822,7 @@ define evalRule(R, G, GD):
     # Solution sequence of one solution that does not map any variables.
     let SEQ0 be the solution sequence { μ0 }
 
-    if R.evaldata:
+    if R.evalground:
         let SEQ = evalRuleElements(B, SEQ0, G, GD)
     else:
         let SEQ = evalRuleElements(B, SEQ0, GD, GD)
@@ -2293,14 +2315,14 @@ Notes:
 | `[8]`   | `VersionDecl`                   | ::= | `'VERSION' VersionSpecifier`                                                                                                                                                                             |
 | `[9]`   | `VersionSpecifier`              | ::= | `STRING_LITERAL1 \| STRING_LITERAL2`                                                                                                                                                                     |
 | `[10]`  | `ImportsDecl`                   | ::= | `'IMPORTS' iri`                                                                                                                                                                                          |
-| `[11]`  | `Rule`                          | ::= | `'RULE' iri? HeadTemplate 'WHERE' 'DATA'? BodyPattern`                                                                                                                                                   |
+| `[11]`  | `Rule`                          | ::= | `'RULE' iri? HeadTemplate 'WHERE' 'GROUND'? BodyPattern`                                                                                                                                                 |
 | `[12]`  | `Data`                          | ::= | `'DATA' '{' DataTriplesBlock? '}'`                                                                                                                                                                       |
 | `[13]`  | `HeadTemplate`                  | ::= | `'{' HeadTemplateBlock? '}'`                                                                                                                                                                             |
 | `[14]`  | `BodyPattern`                   | ::= | `'{' BodyTriplesBlock? ( BodyNotTriples '.'? BodyTriplesBlock? )* '}'`                                                                                                                                   |
 | `[15]`  | `BodyNotTriples`                | ::= | `Filter \| Negation \| Assignment \| GroupAggregate`                                                                                                                                                     |
 | `[16]`  | `Filter`                        | ::= | `'FILTER' Constraint`                                                                                                                                                                                    |
 | `[17]`  | `Constraint`                    | ::= | `BrackettedExpression \| BuiltInCall \| FunctionCall`                                                                                                                                                    |
-| `[18]`  | `Negation`                      | ::= | `'NOT' 'DATA'? '{' NegationPattern '}'`                                                                                                                                                                  |
+| `[18]`  | `Negation`                      | ::= | `'NOT' 'GROUND'? '{' NegationPattern '}'`                                                                                                                                                                |
 | `[19]`  | `NegationPattern`               | ::= | `BodyTriplesBlock? ( NegationPatternNotTriples '.'? BodyTriplesBlock? )*`                                                                                                                                |
 | `[20]`  | `NegationPatternNotTriples`     | ::= | `Filter`                                                                                                                                                                                                 |
 | `[21]`  | `Assignment`                    | ::= | `'SET' '(' Var ':=' Expression ')'`                                                                                                                                                                      |
@@ -2729,9 +2751,9 @@ particularly whether authorization measures are needed for access to the data.
 - Triple pattern matching §4.3
 - Triple template §4.1
 - version label §7.1
-- well-formed rule §4.2.3
-- well-formed rule set §4.2.3
-- well-formed sequence §4.2.3
+- well-formed rule §4.2.4
+- well-formed rule set §4.2.4
+- well-formed sequence §4.2.4
 - Well-formedness §4.2
 
 ### G.2 Terms defined by reference
@@ -2789,7 +2811,7 @@ particularly whether authorization measures are needed for access to the data.
 
 [RDF12-CONCEPTS]
 
-[RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/rdf12-concepts/). Gregg Kellogg; Olaf Hartig; Pierre-Antoine Champin; Andy Seaborne. W3C. 13 November 2026. CRD. URL: <https://www.w3.org/TR/rdf12-concepts/>
+[RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/rdf12-concepts/). Gregg Kellogg; Olaf Hartig; Pierre-Antoine Champin; Andy Seaborne. W3C. 16 November 2026. CRD. URL: <https://www.w3.org/TR/rdf12-concepts/>
 
 [RDF12-TURTLE]
 
@@ -2821,7 +2843,7 @@ particularly whether authorization measures are needed for access to the data.
 
 [SPARQL12-QUERY]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 12 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 [UNICODE]
 
@@ -2867,7 +2889,7 @@ Permalink
 **Referenced in:**
 
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7)
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 4.3 Rule Dependency (2) (3) (4) (5) (6) (7) (8) (9)
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.1 Evaluation Definitions (2) (3) (4)
@@ -2878,7 +2900,7 @@ Permalink
 
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5)
 - § 4.2.1 In-scope Variables (2)
-- § 4.2.3 Well-formed Rules (2)
+- § 4.2.4 Well-formed Rules (2)
 - § 4.3 Rule Dependency (2)
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.7.1 Determining the Dependencies (2)
@@ -2889,7 +2911,7 @@ Permalink
 
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6)
 - § 4.2 Well-formedness Conditions
-- § 4.2.3 Well-formed Rules (2)
+- § 4.2.4 Well-formed Rules (2)
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.3 Evaluation of an Expression
 
@@ -2900,7 +2922,7 @@ Permalink
 - § 3.10 Evaluating a Rule Set
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5)
 - § 4.2.2 In-use Variables
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 4.3 Rule Dependency (2) (3) (4) (5)
 - § 4.4 Stratification
 - § 6.7.1 Determining the Dependencies (2)
@@ -2912,7 +2934,7 @@ Permalink
 - § 4.1 Elements of the Abstract Syntax (2)
 - § 4.2 Well-formedness Conditions (2) (3)
 - § 4.2.2 In-use Variables
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 
 Permalink
 
@@ -2921,7 +2943,7 @@ Permalink
 - § 3.5 Assignment and Creating RDF Terms (2) (3)
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6)
 - § 4.2.1 In-scope Variables
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.3 Evaluation of an Expression
 
@@ -2932,7 +2954,7 @@ Permalink
 - § 4.1 Elements of the Abstract Syntax
 - § 4.2 Well-formedness Conditions
 - § 4.2.1 In-scope Variables
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 5. Relationship between SPARQL-RL and SPARQL
 
 Permalink
@@ -2941,14 +2963,14 @@ Permalink
 
 - § 4.1 Elements of the Abstract Syntax
 - § 4.2 Well-formedness Conditions
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 
 Permalink
 
 **Referenced in:**
 
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5)
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 
 Permalink
 
@@ -2958,7 +2980,7 @@ Permalink
 - § 4.1 Elements of the Abstract Syntax
 - § 4.2 Well-formedness Conditions
 - § 4.2.1 In-scope Variables
-- § 4.2.3 Well-formed Rules (2)
+- § 4.2.4 Well-formed Rules (2)
 
 Permalink
 
@@ -2972,7 +2994,7 @@ Permalink
 **Referenced in:**
 
 - § 4.1 Elements of the Abstract Syntax (2)
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 6.4 Evaluation of an Aggregate Function
 
 Permalink
@@ -2991,7 +3013,7 @@ Permalink
 - § 4.2 Well-formedness Conditions
 - § 4.2.1 In-scope Variables
 - § 4.2.2 In-use Variables
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 4.4 Stratification
 
 Permalink
@@ -3001,7 +3023,7 @@ Permalink
 - § 3.6 Grouping and Aggregation (2) (3) (4) (5)
 - § 4.1 Elements of the Abstract Syntax
 - § 4.2 Well-formedness Conditions
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 
 Permalink
 
@@ -3010,7 +3032,7 @@ Permalink
 - § 3.6 Grouping and Aggregation (2) (3) (4)
 - § 4.1 Elements of the Abstract Syntax (2)
 - § 4.2 Well-formedness Conditions (2) (3) (4)
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 4.3 Rule Dependency (2)
 
 Permalink
@@ -3020,7 +3042,7 @@ Permalink
 - § 3.6 Grouping and Aggregation
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7) (8) (9)
 - § 4.2 Well-formedness Conditions (2) (3)
-- § 4.2.3 Well-formed Rules (2) (3) (4)
+- § 4.2.4 Well-formed Rules (2) (3) (4)
 
 Permalink
 
@@ -3031,7 +3053,7 @@ Permalink
 - § 3.6 Grouping and Aggregation (2)
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7)
 - § 4.2 Well-formedness Conditions
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 4.3 Rule Dependency
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.5 Evaluation of a Rule
@@ -3044,7 +3066,7 @@ Permalink
 - § 3.9 Matching Base Data
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7)
 - § 4.2 Well-formedness Conditions (2)
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.5 Evaluation of a Rule (2)
 
@@ -3061,7 +3083,7 @@ Permalink
 
 - § 3. SPARQL-RL Overview
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6)
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 4.3.1 Dependency Graph
 - § 4.4 Stratification (2)
 - § 6.5 Evaluation of a Rule
@@ -3100,7 +3122,7 @@ Permalink
 - § 3.10 Evaluating a Rule Set (2) (3)
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7) (8) (9) (10)
 - § 4.2 Well-formedness Conditions
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 4.3.1 Dependency Graph
 - § 4.3.2 Dependency Graph Algorithm
 - § 4.4 Stratification (2) (3) (4) (5) (6) (7)
@@ -3186,7 +3208,7 @@ Permalink
 
 **Referenced in:**
 
-- § 4.2.3 Well-formed Rules (2) (3)
+- § 4.2.4 Well-formed Rules (2) (3)
 
 Permalink
 
@@ -3194,7 +3216,7 @@ Permalink
 
 - § 3.10 Evaluating a Rule Set
 - § 4.2 Well-formedness Conditions
-- § 4.2.3 Well-formed Rules
+- § 4.2.4 Well-formed Rules
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.2 Preparation for Evaluation
 
@@ -3627,4 +3649,4 @@ Permalink
 - § 3.5 Assignment and Creating RDF Terms
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12) (13) (14)
 - § 4.2 Well-formedness Conditions (2) (3) (4)
-- § 4.2.3 Well-formed Rules (2) (3)
+- § 4.2.4 Well-formed Rules (2) (3)

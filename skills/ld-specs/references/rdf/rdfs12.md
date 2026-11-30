@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/rdf12-schema/
 family: rdf
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-11-12
-fetched: 2026-11-23
+spec_date: 2026-11-23
+fetched: 2026-11-30
 ---
 
 # RDF 1.2 Schema
@@ -68,18 +68,18 @@ fetched: 2026-11-23
 - 8 RDF Schema summary
   - 8.1 RDF classes
   - 8.2 RDF properties
-- A Vocabulary Registry
-  - A.1 rdf: Namespace
-  - A.2 rdfs: Namespace
-- B Privacy Considerations
-- C Security Considerations
-- E Change since 2004 Recommendation
-- F Changes between RDF 1.1 and RDF 1.2
-- G Index
-  - G.1 Terms defined by this specification
-  - G.2 Terms defined by reference
-- H References
-  - H.1 Informative references
+- A RDF Schema Vocabulary Reference
+- B RDF Vocabulary Registry
+  - B.1 rdf: Namespace
+- C Privacy Considerations
+- D Security Considerations
+- F Change since 2004 Recommendation
+- G Changes between RDF 1.1 and RDF 1.2
+- H Index
+  - H.1 Terms defined by this specification
+  - H.2 Terms defined by reference
+- I References
+  - I.1 Informative references
 
 ---
 
@@ -1154,21 +1154,52 @@ There is
 also an instance of `rdf:List` called `rdf:nil` that is
 an empty `rdf:List`.
 
-## A. Vocabulary Registry
+## A. RDF Schema Vocabulary Reference
 
 *This section is non-normative.*
 
-This section defines a registry for the vocabulary in the RDF core namespaces
+This section provides a reference index of all the IRIs defined in the `rdfs:` namespace. It is not a registry under [§ 6.5 The Registry Track](https://www.w3.org/policies/process/#registries) of the W3C Process [W3C-PROCESS].
+
+New terms in this namespace are introduced by the Working Group responsible
+for RDF Schema through updates to its specifications, with corresponding
+updates to RDF Semantics [RDF12-SEMANTICS] where applicable.
+
+A machine-readable version of this table is available at [`http://www.w3.org/2000/01/rdf-schema`](https://www.w3.org/2000/01/rdf-schema).
+
+| IRI                                | Specification |
+| ---------------------------------- | ------------- |
+| `rdfs:Class`                       | This document |
+| `rdfs:Container`                   | This document |
+| `rdfs:ContainerMembershipProperty` | This document |
+| `rdfs:Datatype`                    | This document |
+| `rdfs:Literal`                     | This document |
+| `rdfs:Proposition`                 | This document |
+| `rdfs:Resource`                    | This document |
+| `rdfs:comment`                     | This document |
+| `rdfs:domain`                      | This document |
+| `rdfs:isDefinedBy`                 | This document |
+| `rdfs:label`                       | This document |
+| `rdfs:member`                      | This document |
+| `rdfs:range`                       | This document |
+| `rdfs:seeAlso`                     | This document |
+| `rdfs:subClassOf`                  | This document |
+| `rdfs:subPropertyOf`               | This document |
+
+## B. RDF Vocabulary Registry
+
+*This section is non-normative.*
+
+This section defines a registry for the vocabulary in the `rdf:` namespace
 in accordance with [§ 6.5 The Registry Track](https://www.w3.org/policies/process/#registries) of the W3C Process [W3C-PROCESS].
 
 The purpose of this registry is to provide a central index where anyone can
-find out what vocabulary entries exist in the RDF core namespaces and where
+find out what vocabulary entries exist in the `rdf:` namespace and where
 they are formally defined, to avoid collisions and duplication.
 
-Each registry table has the following three fields: an IRI, the governing
+The registry table has the following three fields: an IRI, the governing
 specification, and any relevant notes (such as applicable scope).
 
-New entries in either registry table must meet both of the following criteria:
+New entries in the registry table must meet both of the following criteria:
 
 - They are defined by a W3C Recommendation-track specification [W3C-PROCESS].
 - They are of general utility for RDF. Terms specific to a particular application
@@ -1179,13 +1210,13 @@ The policy for changes to existing entries is as follows:
 - Entries can be marked as deprecated but not deleted.
 - Entries can be updated to reflect any changes to the governing specification or the notes.
 
-The custodian for all registry tables is the Working Group in charge of this document.
+The custodian for the registry table is the Working Group in charge of this document.
 Requests for registry changes are to be sent to that Working Group.
 If no such Working Group exists, the W3C Team is the point of contact for
 registry change requests and for arranging continued custodianship in accordance
 with [§ 6.5.1 Registry Definitions](https://www.w3.org/policies/process/#registry-definition) of the W3C Process [W3C-PROCESS].
 
-### A.1 `rdf:` Namespace
+### B.1 `rdf:` Namespace
 
 *This section is non-normative.*
 
@@ -1225,57 +1256,19 @@ A machine-readable version of this table is available at [`http://www.w3.org/199
 | `rdf:propositionFormPredicate` | [RDF-INTEROP]                                                         | Reserved for basic encoding of propositions.                                                                                                               |
 | `rdf:propositionFormObject`    | [RDF-INTEROP]                                                         | Reserved for basic encoding of propositions.                                                                                                               |
 
-### A.2 `rdfs:` Namespace
-
-*This section is non-normative.*
-
-The following registry table lists all the IRIs defined in the `rdfs:` namespace.
-> **Issue:**
->
-> > **Issue:**
-> >
-> > [Issue 82](https://github.com/w3c/rdf-schema/issues/82): The vocabulary registry should not cover rdfs:, only rdf: [propose closing](https://github.com/w3c/rdf-schema/issues/?q=is%3Aissue+is%3Aopen+label%3A%22propose+closing%22)
->
-> I don't think that the rdfs: namespace should be open for extension.
->
-> For me, the rdfs: vocabulary should be restricted to terms that have a specific semantics under RDFS entailmenent, and therefore are the prerogative of the WG maintaining RDF.
->
-> (I know that this is not entirely true today, for historical reason, but that should be the criteria for adding new terms in `rdfs:` rather than in `rdf:`, anyway...).
-
-A machine-readable version of this table is available at [`http://www.w3.org/2000/01/rdf-schema`](https://www.w3.org/2000/01/rdf-schema).
-
-| IRI                                | Specification |
-| ---------------------------------- | ------------- |
-| `rdfs:Class`                       | This document |
-| `rdfs:Container`                   | This document |
-| `rdfs:ContainerMembershipProperty` | This document |
-| `rdfs:Datatype`                    | This document |
-| `rdfs:Literal`                     | This document |
-| `rdfs:Proposition`                 | This document |
-| `rdfs:Resource`                    | This document |
-| `rdfs:comment`                     | This document |
-| `rdfs:domain`                      | This document |
-| `rdfs:isDefinedBy`                 | This document |
-| `rdfs:label`                       | This document |
-| `rdfs:member`                      | This document |
-| `rdfs:range`                       | This document |
-| `rdfs:seeAlso`                     | This document |
-| `rdfs:subClassOf`                  | This document |
-| `rdfs:subPropertyOf`               | This document |
-
-## B. Privacy Considerations
+## C. Privacy Considerations
 
 *This section is non-normative.*
 
 See [Privacy Considerations](https://www.w3.org/TR/rdf12-concepts/#privacy) in [RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/rdf12-concepts/) [RDF12-CONCEPTS].
 
-## C. Security Considerations
+## D. Security Considerations
 
 *This section is non-normative.*
 
 See [Security Considerations](https://www.w3.org/TR/rdf12-concepts/#security) in [RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/rdf12-concepts/) [RDF12-CONCEPTS].
 
-## E. Change since 2004 Recommendation
+## F. Change since 2004 Recommendation
 
 *This section is non-normative.*
 
@@ -1307,7 +1300,7 @@ Changes for RDF 1.1 Recommendation
   and 5.4.3. In the latter case the example referred to was
   moved into this document for readability purposes.
 
-## F. Changes between RDF 1.1 and RDF 1.2
+## G. Changes between RDF 1.1 and RDF 1.2
 
 *This section is non-normative.*
 
@@ -1319,11 +1312,11 @@ Changes for RDF 1.1 Recommendation
 - Added the vocabulary registry.
 - Added the Privacy Considerations and Security Considerations.
 
-## G. Index
+## H. Index
 
-### G.1 Terms defined by this specification
+### H.1 Terms defined by this specification
 
-### G.2 Terms defined by reference
+### H.2 Terms defined by reference
 
 - [RDF12-CONCEPTS] defines the following:
   * directional language-tagged string values
@@ -1344,9 +1337,9 @@ Changes for RDF 1.1 Recommendation
 - [RDF12-TURTLE] defines the following:
   * shorthand notation
 
-## H. References
+## I. References
 
-### H.1 Informative references
+### I.1 Informative references
 
 [JSON-LD11]
 
@@ -1370,15 +1363,15 @@ Changes for RDF 1.1 Recommendation
 
 [RDF12-CONCEPTS]
 
-[RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/rdf12-concepts/). Gregg Kellogg; Olaf Hartig; Pierre-Antoine Champin; Andy Seaborne. W3C. 11 November 2026. CRD. URL: <https://www.w3.org/TR/rdf12-concepts/>
+[RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/rdf12-concepts/). Gregg Kellogg; Olaf Hartig; Pierre-Antoine Champin; Andy Seaborne. W3C. 16 November 2026. CRD. URL: <https://www.w3.org/TR/rdf12-concepts/>
 
 [RDF12-N-QUADS]
 
-[RDF 1.2 N-Quads](https://www.w3.org/TR/rdf12-n-quads/). Gregg Kellogg; Dominik Tomaszuk. W3C. 5 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-quads/>
+[RDF 1.2 N-Quads](https://www.w3.org/TR/rdf12-n-quads/). Gregg Kellogg; Dominik Tomaszuk. W3C. 20 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-quads/>
 
 [RDF12-N-TRIPLES]
 
-[RDF 1.2 N-Triples](https://www.w3.org/TR/rdf12-n-triples/). Gregg Kellogg; Dominik Tomaszuk. W3C. 5 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-triples/>
+[RDF 1.2 N-Triples](https://www.w3.org/TR/rdf12-n-triples/). Gregg Kellogg; Dominik Tomaszuk. W3C. 22 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-triples/>
 
 [RDF12-NEW]
 
@@ -1386,7 +1379,7 @@ Changes for RDF 1.1 Recommendation
 
 [RDF12-PRIMER]
 
-[RDF 1.2 Primer](https://www.w3.org/TR/rdf12-primer/). Pierre-Antoine Champin; Niklas Lindström. W3C. 17 September 2026. DNOTE. URL: <https://www.w3.org/TR/rdf12-primer/>
+[RDF 1.2 Primer](https://www.w3.org/TR/rdf12-primer/). Pierre-Antoine Champin; Niklas Lindström. W3C. 19 November 2026. DNOTE. URL: <https://www.w3.org/TR/rdf12-primer/>
 
 [RDF12-SEMANTICS]
 
@@ -1394,7 +1387,7 @@ Changes for RDF 1.1 Recommendation
 
 [RDF12-TRIG]
 
-[RDF 1.2 TriG](https://www.w3.org/TR/rdf12-trig/). Gregg Kellogg; Dominik Tomaszuk. W3C. 5 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-trig/>
+[RDF 1.2 TriG](https://www.w3.org/TR/rdf12-trig/). Gregg Kellogg; Dominik Tomaszuk. W3C. 13 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-trig/>
 
 [RDF12-TURTLE]
 
@@ -1418,7 +1411,7 @@ Changes for RDF 1.1 Recommendation
 
 [SPARQL12-GRAPH-STORE-PROTOCOL]
 
-[SPARQL 1.2 Graph Store Protocol](https://www.w3.org/TR/sparql12-graph-store-protocol/). Andy Seaborne; Thomas Pellissier Tanon. W3C. 24 September 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-graph-store-protocol/>
+[SPARQL 1.2 Graph Store Protocol](https://www.w3.org/TR/sparql12-graph-store-protocol/). Andy Seaborne; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-graph-store-protocol/>
 
 [SPARQL12-NEW]
 
@@ -1426,31 +1419,31 @@ Changes for RDF 1.1 Recommendation
 
 [SPARQL12-PROTOCOL]
 
-[SPARQL 1.2 Protocol](https://www.w3.org/TR/sparql12-protocol/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 23 July 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-protocol/>
+[SPARQL 1.2 Protocol](https://www.w3.org/TR/sparql12-protocol/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 20 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-protocol/>
 
 [SPARQL12-QUERY]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 1 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 [SPARQL12-RESULTS-CSV-TSV]
 
-[SPARQL 1.2 Query Results CSV and TSV Formats](https://www.w3.org/TR/sparql12-results-csv-tsv/). Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 22 October 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-csv-tsv/>
+[SPARQL 1.2 Query Results CSV and TSV Formats](https://www.w3.org/TR/sparql12-results-csv-tsv/). Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-csv-tsv/>
 
 [SPARQL12-RESULTS-JSON]
 
-[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 13 August 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
+[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
 
 [SPARQL12-RESULTS-XML]
 
-[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 27 December 2024. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
+[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
 
 [SPARQL12-SERVICE-DESCRIPTION]
 
-[SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/). Ruben Taelman; Gregory Williams. W3C. 29 October 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-service-description/>
+[SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/). Ruben Taelman; Gregory Williams. W3C. 18 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-service-description/>
 
 [SPARQL12-UPDATE]
 
-[SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 25 October 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
+[SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
 
 [W3C-PROCESS]
 
@@ -1502,7 +1495,7 @@ Permalink
 
 **Referenced in:**
 
-- § B. Privacy Considerations
+- § C. Privacy Considerations
 
 Permalink
 
@@ -1527,7 +1520,7 @@ Permalink
 
 **Referenced in:**
 
-- § C. Security Considerations
+- § D. Security Considerations
 
 Permalink
 

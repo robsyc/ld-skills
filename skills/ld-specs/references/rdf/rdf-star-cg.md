@@ -3,7 +3,7 @@ title: "RDF-star and SPARQL-star"
 source: https://www.w3.org/2021/12/rdf-star.html
 family: rdf
 spec_date: 2021-12-17
-fetched: 2026-11-23
+fetched: 2026-11-30
 ---
 
 # RDF-star and SPARQL-star
@@ -2063,7 +2063,7 @@ The EBNF used here is defined in XML 1.0 [EBNF-NOTATION].
 | [28]       | `qtSubject`                        | ::= | iri `\| \|` BlankNode quotedTriple |
 | [29]       | `qtObject`                         | ::= | iri `\| \|` BlankNode literal quotedTriple |
 | [30]       | `annotation`                       | ::= | "{\|" predicateObjectList "\|}"                                                                                    |
-| @terminals | |     | **# Productions for terminals**                                                                                                                                                                          |
+| @terminals | |     | # **Productions for terminals**                                                                                                                                                                          |
 | [18]       | `IRIREF`                           | ::= | "`<`" `( [#x00-#x20```<>"{}\|^`\```] \|` UCHAR`) *` "`>`"                                                                        |
 | [139s]     | `PNAME_NS`                         | ::= | PN_PREFIX`?` "`:`"                                                                                                           |
 | [140s]     | `PNAME_LN`                         | ::= | PNAME_NS PN_LOCAL                                  |
@@ -2146,7 +2146,7 @@ The EBNF used here is defined in XML 1.0 [EBNF-NOTATION].
 | [28]       | `qtSubject`                        | ::= | iri `\| \|` BlankNode quotedTriple |
 | [29]       | `qtObject`                         | ::= | iri `\| \|` BlankNode literal quotedTriple |
 | [30]       | `annotation`                       | ::= | "{\|" predicateObjectList "\|}"                                                                                    |
-| @terminals | |     | **# Productions for terminals**                                                                                                                                                                          |
+| @terminals | |     | # **Productions for terminals**                                                                                                                                                                          |
 | [19]       | `IRIREF`                           | ::= | "`<`" `( [#x00-#x20```<>"{}\|^`\```] \|` UCHAR`) *` "`>`"                                                                        |
 | [139s]     | `PNAME_NS`                         | ::= | PN_PREFIX`?` "`:`"                                                                                                           |
 | [140s]     | `PNAME_LN`                         | ::= | PNAME_NS PN_LOCAL                                  |
@@ -2203,7 +2203,7 @@ The EBNF used here is defined in XML 1.0 [EBNF-NOTATION].
 | [5]        | `object`               | ::= | IRIREF `\| \|` BLANK_NODE_LABEL literal quotedTriple |
 | [6]        | `literal`              | ::= | STRING_LITERAL_QUOTE `( (` "^^" IRIREF`) \|` LANGTAG`) ?` |
 | [7t]       | `quotedTriple`         | ::= | "<<" subject predicate object ">>" |
-| @terminals | |     | **# Productions for terminals**                                                                                                                                                                          |
+| @terminals | |     | # **Productions for terminals**                                                                                                                                                                          |
 | [144s]     | `LANGTAG`              | ::= | "`@`" `[ a-zA-Z] +` "`-`" `[ a-zA-Z0-9] +`                                                                                                                                                               |
 | [7]        | `EOL`                  | ::= | `[ #x0D#x0A] +`                                                                                                                                                                                          |
 | [8]        | `IRIREF`               | ::= | "`<`" `( [#x00-#x20```<>"{}\|^`\```] \|` UCHAR`) *` "`>`"                                                                        |
@@ -2245,7 +2245,7 @@ The EBNF used here is defined in XML 1.0 [EBNF-NOTATION].
 | [6]        | `graphLabel`           | ::= | IRIREF `\|` BLANK_NODE_LABEL                 |
 | [7]        | `literal`              | ::= | STRING_LITERAL_QUOTE `( (` "^^" IRIREF`) \|` LANGTAG`) ?` |
 | [7t]       | `quotedTriple`         | ::= | "<<" subject predicate object ">>" |
-| @terminals | |     | **# Productions for terminals**                                                                                                                                                                          |
+| @terminals | |     | # **Productions for terminals**                                                                                                                                                                          |
 | [144s]     | `LANGTAG`              | ::= | "`@`" `[ a-zA-Z] +` "`-`" `[ a-zA-Z0-9] +`                                                                                                                                                               |
 | [8]        | `EOL`                  | ::= | `[ #x0D#x0A] +`                                                                                                                                                                                          |
 | [10]       | `IRIREF`               | ::= | "`<`" `( [#x00-#x20```<>"{}\|^`\```] \|` UCHAR`) *` "`>`"                                                                        |
@@ -2495,7 +2495,7 @@ The EBNF used here is defined in XML 1.0 [EBNF-NOTATION].
 | [180]      | `AnnotationPatternPath`     | ::= | "{\|" PropertyListPathNotEmpty "\|}"                                                                          |
 | [181]      | `ExprQuotedTP`              | ::= | "<<" ExprVarOrTerm Verb ExprVarOrTerm ">>" |
 | [182]      | `ExprVarOrTerm`             | ::= | iri `\| \|` RDFLiteral NumericLiteral BooleanLiteral Var ExprQuotedTP |
-| @terminals | |     | **# Productions for terminals**                                                                                                                                                                          |
+| @terminals | |     | # **Productions for terminals**                                                                                                                                                                          |
 | [139]      | `IRIREF`                    | ::= | "`<`" `( [] --#x20] )` "`>`"                                                                                                                                                                             |
 | [140]      | `PNAME_NS`                  | ::= | PN_PREFIX`?` "`:`"                                                                                                           |
 | [141]      | `PNAME_LN`                  | ::= | PNAME_NS PN_LOCAL                                  |

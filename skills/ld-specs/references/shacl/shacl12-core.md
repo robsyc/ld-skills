@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/shacl12-core/
 family: shacl
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-11-16
-fetched: 2026-11-23
+spec_date: 2026-11-26
+fetched: 2026-11-30
 ---
 
 # SHACL 1.2 Core
@@ -37,6 +37,7 @@ fetched: 2026-11-23
     - 3.1.4 Declaring the Severity of a Shape or Constraint
     - 3.1.5 Declaring Messages for a Shape or Constraint
     - 3.1.6 Deactivating Shapes and Constraints
+    - 3.1.7 Conditional Shapes (sh:condition)
   - 3.2 Node Shapes
   - 3.3 Property Shapes
 - 4 SHACL Property Paths
@@ -440,6 +441,37 @@ Here is the data we want to describe and validate:
 > ex:birthDate "1971-07-07"^^xsd:date ; # Extra birthDate
 > ex:worksFor ex:UntypedCompany . # Untyped company
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person",
+> 			"ex:ssn": "987-65-432A"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person",
+> 			"ex:ssn": [
+> 				"123-45-6789",
+> 				"124-35-6789"
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:Calvin",
+> 			"@type": "ex:Person",
+> 			"ex:birthDate": {
+> 				"@type": "xsd:date",
+> 				"@value": "1971-07-07"
+> 			},
+> 			"ex:worksFor": {
+> 				"@id": "ex:UntypedCompany"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > **What is wrong here?**
 >
 > - **Alice** has an SSN — but it does not match the correct pattern.
@@ -490,6 +522,106 @@ of this as a *domain model* or an *ontology*.
 > sh:name "works for"@en ;
 > sh:description "The companies that a person works for."@en ;
 > .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Person",
+> 			"@type": "rdfs:Class",
+> 			"rdfs:comment": {
+> 				"@language": "en",
+> 				"@value": "A human being."
+> 			},
+> 			"rdfs:label": {
+> 				"@language": "en",
+> 				"@value": "Person"
+> 			},
+> 			"rdfs:subClassOf": {
+> 				"@id": "rdfs:Resource"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonShape",
+> 			"@type": "sh:NodeShape",
+> 			"rdfs:comment": {
+> 				"@language": "en",
+> 				"@value": "A shape that applies to all instances of Person."
+> 			},
+> 			"rdfs:label": {
+> 				"@language": "en",
+> 				"@value": "Person shape"
+> 			},
+> 			"sh:closed": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "true"
+> 			},
+> 			"sh:ignoredProperties": {
+> 				"@list": [
+> 					{
+> 						"@id": "rdf:type"
+> 					}
+> 				]
+> 			},
+> 			"sh:property": [
+> 				{
+> 					"@id": "ex:PersonShape-ssn"
+> 				},
+> 				{
+> 					"@id": "ex:PersonShape-worksFor"
+> 				}
+> 			],
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonShape-ssn",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@id": "xsd:string"
+> 			},
+> 			"sh:description": {
+> 				"@language": "en",
+> 				"@value": "A person's unique identifier in the US."
+> 			},
+> 			"sh:maxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:name": {
+> 				"@language": "en",
+> 				"@value": "social security number"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:ssn"
+> 			},
+> 			"sh:pattern": "^\\d{3}-\\d{2}-\\d{4}$"
+> 		},
+> 		{
+> 			"@id": "ex:PersonShape-worksFor",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:class": {
+> 				"@id": "ex:Company"
+> 			},
+> 			"sh:description": {
+> 				"@language": "en",
+> 				"@value": "The companies that a person works for."
+> 			},
+> 			"sh:name": {
+> 				"@language": "en",
+> 				"@value": "works for"
+> 			},
+> 			"sh:nodeKind": {
+> 				"@id": "sh:IRI"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:worksFor"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 >
 > **Let us break that down:**
 >
@@ -611,6 +743,77 @@ The following Turtle example shows these two syntactic variations in action.
 > sh:closed true ; # No other properties are allowed
 > sh:ignoredProperties ( rdf:type ) ; # except for rdf:type
 > .
+>
+> ```
+> {
+> 	"@id": "ex:Person",
+> 	"@type": "sh:ShapeClass",
+> 	"rdfs:comment": {
+> 		"@language": "en",
+> 		"@value": "A human being."
+> 	},
+> 	"rdfs:label": {
+> 		"@language": "en",
+> 		"@value": "Person"
+> 	},
+> 	"rdfs:subClassOf": {
+> 		"@id": "rdfs:Resource"
+> 	},
+> 	"sh:closed": {
+> 		"@type": "xsd:boolean",
+> 		"@value": "true"
+> 	},
+> 	"sh:ignoredProperties": {
+> 		"@list": [
+> 			{
+> 				"@id": "rdf:type"
+> 			}
+> 		]
+> 	},
+> 	"sh:property": [
+> 		{
+> 			"sh:datatype": {
+> 				"@id": "xsd:string"
+> 			},
+> 			"sh:description": {
+> 				"@language": "en",
+> 				"@value": "A person's unique identifier in the US."
+> 			},
+> 			"sh:maxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:name": {
+> 				"@language": "en",
+> 				"@value": "social security number"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:ssn"
+> 			},
+> 			"sh:pattern": "^\\d{3}-\\d{2}-\\d{4}$"
+> 		},
+> 		{
+> 			"sh:class": {
+> 				"@id": "ex:Company"
+> 			},
+> 			"sh:description": {
+> 				"@language": "en",
+> 				"@value": "The companies that a person works for."
+> 			},
+> 			"sh:name": {
+> 				"@language": "en",
+> 				"@value": "works for"
+> 			},
+> 			"sh:nodeKind": {
+> 				"@id": "sh:IRI"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:worksFor"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 #### 2.6 Introducing some SHACL Terminology
 
@@ -657,6 +860,8 @@ sh:name (§6.11.1) : xsd:string or rdf:dirLangString or rdf:langString
 sh:description : text
 
 sh:deactivated (§3.1.6) : xsd:boolean
+
+sh:condition (§3.1.7) : sh:Shape
 
 sh:message (§3.1.5) : text
 
@@ -707,6 +912,7 @@ A *shape* is an [IRI](https://www.w3.org/TR/rdf12-concepts/#dfn-iri) or [blank n
 - `s` is [subject](https://www.w3.org/TR/rdf12-concepts/#dfn-subject) of a triple that has a parameter as [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate).
 - `s` is a value of a shape-expecting, non-list-taking parameter such as `sh:node`,
   or a member of a SHACL list that is a value of a shape-expecting and list-taking parameter such as `sh:or`.
+- `s` is a value of `sh:condition`.
 
 Note that the definition above does not include all of the syntax rules of well-formed shapes.
 Those are found throughout the document and summarized in Appendix 6.12 Summary of SHACL Syntax Rules (§6.12).
@@ -759,6 +965,35 @@ The following example specifies that the values of `ex:customer` have to be SHAC
 > sh:class ex:Customer ;
 > sh:class ex:Person ;
 > .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:InvoiceShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:InvoiceShape-customer"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:InvoiceShape-customer",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:class": [
+> 				{
+> 					"@id": "ex:Customer"
+> 				},
+> 				{
+> 					"@id": "ex:Person"
+> 				}
+> 			],
+> 			"sh:path": {
+> 				"@id": "ex:customer"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 Some constraint components such as `sh:PatternConstraintComponent` (§6.10.4.3) declare more than one parameter.
 Shapes that have more than one value for any of the parameters of such components are ill-formed.
@@ -779,6 +1014,28 @@ One way to bypass this syntax rule is to spread the constraints across multiple 
 > sh:path ex:name ;
 > sh:pattern "End$" ;
 > ] .
+>
+> ```
+> {
+> 	"@id": "ex:MultiplePatternsShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:property": [
+> 		{
+> 			"sh:flags": "i",
+> 			"sh:path": {
+> 				"@id": "ex:name"
+> 			},
+> 			"sh:pattern": "^Start"
+> 		},
+> 		{
+> 			"sh:path": {
+> 				"@id": "ex:name"
+> 			},
+> 			"sh:pattern": "End$"
+> 		}
+> 	]
+> }
+> ```
 
 Constraint components are associated with *validators*, which provide instructions (for example expressed via SPARQL queries)
 on how the parameters are used to validate data.
@@ -848,8 +1105,33 @@ With the example data below, only `ex:Alice` is the target of the provided shape
 > a sh:NodeShape ;
 > sh:targetNode ex:Alice .
 >
+> ```
+> {
+> 	"@id": "ex:PersonShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:targetNode": {
+> 		"@id": "ex:Alice"
+> 	}
+> }
+> ```
+>
 > ex:Alice a ex:Person .
 > ex:Bob a ex:Person .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person"
+> 		}
+> 	]
+> }
+> ```
 
 ###### 3.1.3.2 Class-based Targets (sh:targetClass)
 
@@ -868,8 +1150,37 @@ If `s` is a shape in a shapes graph `SG` and `s` has value `c` for `sh:targetCla
 > a sh:NodeShape ;
 > sh:targetClass ex:Person .
 >
+> ```
+> {
+> 	"@id": "ex:PersonShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:targetClass": {
+> 		"@id": "ex:Person"
+> 	}
+> }
+> ```
+>
 > ex:Alice a ex:Person . ex:Bob a ex:Person .
 > ex:NewYork a ex:Place .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person"
+> 		},
+> 		{
+> 			"@id": "ex:NewYork",
+> 			"@type": "ex:Place"
+> 		}
+> 	]
+> }
+> ```
 
 In this example, only `ex:Alice` and `ex:Bob` are focus nodes.
 Note that, according to the SHACL instance definition, all the `rdfs:subClassOf` declarations needed to walk the class hierarchy need to exist in the data graph.
@@ -882,6 +1193,27 @@ In the following example, the selected focus node is only `ex:Who`.
 >
 > ex:Doctor rdfs:subClassOf ex:Person . ex:Who a ex:Doctor .
 > ex:House a ex:Nephrologist .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Doctor",
+> 			"rdfs:subClassOf": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:House",
+> 			"@type": "ex:Nephrologist"
+> 		},
+> 		{
+> 			"@id": "ex:Who",
+> 			"@type": "ex:Doctor"
+> 		}
+> 	]
+> }
+> ```
 
 Note that the `rdfs:subClassOf` triples may be queried from the shapes graph (see 6.4 Graph for rdfs:subClassOf Triples (§6.4)) in which case the `rdfs:subClassOf` triple
 from the example above would not be required to be in the data graph.
@@ -916,8 +1248,33 @@ In the following example, `ex:Alice` is a focus node, because it is a SHACL inst
 >
 > ex:Person **a rdfs:Class**, sh:NodeShape .
 >
+> ```
+> {
+> 	"@id": "ex:Person",
+> 	"@type": [
+> 		"rdfs:Class",
+> 		"sh:NodeShape"
+> 	]
+> }
+> ```
+>
 > ex:Alice a ex:Person .
 > ex:NewYork a ex:Place .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person"
+> 		},
+> 		{
+> 			"@id": "ex:NewYork",
+> 			"@type": "ex:Place"
+> 		}
+> 	]
+> }
+> ```
 
 In the following variation of the example above, `ex:Person` is declared as an instance of `sh:ShapeClass`,
 with the same interpretation.
@@ -926,6 +1283,13 @@ with the same interpretation.
 > Example 11: An example of an implicit class target using sh:ShapeClass
 >
 > ex:Person **a sh:ShapeClass** .
+>
+> ```
+> {
+> 	"@id": "ex:Person",
+> 	"@type": "sh:ShapeClass"
+> }
+> ```
 
 ###### 3.1.3.4 Subjects-of targets (sh:targetSubjectsOf)
 
@@ -945,8 +1309,37 @@ data graph `DG` that are [subjects](https://www.w3.org/TR/rdf12-concepts/#dfn-su
 > a sh:NodeShape ;
 > sh:targetSubjectsOf ex:knows .
 >
+> ```
+> {
+> 	"@id": "ex:TargetSubjectsOfExampleShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:targetSubjectsOf": {
+> 		"@id": "ex:knows"
+> 	}
+> }
+> ```
+>
 > ex:Alice ex:knows ex:Bob .
 > ex:Bob ex:livesIn ex:NewYork .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:knows": {
+> 				"@id": "ex:Bob"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:livesIn": {
+> 				"@id": "ex:NewYork"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 In the example above, only `ex:Alice` is validated against the given shape,
 because it is the [subject](https://www.w3.org/TR/rdf12-concepts/#dfn-subject) of a [triple](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-triple) that has `ex:knows` as its [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate).
@@ -969,8 +1362,37 @@ data graph `DG` that are [objects](https://www.w3.org/TR/rdf12-concepts/#dfn-obj
 > a sh:NodeShape ;
 > sh:targetObjectsOf ex:knows .
 >
+> ```
+> {
+> 	"@id": "ex:TargetObjectsOfExampleShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:targetObjectsOf": {
+> 		"@id": "ex:knows"
+> 	}
+> }
+> ```
+>
 > ex:Alice ex:knows ex:Bob .
 > ex:Bob ex:livesIn ex:NewYork .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:knows": {
+> 				"@id": "ex:Bob"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:livesIn": {
+> 				"@id": "ex:NewYork"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 In the example above, only `ex:Bob` is validated against the given shape,
 because it is the [object](https://www.w3.org/TR/rdf12-concepts/#dfn-object) of a [triple](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-triple) that has `ex:knows` as its [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate).
@@ -1005,10 +1427,70 @@ If `s` is a shape in a shapes graph `SG` and `s` has value `w` for `sh:targetWhe
 > sh:maxCount 1 ;
 > ] .
 >
+> ```
+> {
+> 	"@id": "ex:AdultPerson",
+> 	"@type": "sh:NodeShape",
+> 	"sh:property": {
+> 		"sh:class": {
+> 			"@id": "ex:Person"
+> 		},
+> 		"sh:maxCount": {
+> 			"@type": "xsd:integer",
+> 			"@value": "1"
+> 		},
+> 		"sh:minCount": {
+> 			"@type": "xsd:integer",
+> 			"@value": "1"
+> 		},
+> 		"sh:path": {
+> 			"@id": "ex:votedFor"
+> 		}
+> 	},
+> 	"sh:targetWhere": {
+> 		"sh:class": {
+> 			"@id": "ex:Person"
+> 		},
+> 		"sh:property": {
+> 			"sh:minCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:minInclusive": {
+> 				"@type": "xsd:integer",
+> 				"@value": "18"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:age"
+> 			}
+> 		}
+> 	}
+> }
+> ```
+>
 > ex:Alice a ex:Person .
 >
 > ex:Bob a ex:Person ;
 > ex:age 21 .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person",
+> 			"ex:age": {
+> 				"@type": "xsd:integer",
+> 				"@value": "21"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 In this example, only `ex:Bob` is a focus node of `ex:AdultPerson` because he conforms to the two constraints defined by the `sh:targetWhere` shape.
 Based on the `sh:class` constraint, he is a SHACL instance of `ex:Person` and his `ex:age` is 18 or greater.
@@ -1062,10 +1544,35 @@ With the example data below, only `ex:Alice` is the target of the provided shape
 > ex:PersonShape
 > a sh:NodeShape .
 >
+> ```
+> {
+> 	"@id": "ex:PersonShape",
+> 	"@type": "sh:NodeShape"
+> }
+> ```
+>
 > ex:Alice a ex:Person ;
 > sh:shape ex:PersonShape .
 >
 > ex:Bob a ex:Person .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person",
+> 			"sh:shape": {
+> 				"@id": "ex:PersonShape"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person"
+> 		}
+> 	]
+> }
+> ```
 
 ##### 3.1.4 Declaring the Severity of a Shape or Constraint
 
@@ -1126,8 +1633,78 @@ The following example illustrates this.
 > sh:message "Zu viele Zeichen"@de ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:MyShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": [
+> 				{
+> 					"@id": "ex:MyShape-myProperty1"
+> 				},
+> 				{
+> 					"@id": "ex:MyShape-myProperty2"
+> 				}
+> 			],
+> 			"sh:targetNode": {
+> 				"@id": "ex:MyInstance"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:MyShape-myProperty1",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@id": "xsd:string"
+> 			},
+> 			"sh:minCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:myProperty"
+> 			},
+> 			"sh:severity": {
+> 				"@id": "sh:Warning"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:MyShape-myProperty2",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:maxLength": {
+> 				"@type": "xsd:integer",
+> 				"@value": "10"
+> 			},
+> 			"sh:message": [
+> 				{
+> 					"@language": "en",
+> 					"@value": "Too many characters"
+> 				},
+> 				{
+> 					"@language": "de",
+> 					"@value": "Zu viele Zeichen"
+> 				}
+> 			],
+> 			"sh:path": {
+> 				"@id": "ex:myProperty"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:MyInstance
 > ex:myProperty "http://toomanycharacters"^^xsd:anyURI .
+>
+> ```
+> {
+> 	"@id": "ex:MyInstance",
+> 	"ex:myProperty": {
+> 		"@type": "xsd:anyURI",
+> 		"@value": "http://toomanycharacters"
+> 	}
+> }
+> ```
 >
 > [
 > a sh:ValidationReport ;
@@ -1153,6 +1730,72 @@ The following example illustrates this.
 > sh:sourceShape ex:MyShape-myProperty2 ;
 > ]
 > ] .
+>
+> ```
+> {
+> 	"@type": "sh:ValidationReport",
+> 	"sh:conforms": {
+> 		"@type": "xsd:boolean",
+> 		"@value": "false"
+> 	},
+> 	"sh:result": [
+> 		{
+> 			"@type": "sh:ValidationResult",
+> 			"sh:focusNode": {
+> 				"@id": "ex:MyInstance"
+> 			},
+> 			"sh:resultPath": {
+> 				"@id": "ex:myProperty"
+> 			},
+> 			"sh:resultSeverity": {
+> 				"@id": "sh:Warning"
+> 			},
+> 			"sh:sourceConstraintComponent": {
+> 				"@id": "sh:DatatypeConstraintComponent"
+> 			},
+> 			"sh:sourceShape": {
+> 				"@id": "ex:MyShape-myProperty1"
+> 			},
+> 			"sh:value": {
+> 				"@type": "xsd:anyURI",
+> 				"@value": "http://toomanycharacters"
+> 			}
+> 		},
+> 		{
+> 			"@type": "sh:ValidationResult",
+> 			"sh:focusNode": {
+> 				"@id": "ex:MyInstance"
+> 			},
+> 			"sh:resultMessage": [
+> 				{
+> 					"@language": "en",
+> 					"@value": "Too many characters"
+> 				},
+> 				{
+> 					"@language": "de",
+> 					"@value": "Zu viele Zeichen"
+> 				}
+> 			],
+> 			"sh:resultPath": {
+> 				"@id": "ex:myProperty"
+> 			},
+> 			"sh:resultSeverity": {
+> 				"@id": "sh:Violation"
+> 			},
+> 			"sh:sourceConstraintComponent": {
+> 				"@id": "sh:MaxLengthConstraintComponent"
+> 			},
+> 			"sh:sourceShape": {
+> 				"@id": "ex:MyShape-myProperty2"
+> 			},
+> 			"sh:value": {
+> 				"@type": "xsd:anyURI",
+> 				"@value": "http://toomanycharacters"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 The following example is a variation of the shapes graph above, but using reification to
 specify the severity of individual constraints:
@@ -1265,9 +1908,48 @@ In cases where shapes are imported from other graphs, the `sh:deactivated true` 
 > sh:minCount 1 ;
 > sh:deactivated true .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:PersonShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:PersonShape-name"
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonShape-name",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:deactivated": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "true"
+> 			},
+> 			"sh:minCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:name"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > With the following data, no constraint violation will be reported even though the instance does not have any value for `ex:name`.
 >
 > ex:JohnDoe a ex:Person .
+>
+> ```
+> {
+> 	"@id": "ex:JohnDoe",
+> 	"@type": "ex:Person"
+> }
+> ```
 
 The following variation uses reification to deactivate just the `sh:minCount` constraint without affecting other constraints at the same property shape.
 > **Example:**
@@ -1284,6 +1966,163 @@ The following variation uses reification to deactivate just the `sh:minCount` co
 > sh:path ex:name ;
 > sh:minCount 1 {| sh:deactivated true |} ;
 > sh:maxCount 1 .
+
+##### 3.1.7 Conditional Shapes (sh:condition)
+
+A shape may have values for the property `sh:condition` to specify shapes that a focus node needs to conform to before it is validated against the constraints of the shape.
+These values are called the *conditions* of the shape.
+Both node shapes and property shapes can have conditions.
+
+The values of `sh:condition` in a shape must be well-formed shapes.
+
+A focus node *meets the conditions* of a shape if and only if it conforms to each of the conditions of the shape.
+In particular, every focus node meets the conditions of a shape that has no values for `sh:condition`.
+A shape is ignored during the validation of a focus node that does not meet its conditions:
+the validation results of that focus node against the shape are empty, and therefore
+the focus node conforms to the shape.
+
+If the conformance checking of a focus node against a condition of a shape produces a failure, then the validation of the focus node against the shape *MUST* also produce a failure.
+
+If a condition `C` is a SHACL instance of both `sh:NodeShape` and `rdfs:Class`,
+then the focus node also needs to conform to the SHACL superclasses of `C` that are SHACL instances of both `sh:NodeShape` and `rdfs:Class`.
+This is similar to how implicit class targets (§3.1.3.3) are interpreted.
+
+The conditions of a shape are always checked against the focus node, also for property shapes,
+where the constraints apply to the value nodes.
+The conditions apply regardless of how the focus node was produced: they apply to the target nodes of a shape that declares its own targets as well as to the nodes that are validated
+against the shape through shape-expecting parameters such as `sh:node` or `sh:property`,
+and to the nodes for which conformance checking against the shape is performed in any other way.
+The validation results that are produced while checking the conditions are not validation results of the shape.
+
+*The remainder of this section is non-normative.*
+
+Conditions express constraints that only apply to some of the focus nodes,
+without the need to state the condition a second time in negated form, as would be needed
+when the same intent is expressed using `sh:or` (§6.10.7.3) and `sh:not` (§6.10.7.1).
+The validation results are those of the conditional shape itself, including its `sh:message` (§3.1.5) and `sh:severity` (§3.1.4).
+
+A focus node conforms to a deactivated shape.
+Therefore, deactivated conditions have no effect.
+As with all conformance checking, the set of disallowed severity levels of the surrounding
+validation process applies to the conditions too: by default a focus node does not meet a
+condition that produces a validation result with severity `sh:Warning`.
+
+Conditions do not change the targets of a shape.
+They also do not affect the features of shapes that are not about validation,
+for example the `sh:values` (§3.3) of a property shape.
+
+Conditions also have no impact on `sh:closed` (§6.10.9.1):
+the property of a property shape that is a value of `sh:property` is among the allowed
+properties of a closed shape even for focus nodes that do not meet the conditions of that property shape.
+> **Note:**
+>
+> > **Note:**
+> >
+> > Note
+>
+> The property `sh:condition` is also used by SHACL Inference Rules [shacl12-inference-rules]
+> to state the shapes that focus nodes need to conform to before a rule is executed on them.
+
+The following example illustrates the use of `sh:condition` at a node shape that declares its own target.
+The postal code is only required for addresses in the US.
+> **Example:**
+>
+> Example 21: A conditional node shape with a target
+>
+> ex:USAddressShape
+> a sh:NodeShape ;
+> sh:targetClass ex:Address ;
+> sh:condition [
+> sh:property [
+> sh:path ex:country ;
+> sh:hasValue "US" ;
+> ] ;
+> ] ;
+> sh:property [
+> sh:path ex:postalCode ;
+> sh:minCount 1 ;
+> sh:message "Postal code is required for US addresses." ;
+> ] .
+>
+> ex:ValidUSAddress
+> a ex:Address ;
+> ex:country "US" ;
+> ex:postalCode "12345" .
+>
+> ex:InvalidUSAddress a ex:Address ;
+> ex:country "US" .
+>
+> ex:OtherAddress # Does not meet the condition, so the postal code is not required
+> a ex:Address ;
+> ex:country "DE" .
+
+Conditions can also be used at shapes that are nested within other shapes.
+In the following example, the condition is stated at a property shape and applies to
+each address that is a value of `ex:address`, because those addresses are the focus nodes
+of that property shape.
+> **Example:**
+>
+> Example 22: A conditional property shape nested in another shape
+>
+> ex:LocalBusinessShape
+> a sh:NodeShape ;
+> sh:targetClass ex:LocalBusiness ;
+> sh:property [
+> sh:path ex:address ;
+> sh:minCount 1 ;
+> sh:node [
+> a sh:NodeShape ;
+> sh:property [
+> sh:condition [
+> sh:property [
+> sh:path ex:country ;
+> sh:hasValue "US" ;
+> ] ;
+> ] ;
+> sh:path ex:postalCode ;
+> sh:minCount 1 ;
+> sh:message "Postal code is required for US addresses." ;
+> ] ;
+> ] ;
+> ] .
+>
+> ex:ValidBusiness
+> a ex:LocalBusiness ;
+> ex:address [ ex:country "DE" ] ;
+> ex:address [ ex:country "US" ; ex:postalCode "12345" ] .
+>
+> ex:InvalidBusiness a ex:LocalBusiness ;
+> ex:address [ ex:country "US" ] .
+
+The same can be expressed with a conditional node shape, which is useful if the condition applies to
+multiple constraints:
+> **Example:**
+>
+> Example 23: A conditional node shape nested in another shape
+>
+> ex:LocalBusinessShape
+> a sh:NodeShape ;
+> sh:targetClass ex:LocalBusiness ;
+> sh:property [
+> sh:path ex:address ;
+> sh:minCount 1 ;
+> sh:node [
+> sh:condition [
+> sh:property [
+> sh:path ex:country ;
+> sh:hasValue "US" ;
+> ] ;
+> ] ;
+> sh:property [
+> sh:path ex:postalCode ;
+> sh:minCount 1 ;
+> ] ;
+> sh:property [
+> sh:path ex:state ;
+> sh:minCount 1 ;
+> ] ;
+> ] ;
+> ] .
 
 #### 3.2 Node Shapes
 
@@ -1316,7 +2155,7 @@ Note that the definitions of well-formed property shapes and node shapes make th
 The following example illustrates some syntax variations of property shapes.
 > **Example:**
 >
-> Example 21: Some syntax variations of property shapes
+> Example 24: Some syntax variations of property shapes
 >
 > ex:ExampleNodeShapeWithPropertyShapes
 > a sh:NodeShape ;
@@ -1335,6 +2174,65 @@ The following example illustrates some syntax variations of property shapes.
 > sh:description "We need at least one email for everyone you know"@en ;
 > sh:minCount 1 ;
 > .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:ExampleNodeShapeWithPropertyShapes",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": [
+> 				{
+> 					"sh:description": {
+> 						"@language": "en",
+> 						"@value": "We need at least one email value"
+> 					},
+> 					"sh:minCount": {
+> 						"@type": "xsd:integer",
+> 						"@value": "1"
+> 					},
+> 					"sh:name": {
+> 						"@language": "en",
+> 						"@value": "e-mail"
+> 					},
+> 					"sh:path": {
+> 						"@id": "ex:email"
+> 					}
+> 				},
+> 				{
+> 					"@id": "ex:ExampleNodeShapeWithPropertyShapes-knows-email"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:ExampleNodeShapeWithPropertyShapes-knows-email",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:description": {
+> 				"@language": "en",
+> 				"@value": "We need at least one email for everyone you know"
+> 			},
+> 			"sh:minCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:name": {
+> 				"@language": "en",
+> 				"@value": "Friend's e-mail"
+> 			},
+> 			"sh:path": {
+> 				"@list": [
+> 					{
+> 						"@id": "ex:knows"
+> 					},
+> 					{
+> 						"@id": "ex:email"
+> 					}
+> 				]
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ### 4. SHACL Property Paths
 
@@ -1352,7 +2250,7 @@ A node in an RDF graph is a well-formed *SHACL property path* `p` if it satisfie
 The following example illustrates some valid SHACL property paths, together with their SPARQL 1.2 equivalents.
 > **Example:**
 >
-> Example 22: Some valid property path expressions and their SPARQL 1.2 equivalents
+> Example 25: Some valid property path expressions and their SPARQL 1.2 equivalents
 >
 > \# SPARQL Property path: ex:parent
 > ex:SomeClass-predicateExample
@@ -1383,6 +2281,70 @@ The following example illustrates some valid SHACL property paths, together with
 > sh:path [
 > sh:alternativePath ( ex:father ex:mother )
 > ] .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:SomeClass-alternativePathExample",
+> 			"sh:path": {
+> 				"sh:alternativePath": {
+> 					"@list": [
+> 						{
+> 							"@id": "ex:father"
+> 						},
+> 						{
+> 							"@id": "ex:mother"
+> 						}
+> 					]
+> 				}
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:SomeClass-complexPathExample",
+> 			"sh:path": {
+> 				"@list": [
+> 					{
+> 						"@id": "rdf:type"
+> 					},
+> 					{
+> 						"sh:zeroOrMorePath": {
+> 							"@id": "rdfs:subClassOf"
+> 						}
+> 					}
+> 				]
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:SomeClass-inversePathExample",
+> 			"sh:path": {
+> 				"sh:inversePath": {
+> 					"@id": "ex:parent"
+> 				}
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:SomeClass-predicateExample",
+> 			"sh:path": {
+> 				"@id": "ex:parent"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:SomeClass-sequencePathExample",
+> 			"sh:path": {
+> 				"@list": [
+> 					{
+> 						"@id": "ex:parent"
+> 					},
+> 					{
+> 						"@id": "ex:firstName"
+> 					}
+> 				]
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 #### 4.1 Predicate Paths
 
@@ -1546,7 +2508,7 @@ The processor then uses `<http://example.com/shapes/company>` to identify that g
 when following further `owl:imports` statements, in this case importing `<http://example.com/shapes/base>`.
 > **Example:**
 >
-> Example 23: Importing a versioned shapes graph using owl:versionIRI
+> Example 26: Importing a versioned shapes graph using owl:versionIRI
 >
 > \# Shapes graph that imports a versioned shapes module
 > <http://example.com/shapes/myapp>
@@ -1564,18 +2526,24 @@ when following further `owl:imports` statements, in this case importing `<http:/
 > {
 > 	"@graph": [
 > 		{
-> 			"@id": "http://example.com/shapes/myapp",
-> 			"owl:imports": {
-> 				"@id": "http://example.com/shapes/company/v2"
+> 			"@id": "ex:PersonShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"sh:class": {
+> 					"@id": "ex:Company"
+> 				},
+> 				"sh:path": {
+> 					"@id": "ex:worksFor"
+> 				}
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
 > 			}
 > 		},
 > 		{
-> 			"@id": "ex:PersonShape",
-> 			"@type": "sh:NodeShape",
-> 			"sh:targetClass": { "@id": "ex:Person" },
-> 			"sh:property": {
-> 				"sh:path": { "@id": "ex:worksFor" },
-> 				"sh:class": { "@id": "ex:Company" }
+> 			"@id": "http://example.com/shapes/myapp",
+> 			"owl:imports": {
+> 				"@id": "http://example.com/shapes/company/v2"
 > 			}
 > 		}
 > 	]
@@ -1600,22 +2568,31 @@ when following further `owl:imports` statements, in this case importing `<http:/
 > {
 > 	"@graph": [
 > 		{
-> 			"@id": "http://example.com/shapes/company",
-> 			"owl:versionIRI": {
-> 				"@id": "http://example.com/shapes/company/v2"
+> 			"@id": "ex:CompanyShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"sh:datatype": {
+> 					"@id": "xsd:string"
+> 				},
+> 				"sh:minCount": {
+> 					"@type": "xsd:integer",
+> 					"@value": "1"
+> 				},
+> 				"sh:path": {
+> 					"@id": "ex:name"
+> 				}
 > 			},
-> 			"owl:imports": {
-> 				"@id": "http://example.com/shapes/base"
+> 			"sh:targetClass": {
+> 				"@id": "ex:Company"
 > 			}
 > 		},
 > 		{
-> 			"@id": "ex:CompanyShape",
-> 			"@type": "sh:NodeShape",
-> 			"sh:targetClass": { "@id": "ex:Company" },
-> 			"sh:property": {
-> 				"sh:path": { "@id": "ex:name" },
-> 				"sh:minCount": 1,
-> 				"sh:datatype": { "@id": "xsd:string" }
+> 			"@id": "http://example.com/shapes/company",
+> 			"owl:imports": {
+> 				"@id": "http://example.com/shapes/base"
+> 			},
+> 			"owl:versionIRI": {
+> 				"@id": "http://example.com/shapes/company/v2"
 > 			}
 > 		}
 > 	]
@@ -1709,12 +2686,27 @@ so the same strategy of resolving a shapes graph IRI from a version IRI, describ
 In the following example, a SHACL processor *SHOULD* use the union of `ex:graph-shapes1` and `ex:graph-shapes2` graphs (and their `owl:imports`) as the shapes graph when validating the given graph.
 > **Example:**
 >
-> Example 24: Using sh:shapesGraph to link to shapes graphs from a data graph
+> Example 27: Using sh:shapesGraph to link to shapes graphs from a data graph
 >
 > <http://example.com/myDataGraph>
 > a sh:DataGraph ;
 > sh:shapesGraph ex:graph-shapes1 ;
 > sh:shapesGraph ex:graph-shapes2 .
+>
+> ```
+> {
+> 	"@id": "http://example.com/myDataGraph",
+> 	"@type": "sh:DataGraph",
+> 	"sh:shapesGraph": [
+> 		{
+> 			"@id": "ex:graph-shapes1"
+> 		},
+> 		{
+> 			"@id": "ex:graph-shapes2"
+> 		}
+> 	]
+> }
+> ```
 
 #### 6.6 Linking shapes graphs to data graphs (sh:dataGraph)
 
@@ -1726,11 +2718,21 @@ consistent with the treatment of `owl:imports` in data graphs (§6.2).
 In the following example, the shapes graph states that it is intended to validate the data graph `ex:bridges-2026`.
 > **Example:**
 >
-> Example 25: Using sh:dataGraph to link to a data graph from a shapes graph
+> Example 28: Using sh:dataGraph to link to a data graph from a shapes graph
 >
 > <http://example.com/myShapesGraph>
 > a sh:ShapesGraph ;
 > sh:dataGraph ex:bridges-2026 .
+>
+> ```
+> {
+> 	"@id": "http://example.com/myShapesGraph",
+> 	"@type": "sh:ShapesGraph",
+> 	"sh:dataGraph": {
+> 		"@id": "ex:bridges-2026"
+> 	}
+> }
+> ```
 
 #### 6.7 Validation
 
@@ -1744,8 +2746,8 @@ the validation results are the union of results of the validation of the data gr
 the validation results are the union of the results of the validation of all focus nodes that are in the target of the shape in the data graph.
 
 *Validation of a focus node against a shape:* Given a focus node in the data graph and a shape in the shapes graph,
-the validation results are the union of the results of the validation of the focus node against all constraints declared by the shape, unless the shape has been deactivated,
-in which case the validation results are empty.
+the validation results are the union of the results of the validation of the focus node against all constraints declared by the shape, unless the shape has been deactivated or the focus node does not meet the conditions of the shape,
+in which cases the validation results are empty.
 
 *Validation of a focus node against a constraint:* Given a focus node in the data graph and a constraint of kind `C` in the shapes graph,
 the validation results are defined by the validators of the constraint component `C`.
@@ -1801,7 +2803,7 @@ In addition, `sh:class`, `sh:datatype`, `sh:nodeKind`, `sh:rootClass` and `sh:un
 A shape `s1` in an RDF graph `G` *refers* to shape `s2` in `G` if it has `s2` as value for some non-list-taking,
 shape-expecting parameter of some constraint component or `s2` as a member of
 the value for some list-taking, shape-expecting parameter of some constraint component,
-or if it has `s2` as value for `sh:targetWhere`.
+or if it has `s2` as value for `sh:targetWhere` or `sh:condition`.
 A shape in an RDF graph `G` is a *recursive shape* in `G` if it is related to
 itself by the transitive closure of the refers relationship in `G`.
 
@@ -1839,7 +2841,7 @@ The same set applies to the validation itself and to all conformance checks perf
 *Conformance checking* produces `true` if and only if a given focus node conforms to a given shape, and `false` otherwise.
 
 Note that all shape-expecting constraint parameters of SHACL Core
-rely on conformance checking.
+rely on conformance checking, and so do the conditions of shapes.
 In these cases, the validation results used to determine the outcome of conformance checking are
 separated from those of the surrounding validation process and typically do not end up in the same validation report
 (except perhaps as values of `sh:detail` (§6.9.2.6)).
@@ -1870,7 +2872,7 @@ This flexibility is for example needed in some large-scale dataset validation us
 The following graph represents an example of a validation report for the validation of a data graph that conforms to a shapes graph.
 > **Example:**
 >
-> Example 26: Example of a validation report for a conforming data graph
+> Example 29: Example of a validation report for a conforming data graph
 >
 > [ a sh:ValidationReport ;
 > sh:conforms true ;
@@ -1886,12 +2888,51 @@ The following graph represents an example of a validation report for the validat
 > sh:sourceShape ex:PersonShape-age ;
 > ]
 > ] .
+>
+> ```
+> {
+> 	"@type": "sh:ValidationReport",
+> 	"sh:conformanceDisallows": {
+> 		"@id": "sh:Violation"
+> 	},
+> 	"sh:conforms": {
+> 		"@type": "xsd:boolean",
+> 		"@value": "true"
+> 	},
+> 	"sh:result": {
+> 		"@type": "sh:ValidationResult",
+> 		"sh:focusNode": {
+> 			"@id": "ex:Bob"
+> 		},
+> 		"sh:resultMessage": {
+> 			"@language": "en",
+> 			"@value": "ex:age expects a literal of datatype xsd:integer."
+> 		},
+> 		"sh:resultPath": {
+> 			"@id": "ex:age"
+> 		},
+> 		"sh:resultSeverity": {
+> 			"@id": "sh:Warning"
+> 		},
+> 		"sh:sourceConstraintComponent": {
+> 			"@id": "sh:DatatypeConstraintComponent"
+> 		},
+> 		"sh:sourceShape": {
+> 			"@id": "ex:PersonShape-age"
+> 		},
+> 		"sh:value": {
+> 			"@language": "en",
+> 			"@value": "twenty two"
+> 		}
+> 	}
+> }
+> ```
 
 The following graph represents an example of a validation report for the validation of a data graph that does not conform to a shapes graph.
 Note that the specific value of `sh:resultMessage` is not mandated by SHACL and considered implementation-specific.
 > **Example:**
 >
-> Example 27: Example of a validation report for a non-conforming data graph
+> Example 30: Example of a validation report for a non-conforming data graph
 >
 > [ a sh:ValidationReport ;
 > sh:conforms false ;
@@ -1907,12 +2948,51 @@ Note that the specific value of `sh:resultMessage` is not mandated by SHACL and 
 > sh:sourceShape ex:PersonShape-age ;
 > ]
 > ] .
+>
+> ```
+> {
+> 	"@type": "sh:ValidationReport",
+> 	"sh:conformanceDisallows": {
+> 		"@id": "sh:Violation"
+> 	},
+> 	"sh:conforms": {
+> 		"@type": "xsd:boolean",
+> 		"@value": "false"
+> 	},
+> 	"sh:result": {
+> 		"@type": "sh:ValidationResult",
+> 		"sh:focusNode": {
+> 			"@id": "ex:Bob"
+> 		},
+> 		"sh:resultMessage": {
+> 			"@language": "en",
+> 			"@value": "ex:age expects a literal of datatype xsd:integer."
+> 		},
+> 		"sh:resultPath": {
+> 			"@id": "ex:age"
+> 		},
+> 		"sh:resultSeverity": {
+> 			"@id": "sh:Violation"
+> 		},
+> 		"sh:sourceConstraintComponent": {
+> 			"@id": "sh:DatatypeConstraintComponent"
+> 		},
+> 		"sh:sourceShape": {
+> 			"@id": "ex:PersonShape-age"
+> 		},
+> 		"sh:value": {
+> 			"@language": "en",
+> 			"@value": "twenty two"
+> 		}
+> 	}
+> }
+> ```
 
 A validation report *MAY* optionally provide information on shape assignments to focus nodes.
 The following graph represents an example of a validation report for the validation of a data graph that provides shape assignment information.
 > **Example:**
 >
-> Example 28: Example of a validation report providing shape assignment information
+> Example 31: Example of a validation report providing shape assignment information
 >
 > [ a sh:ValidationReport ;
 > sh:conforms true ;
@@ -2131,7 +3211,7 @@ because his email address has not been entered yet.
 Both `ex:Bob` and `ex:Carla` violate the `sh:minCount` constraint, but a tool may elect to hide the violation for `ex:Bob` while the one for `ex:Carla` gets rendered normally.
 > **Example:**
 >
-> Example 29: Example of the use of sh:incomplete
+> Example 32: Example of the use of sh:incomplete
 >
 > ex:PersonShape
 > a sh:NodeShape ;
@@ -2141,6 +3221,25 @@ Both `ex:Bob` and `ex:Carla` violate the `sh:minCount` constraint, but a tool ma
 > sh:minCount 1 ;
 > ] .
 >
+> ```
+> {
+> 	"@id": "ex:PersonShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:property": {
+> 		"sh:minCount": {
+> 			"@type": "xsd:integer",
+> 			"@value": "1"
+> 		},
+> 		"sh:path": {
+> 			"@id": "ex:email"
+> 		}
+> 	},
+> 	"sh:targetClass": {
+> 		"@id": "ex:Person"
+> 	}
+> }
+> ```
+>
 > ex:Alice
 > a ex:Person ;
 > ex:email "alice@example.org" .
@@ -2149,6 +3248,30 @@ Both `ex:Bob` and `ex:Carla` violate the `sh:minCount` constraint, but a tool ma
 > sh:incomplete true .
 >
 > ex:Carla a ex:Person .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person",
+> 			"ex:email": "alice@example.org"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person",
+> 			"sh:incomplete": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "true"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Carla",
+> 			"@type": "ex:Person"
+> 		}
+> 	]
+> }
+> ```
 
 In the following example, the data graph links to companies that are described in another graph.
 It uses `sh:incompleteURIStart` to declare all [IRIs](https://www.w3.org/TR/rdf12-concepts/#dfn-iri) of these companies as incomplete,
@@ -2158,7 +3281,7 @@ The violation for `ex:Alice` may therefore be hidden.
 The violation for `ex:Bob` is displayed normally, because his employer has been declared as complete using `sh:incomplete false`. `ex:Carla` conforms, because her employer is stated to be an `ex:Company`.
 > **Example:**
 >
-> Example 30: Example of the use of sh:incompleteURIStart
+> Example 33: Example of the use of sh:incompleteURIStart
 >
 > ex:PersonShape
 > a sh:NodeShape ;
@@ -2167,6 +3290,24 @@ The violation for `ex:Bob` is displayed normally, because his employer has been 
 > sh:path ex:worksFor ;
 > sh:class ex:Company ;
 > ] .
+>
+> ```
+> {
+> 	"@id": "ex:PersonShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:property": {
+> 		"sh:class": {
+> 			"@id": "ex:Company"
+> 		},
+> 		"sh:path": {
+> 			"@id": "ex:worksFor"
+> 		}
+> 	},
+> 	"sh:targetClass": {
+> 		"@id": "ex:Person"
+> 	}
+> }
+> ```
 >
 > @prefix comp: <http://example.org/companies/> .
 >
@@ -2187,6 +3328,52 @@ The violation for `ex:Bob` is displayed normally, because his employer has been 
 >
 > comp:Initech
 > a ex:Company .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person",
+> 			"ex:worksFor": {
+> 				"@id": "http://example.org/companies/ACME"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person",
+> 			"ex:worksFor": {
+> 				"@id": "http://example.org/companies/Globex"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Carla",
+> 			"@type": "ex:Person",
+> 			"ex:worksFor": {
+> 				"@id": "http://example.org/companies/Initech"
+> 			}
+> 		},
+> 		{
+> 			"@id": "http://example.org/companies/",
+> 			"sh:incompleteURIStart": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "true"
+> 			}
+> 		},
+> 		{
+> 			"@id": "http://example.org/companies/Globex",
+> 			"sh:incomplete": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "false"
+> 			}
+> 		},
+> 		{
+> 			"@id": "http://example.org/companies/Initech",
+> 			"@type": "ex:Company"
+> 		}
+> 	]
+> }
+> ```
 > **Note:**
 >
 > > **Note:**
@@ -2208,7 +3395,7 @@ The property shape with `sh:path sh:incomplete` has no constraints, but its `sh:
 Both `ex:Dave` and `ex:Erin` violate the `sh:minCount` constraint, but a tool may elect to hide the violation for `ex:Dave`.
 > **Example:**
 >
-> Example 31: Example of declaring incomplete nodes in the shapes graph
+> Example 34: Example of declaring incomplete nodes in the shapes graph
 >
 > ex:PersonShape
 > a sh:NodeShape ;
@@ -2229,11 +3416,76 @@ Both `ex:Dave` and `ex:Erin` violate the `sh:minCount` constraint, but a tool ma
 > sh:values true ;
 > ] .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:PersonShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"sh:minCount": {
+> 					"@type": "xsd:integer",
+> 					"@value": "1"
+> 				},
+> 				"sh:path": {
+> 					"@id": "ex:email"
+> 				}
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:WorkInProgressShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"sh:path": {
+> 					"@id": "sh:incomplete"
+> 				},
+> 				"sh:values": {
+> 					"@type": "xsd:boolean",
+> 					"@value": "true"
+> 				}
+> 			},
+> 			"sh:targetWhere": {
+> 				"sh:hasValue": {
+> 					"@id": "ex:WorkInProgress"
+> 				},
+> 				"sh:path": {
+> 					"@id": "ex:status"
+> 				}
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Dave a ex:Person ;
 > ex:status ex:WorkInProgress .
 >
 > ex:Erin a ex:Person ;
 > ex:status ex:Published .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Dave",
+> 			"@type": "ex:Person",
+> 			"ex:status": {
+> 				"@id": "ex:WorkInProgress"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Erin",
+> 			"@type": "ex:Person",
+> 			"ex:status": {
+> 				"@id": "ex:Published"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 > **Note:**
 >
 > > **Note:**
@@ -2341,7 +3593,7 @@ i.e., the values need to be SHACL instances of all of them.
 Use lists for union semantics.
 > **Example:**
 >
-> Example 32: Example of the use of sh:class
+> Example 35: Example of the use of sh:class
 >
 > ex:ClassExampleShape
 > a sh:NodeShape ;
@@ -2354,14 +3606,77 @@ Use lists for union semantics.
 > sh:class ex:PostalAddress ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:ClassExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:ClassExampleShape-address"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Bob"
+> 				},
+> 				{
+> 					"@id": "ex:Alice"
+> 				},
+> 				{
+> 					"@id": "ex:Carol"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:ClassExampleShape-address",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:class": {
+> 				"@id": "ex:PostalAddress"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:address"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Alice a ex:Person .
 > ex:Bob ex:address [ a ex:PostalAddress ; ex:city ex:Berlin ] . ex:Carol ex:address [ ex:city ex:Cairo ] .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:address": {
+> 				"@type": "ex:PostalAddress",
+> 				"ex:city": {
+> 					"@id": "ex:Berlin"
+> 				}
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Carol",
+> 			"ex:address": {
+> 				"ex:city": {
+> 					"@id": "ex:Cairo"
+> 				}
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 The following example illustrates the list-based syntax for `sh:class`,
 meaning that the values of the property `ex:pet` must be either cats or dogs.
 > **Example:**
 >
-> Example 33: Example of the use of sh:class with a list value
+> Example 36: Example of the use of sh:class with a list value
 >
 > ex:ClassListExampleShape
 > a sh:NodeShape ;
@@ -2374,12 +3689,84 @@ meaning that the values of the property `ex:pet` must be either cats or dogs.
 > sh:class ( ex:Cat ex:Dog ) ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:ClassListExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:ClassListExampleShape-pet"
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:ClassListExampleShape-pet",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:class": {
+> 				"@list": [
+> 					{
+> 						"@id": "ex:Cat"
+> 					},
+> 					{
+> 						"@id": "ex:Dog"
+> 					}
+> 				]
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:pet"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Tessie a ex:Cat .
 > ex:Rusty a ex:Dog .
 > ex:Fluffy a ex:Unicorn .
 >
 > ex:Alice a ex:Person ; ex:pet ex:Tessie, ex:Rusty .
 > ex:Bob a ex:Person ; ex:pet ex:Fluffy .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person",
+> 			"ex:pet": [
+> 				{
+> 					"@id": "ex:Tessie"
+> 				},
+> 				{
+> 					"@id": "ex:Rusty"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person",
+> 			"ex:pet": {
+> 				"@id": "ex:Fluffy"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Fluffy",
+> 			"@type": "ex:Unicorn"
+> 		},
+> 		{
+> 			"@id": "ex:Rusty",
+> 			"@type": "ex:Dog"
+> 		},
+> 		{
+> 			"@id": "ex:Tessie",
+> 			"@type": "ex:Cat"
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.1.2 sh:datatype
 
@@ -2412,7 +3799,7 @@ A [literal](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-literal) matches a dat
 The values of `sh:datatype` are typically [datatypes](https://www.w3.org/TR/rdf12-concepts/#dfn-datatype), such as `xsd:string`.
 > **Example:**
 >
-> Example 34: Shape with an IRI as sh:datatype property constraint
+> Example 37: Shape with an IRI as sh:datatype property constraint
 >
 > ex:DatatypeExampleShape
 > a sh:NodeShape ;
@@ -2425,12 +3812,72 @@ The values of `sh:datatype` are typically [datatypes](https://www.w3.org/TR/rdf1
 > sh:datatype xsd:integer ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:DatatypeExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:DatatypeExampleShape-age"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Alice"
+> 				},
+> 				{
+> 					"@id": "ex:Bob"
+> 				},
+> 				{
+> 					"@id": "ex:Carol"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:DatatypeExampleShape-age",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@id": "xsd:integer"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:age"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Alice ex:age "23"^^xsd:integer . ex:Bob ex:age "twenty two" . ex:Carol ex:age "23"^^xsd:int .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:age": {
+> 				"@type": "xsd:integer",
+> 				"@value": "23"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:age": "twenty two"
+> 		},
+> 		{
+> 			"@id": "ex:Carol",
+> 			"ex:age": {
+> 				"@type": "xsd:int",
+> 				"@value": "23"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 The following example illustrates the list-based syntax, meaning that all values of `rdfs:label` must be either `xsd:string` or `rdf:langString`.
 > **Example:**
 >
-> Example 35: Shape with a list of IRIs as sh:datatype property constraint
+> Example 38: Shape with a list of IRIs as sh:datatype property constraint
 >
 > ex:TextExampleShape
 > a sh:NodeShape ;
@@ -2443,7 +3890,73 @@ The following example illustrates the list-based syntax, meaning that all values
 > sh:datatype ( xsd:string rdf:langString ) ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:TextExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:TextExampleShape-label"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Estonia"
+> 				},
+> 				{
+> 					"@id": "ex:GreatBritain"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:TextExampleShape-label",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@list": [
+> 					{
+> 						"@id": "xsd:string"
+> 					},
+> 					{
+> 						"@id": "rdf:langString"
+> 					}
+> 				]
+> 			},
+> 			"sh:path": {
+> 				"@id": "rdfs:label"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Estonia rdfs:label "Estonia", "Estland"@de . ex:GreatBritain rdfs:label "Great Britain", "<b>Great</b> Britain"^^rdf:HTML .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Estonia",
+> 			"rdfs:label": [
+> 				"Estonia",
+> 				{
+> 					"@language": "de",
+> 					"@value": "Estland"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:GreatBritain",
+> 			"rdfs:label": [
+> 				"Great Britain",
+> 				{
+> 					"@type": "rdf:HTML",
+> 					"@value": "<b>Great</b> Britain"
+> 				}
+> 			]
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.1.3 sh:nodeKind
 
@@ -2477,29 +3990,101 @@ Any [triple term](https://www.w3.org/TR/rdf12-concepts/#dfn-triple-term) matches
 The following example states that all values of `ex:knows` need to be IRIs, at any subject.
 > **Example:**
 >
-> Example 36: Example of the use of sh:nodeKind with an IRI value
+> Example 39: Example of the use of sh:nodeKind with an IRI value
 >
 > ex:NodeKindExampleShape
 > a sh:NodeShape ;
 > sh:targetObjectsOf ex:knows ;
 > sh:nodeKind sh:IRI .
 >
+> ```
+> {
+> 	"@id": "ex:NodeKindExampleShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:nodeKind": {
+> 		"@id": "sh:IRI"
+> 	},
+> 	"sh:targetObjectsOf": {
+> 		"@id": "ex:knows"
+> 	}
+> }
+> ```
+>
 > ex:Bob ex:knows ex:Alice .
 > ex:Alice ex:knows "Bob" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:knows": "Bob"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:knows": {
+> 				"@id": "ex:Alice"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 The following example illustrates the list-based syntax, meaning that all values of `ex:knows` need to be IRIs or blank nodes, at any subject.
 > **Example:**
 >
-> Example 37: Example of the use of sh:nodeKind with a list of IRIs as value
+> Example 40: Example of the use of sh:nodeKind with a list of IRIs as value
 >
 > ex:NodeKindExampleShape
 > a sh:NodeShape ;
 > sh:targetObjectsOf ex:knows ;
 > sh:nodeKind ( sh:BlankNode sh:IRI ) .
 >
+> ```
+> {
+> 	"@id": "ex:NodeKindExampleShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:nodeKind": {
+> 		"@list": [
+> 			{
+> 				"@id": "sh:BlankNode"
+> 			},
+> 			{
+> 				"@id": "sh:IRI"
+> 			}
+> 		]
+> 	},
+> 	"sh:targetObjectsOf": {
+> 		"@id": "ex:knows"
+> 	}
+> }
+> ```
+>
 > ex:Bob ex:knows ex:Alice .
 > ex:Bob ex:knows _:john .
 > ex:Alice ex:knows "Bob" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:knows": "Bob"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:knows": [
+> 				{
+> 					"@id": "ex:Alice"
+> 				},
+> 				{
+> 					"@id": "_:b1"
+> 				}
+> 			]
+> 		}
+> 	]
+> }
+> ```
 
 ##### 6.10.2 Cardinality Constraint Components
 
@@ -2527,7 +4112,7 @@ there is a validation result.
 *The remainder of this section is non-normative.*
 > **Example:**
 >
-> Example 38: Example of the use of sh:minCount
+> Example 41: Example of the use of sh:minCount
 >
 > ex:MinCountExampleShape
 > a sh:PropertyShape ;
@@ -2535,7 +4120,47 @@ there is a validation result.
 > sh:path ex:name ;
 > sh:minCount 1 .
 >
+> ```
+> {
+> 	"@id": "ex:MinCountExampleShape",
+> 	"@type": "sh:PropertyShape",
+> 	"sh:minCount": {
+> 		"@type": "xsd:integer",
+> 		"@value": "1"
+> 	},
+> 	"sh:path": {
+> 		"@id": "ex:name"
+> 	},
+> 	"sh:targetNode": [
+> 		{
+> 			"@id": "ex:Alice"
+> 		},
+> 		{
+> 			"@id": "ex:Bob"
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Alice ex:name "Alice" . ex:Bob ex:givenName "Bob"@en .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:name": "Alice"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:givenName": {
+> 				"@language": "en",
+> 				"@value": "Bob"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.2.2 sh:maxCount
 
@@ -2558,7 +4183,7 @@ there is a validation result.
 *The remainder of this section is non-normative.*
 > **Example:**
 >
-> Example 39: Example of the use of sh:maxCount
+> Example 42: Example of the use of sh:maxCount
 >
 > ex:MaxCountExampleShape
 > a sh:NodeShape ;
@@ -2571,7 +4196,58 @@ there is a validation result.
 > sh:maxCount 1 ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:MaxCountExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:MaxCountExampleShape-birthDate"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Bob"
+> 				},
+> 				{
+> 					"@id": "ex:Alice"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:MaxCountExampleShape-birthDate",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:maxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:birthDate"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Bob ex:birthDate "May 5th 1990" . ex:Alice ex:birthDate "July 1st 1992", "1992-07-01" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:birthDate": [
+> 				"July 1st 1992",
+> 				"1992-07-01"
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:birthDate": "May 5th 1990"
+> 		}
+> 	]
+> }
+> ```
 
 ##### 6.10.3 Value Range Constraint Components
 
@@ -2580,7 +4256,7 @@ via operators such as `<`, `<=`, `>` and `>=`.
 The following example illustrates a typical use case of these constraint components.
 > **Example:**
 >
-> Example 40: Example of a numeric range constraint
+> Example 43: Example of a numeric range constraint
 >
 > ex:NumericRangeExampleShape
 > a sh:NodeShape ;
@@ -2594,7 +4270,75 @@ The following example illustrates a typical use case of these constraint compone
 > sh:maxInclusive 150 ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:NumericRangeExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:NumericRangeExampleShape-age"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Bob"
+> 				},
+> 				{
+> 					"@id": "ex:Alice"
+> 				},
+> 				{
+> 					"@id": "ex:Ted"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:NumericRangeExampleShape-age",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:maxInclusive": {
+> 				"@type": "xsd:integer",
+> 				"@value": "150"
+> 			},
+> 			"sh:minInclusive": {
+> 				"@type": "xsd:integer",
+> 				"@value": "0"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:age"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Bob ex:age 23 . ex:Alice ex:age 220 . ex:Ted ex:age "twenty one"@en .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:age": {
+> 				"@type": "xsd:integer",
+> 				"@value": "220"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:age": {
+> 				"@type": "xsd:integer",
+> 				"@value": "23"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Ted",
+> 			"ex:age": {
+> 				"@language": "en",
+> 				"@value": "twenty one"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.3.1 sh:minExclusive
 
@@ -2728,7 +4472,7 @@ there is a validation result with `v` as `sh:value`.
 *The remainder of this section is non-normative.*
 > **Example:**
 >
-> Example 41: Example of the use of sh:minLength and sh:maxLength
+> Example 44: Example of the use of sh:minLength and sh:maxLength
 >
 > ex:PasswordExampleShape
 > a sh:NodeShape ;
@@ -2742,7 +4486,59 @@ there is a validation result with `v` as `sh:value`.
 > sh:maxLength 10 ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:PasswordExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:PasswordExampleShape-password"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Bob"
+> 				},
+> 				{
+> 					"@id": "ex:Alice"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:PasswordExampleShape-password",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:maxLength": {
+> 				"@type": "xsd:integer",
+> 				"@value": "10"
+> 			},
+> 			"sh:minLength": {
+> 				"@type": "xsd:integer",
+> 				"@value": "8"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:password"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Bob ex:password "123456789" . ex:Alice ex:password "1234567890ABC" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:password": "1234567890ABC"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:password": "123456789"
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.4.3 sh:pattern
 
@@ -2770,7 +4566,7 @@ If `$flags` has a value then the matching *MUST* follow the definition of the 3-
 *The remainder of this section is non-normative.*
 > **Example:**
 >
-> Example 42: Example of the use of sh:pattern and sh:flags
+> Example 45: Example of the use of sh:pattern and sh:flags
 >
 > ex:PatternExampleShape
 > a sh:NodeShape ;
@@ -2784,8 +4580,61 @@ If `$flags` has a value then the matching *MUST* follow the definition of the 3-
 > sh:flags "i" ; # Ignore case
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:PatternExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:PatternExampleShape-bCode"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Bob"
+> 				},
+> 				{
+> 					"@id": "ex:Alice"
+> 				},
+> 				{
+> 					"@id": "ex:Carol"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:PatternExampleShape-bCode",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:flags": "i",
+> 			"sh:path": {
+> 				"@id": "ex:bCode"
+> 			},
+> 			"sh:pattern": "^B"
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Bob ex:bCode "b101" .
 > ex:Alice ex:bCode "B102" . ex:Carol ex:bCode "C103" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:bCode": "B102"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:bCode": "b101"
+> 		},
+> 		{
+> 			"@id": "ex:Carol",
+> 			"ex:bCode": "C103"
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.4.4 sh:singleLine
 > **Issue:**
@@ -2819,7 +4668,7 @@ there is a validation result.
 *The remainder of this section is non-normative.*
 > **Example:**
 >
-> Example 43: Example of the use of sh:singleLine
+> Example 46: Example of the use of sh:singleLine
 >
 > In this example, the valid target nodes of the shape can only contain single-lined values for `rdfs:label`.
 > The values of `rdfs:comment` are explicitly allowed to contain line breaks, indicating to form builders that
@@ -2842,6 +4691,63 @@ there is a validation result.
 > sh:datatype ( xsd:string rdf:dirLangString rdf:langString ) ;
 > sh:singleLine false ;
 > .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:SingleLineExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": [
+> 				{
+> 					"@id": "ex:SingleLineExampleShape-label"
+> 				},
+> 				{
+> 					"@id": "ex:SingleLineExampleShape-comment"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:SingleLineExampleShape-comment",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@list": [
+> 					{
+> 						"@id": "xsd:string"
+> 					},
+> 					{
+> 						"@id": "rdf:dirLangString"
+> 					},
+> 					{
+> 						"@id": "rdf:langString"
+> 					}
+> 				]
+> 			},
+> 			"sh:path": {
+> 				"@id": "rdfs:comment"
+> 			},
+> 			"sh:singleLine": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "false"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:SingleLineExampleShape-label",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@id": "xsd:string"
+> 			},
+> 			"sh:path": {
+> 				"@id": "rdfs:label"
+> 			},
+> 			"sh:singleLine": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "true"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.4.5 sh:languageIn
 
@@ -2867,7 +4773,7 @@ there is a validation result with the value node as `sh:value`.
 The following example shape states that all values of `ex:prefLabel` can be either in English or Māori.
 > **Example:**
 >
-> Example 44: Example of the use of sh:languageIn
+> Example 47: Example of the use of sh:languageIn
 >
 > ex:NewZealandLanguagesShape
 > a sh:NodeShape ;
@@ -2880,6 +4786,41 @@ The following example shape states that all values of `ex:prefLabel` can be eith
 > sh:languageIn ( "en" "mi" ) ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:NewZealandLanguagesShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:NewZealandLanguagesShape-prefLabel"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Mountain"
+> 				},
+> 				{
+> 					"@id": "ex:Berg"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:NewZealandLanguagesShape-prefLabel",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:languageIn": {
+> 				"@list": [
+> 					"en",
+> 					"mi"
+> 				]
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:prefLabel"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > From the example instances, `ex:Berg` will lead to constraint violations for all
 > of its labels.
 >
@@ -2891,6 +4832,43 @@ The following example shape states that all values of `ex:prefLabel` can be eith
 > ex:Berg ex:prefLabel "Berg" ;
 > ex:prefLabel "Berg"@de ;
 > ex:prefLabel ex:BergLabel .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Berg",
+> 			"ex:prefLabel": [
+> 				"Berg",
+> 				{
+> 					"@language": "de",
+> 					"@value": "Berg"
+> 				},
+> 				{
+> 					"@id": "ex:BergLabel"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:Mountain",
+> 			"ex:prefLabel": [
+> 				{
+> 					"@language": "en",
+> 					"@value": "Mountain"
+> 				},
+> 				{
+> 					"@language": "en-nz",
+> 					"@value": "Hill"
+> 				},
+> 				{
+> 					"@language": "mi",
+> 					"@value": "Maunga"
+> 				}
+> 			]
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.4.6 sh:uniqueLang
 
@@ -2917,7 +4895,7 @@ as is the pair `"1"@ar--rtl` and `"1"@ar`.
 *The remainder of this section is non-normative.*
 > **Example:**
 >
-> Example 45: Example of the use of sh:uniqueLang
+> Example 48: Example of the use of sh:uniqueLang
 >
 > ex:UniqueLangExampleShape
 > a sh:NodeShape ;
@@ -2930,6 +4908,39 @@ as is the pair `"1"@ar--rtl` and `"1"@ar`.
 > sh:uniqueLang true ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:UniqueLangExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:UniqueLangExampleShape-label"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Alice"
+> 				},
+> 				{
+> 					"@id": "ex:Bob"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:UniqueLangExampleShape-label",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:path": {
+> 				"@id": "ex:label"
+> 			},
+> 			"sh:uniqueLang": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "true"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Alice
 > ex:label "Alice" ;
 > ex:label "Alice"@en ;
@@ -2937,6 +4948,40 @@ as is the pair `"1"@ar--rtl` and `"1"@ar`.
 >
 > ex:Bob ex:label "Bob"@en ;
 > ex:label "Bobby"@en .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:label": [
+> 				"Alice",
+> 				{
+> 					"@language": "en",
+> 					"@value": "Alice"
+> 				},
+> 				{
+> 					"@language": "fr",
+> 					"@value": "Alice"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:label": [
+> 				{
+> 					"@language": "en",
+> 					"@value": "Bob"
+> 				},
+> 				{
+> 					"@language": "en",
+> 					"@value": "Bobby"
+> 				}
+> 			]
+> 		}
+> 	]
+> }
+> ```
 
 ##### 6.10.5 List Constraint Components
 
@@ -2971,7 +5016,7 @@ Examples of how to generate `sh:detail`s in validation results can be found in t
 In the following example, all values of the property `ex:speakerOrder` must be SHACL lists with members that are IRIs.
 > **Example:**
 >
-> Example 46: Example of the use of sh:memberShape
+> Example 49: Example of the use of sh:memberShape
 >
 > ex:AgendaShape
 > a sh:NodeShape ;
@@ -2986,11 +5031,79 @@ In the following example, all values of the property `ex:speakerOrder` must be S
 > ] ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:AgendaShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:AgendaShape-speakerOrder"
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Agenda"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:AgendaShape-speakerOrder",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:memberShape": {
+> 				"sh:nodeKind": {
+> 					"@id": "sh:IRI"
+> 				}
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:speakerOrder"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:agenda1 a ex:Agenda ;
 > ex:speakerOrder ( ex:Alice ex:Bob ex:Charlie ) .
 >
 > ex:agenda2 a ex:Agenda ;
 > ex:speakerOrder ( ex:Alice ex:Bob "Charlie" ) .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:agenda1",
+> 			"@type": "ex:Agenda",
+> 			"ex:speakerOrder": {
+> 				"@list": [
+> 					{
+> 						"@id": "ex:Alice"
+> 					},
+> 					{
+> 						"@id": "ex:Bob"
+> 					},
+> 					{
+> 						"@id": "ex:Charlie"
+> 					}
+> 				]
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:agenda2",
+> 			"@type": "ex:Agenda",
+> 			"ex:speakerOrder": {
+> 				"@list": [
+> 					{
+> 						"@id": "ex:Alice"
+> 					},
+> 					{
+> 						"@id": "ex:Bob"
+> 					},
+> 					"Charlie"
+> 				]
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.5.2 sh:minListLength
 
@@ -3017,7 +5130,7 @@ In the following example, all values of the property `ex:skills` must be SHACL l
 Additional test cases for `sh:minListLength` can be found in the SHACL test suite: [minListLength-001.ttl](https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/node/minListLength-001.ttl).
 > **Example:**
 >
-> Example 47: Example of the use of sh:minListLength
+> Example 50: Example of the use of sh:minListLength
 >
 > ex:PersonShape
 > a sh:NodeShape ;
@@ -3030,11 +5143,63 @@ Additional test cases for `sh:minListLength` can be found in the SHACL test suit
 > sh:minListLength 1 ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:PersonShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:PersonShape-skills"
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonShape-skills",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:minListLength": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:skills"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:person1 a ex:Person ;
 > ex:skills ( "programming" "design" ) .
 >
 > ex:person2 a ex:Person ;
 > ex:skills () .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:person1",
+> 			"@type": "ex:Person",
+> 			"ex:skills": {
+> 				"@list": [
+> 					"programming",
+> 					"design"
+> 				]
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:person2",
+> 			"@type": "ex:Person",
+> 			"ex:skills": {
+> 				"@list": []
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.5.3 sh:maxListLength
 
@@ -3061,7 +5226,7 @@ In the following example, all values of the property `ex:hobbies` must be SHACL 
 Additional test cases for `sh:maxListLength` can be found in the SHACL test suite: [maxListLength-001.ttl](https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/node/maxListLength-001.ttl).
 > **Example:**
 >
-> Example 48: Example of the use of sh:maxListLength
+> Example 51: Example of the use of sh:maxListLength
 >
 > ex:PersonShape
 > a sh:NodeShape ;
@@ -3074,11 +5239,67 @@ Additional test cases for `sh:maxListLength` can be found in the SHACL test suit
 > sh:maxListLength 2 ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:PersonShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:PersonShape-hobbies"
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonShape-hobbies",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:maxListLength": {
+> 				"@type": "xsd:integer",
+> 				"@value": "2"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:hobbies"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:person1 a ex:Person ;
 > ex:hobbies ( "reading" "writing" ) .
 >
 > ex:person2 a ex:Person ;
 > ex:hobbies ( "reading" "writing" "swimming" ) .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:person1",
+> 			"@type": "ex:Person",
+> 			"ex:hobbies": {
+> 				"@list": [
+> 					"reading",
+> 					"writing"
+> 				]
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:person2",
+> 			"@type": "ex:Person",
+> 			"ex:hobbies": {
+> 				"@list": [
+> 					"reading",
+> 					"writing",
+> 					"swimming"
+> 				]
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.5.4 sh:uniqueMembers
 
@@ -3109,7 +5330,7 @@ Examples of how to generate `sh:detail`s in validation results can be found in t
 In the following example, all values of the property `ex:preferences` must be SHACL lists with members that have unique values within each SHACL list.
 > **Example:**
 >
-> Example 49: Example of the use of sh:uniqueMembers
+> Example 52: Example of the use of sh:uniqueMembers
 >
 > ex:PersonShape
 > a sh:NodeShape ;
@@ -3122,11 +5343,69 @@ In the following example, all values of the property `ex:preferences` must be SH
 > sh:uniqueMembers true ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:PersonShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:PersonShape-preferences"
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonShape-preferences",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:path": {
+> 				"@id": "ex:preferences"
+> 			},
+> 			"sh:uniqueMembers": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "true"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:person1 a ex:Person ;
 > ex:preferences ( "coffee" "tea" ) .
 >
 > ex:person2 a ex:Person ;
 > ex:preferences ( "coffee" "tea" "coffee" "tea" "tea" ) .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:person1",
+> 			"@type": "ex:Person",
+> 			"ex:preferences": {
+> 				"@list": [
+> 					"coffee",
+> 					"tea"
+> 				]
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:person2",
+> 			"@type": "ex:Person",
+> 			"ex:preferences": {
+> 				"@list": [
+> 					"coffee",
+> 					"tea",
+> 					"coffee",
+> 					"tea",
+> 					"tea"
+> 				]
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ##### 6.10.6 Property Pair Constraint Components
 
@@ -3159,7 +5438,7 @@ The following example illustrates the use of `sh:equals` in a shape to specify
 that certain focus nodes need to have the same set of values for `ex:firstName` and `ex:givenName`.
 > **Example:**
 >
-> Example 50: Shape with sh:equals between two IRI properties
+> Example 53: Shape with sh:equals between two IRI properties
 >
 > ex:EqualExampleShape
 > a sh:NodeShape ;
@@ -3172,18 +5451,67 @@ that certain focus nodes need to have the same set of values for `ex:firstName` 
 > sh:equals ex:givenName ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:EqualExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:EqualExampleShape-firstName"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Bob"
+> 				},
+> 				{
+> 					"@id": "ex:Carol"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:EqualExampleShape-firstName",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:equals": {
+> 				"@id": "ex:givenName"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:firstName"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Bob
 > ex:firstName "Bob" ;
 > ex:givenName "Bob" .
 >
 > ex:Carol ex:firstName "Carol" ;
 > ex:givenName "Caroline" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:firstName": "Bob",
+> 			"ex:givenName": "Bob"
+> 		},
+> 		{
+> 			"@id": "ex:Carol",
+> 			"ex:firstName": "Carol",
+> 			"ex:givenName": "Caroline"
+> 		}
+> 	]
+> }
+> ```
 
 The following example shows that SHACL property paths can be used both as values
 of `sh:path` and `sh:equals`.
 > **Example:**
 >
-> Example 51: Shape with sh:equals between two paths
+> Example 54: Shape with sh:equals between two paths
 >
 > ex:Person
 > a sh:ShapeClass ;
@@ -3194,6 +5522,47 @@ of `sh:path` and `sh:equals`.
 > sh:severity sh:Warning ;
 > sh:path ( ex:spouse ex:name ) ;
 > sh:equals ( ex:tattoo ex:text ) .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Person",
+> 			"@type": "sh:ShapeClass",
+> 			"sh:property": {
+> 				"@id": "ex:Person-spouseShouldBeTattoo"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Person-spouseShouldBeTattoo",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:equals": {
+> 				"@list": [
+> 					{
+> 						"@id": "ex:tattoo"
+> 					},
+> 					{
+> 						"@id": "ex:text"
+> 					}
+> 				]
+> 			},
+> 			"sh:path": {
+> 				"@list": [
+> 					{
+> 						"@id": "ex:spouse"
+> 					},
+> 					{
+> 						"@id": "ex:name"
+> 					}
+> 				]
+> 			},
+> 			"sh:severity": {
+> 				"@id": "sh:Warning"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 >
 > ex:Alice
 > a ex:Person ;
@@ -3208,6 +5577,34 @@ of `sh:path` and `sh:equals`.
 > ex:BobsTattoo
 > ex:drawing "heart" ;
 > ex:text "Alice" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"@type": "ex:Person",
+> 			"ex:name": "Alice"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person",
+> 			"ex:name": "Bob",
+> 			"ex:spouse": {
+> 				"@id": "ex:Alice"
+> 			},
+> 			"ex:tattoo": {
+> 				"@id": "ex:BobsTattoo"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:BobsTattoo",
+> 			"ex:drawing": "heart",
+> 			"ex:text": "Alice"
+> 		}
+> 	]
+> }
+> ```
 >
 > In this example, warnings would be reported if Bob had
 > a spouse with a different name than his tattoo, or vice versa.
@@ -3239,7 +5636,7 @@ The following example illustrates the use of `sh:disjoint` in a shape to specify
 that certain focus nodes cannot share any values for `ex:prefLabel` and `ex:altLabel`.
 > **Example:**
 >
-> Example 52: Shape with sh:disjoint between two IRI properties
+> Example 55: Shape with sh:disjoint between two IRI properties
 >
 > ex:DisjointExampleShape
 > a sh:NodeShape ;
@@ -3252,12 +5649,61 @@ that certain focus nodes cannot share any values for `ex:prefLabel` and `ex:altL
 > sh:disjoint ex:altLabel ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:DisjointExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:DisjointExampleShape-prefLabel"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:USA"
+> 				},
+> 				{
+> 					"@id": "ex:Germany"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:DisjointExampleShape-prefLabel",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:disjoint": {
+> 				"@id": "ex:altLabel"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:prefLabel"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:USA
 > ex:prefLabel "USA" ;
 > ex:altLabel "United States" .
 >
 > ex:Germany ex:prefLabel "Germany" ;
 > ex:altLabel "Germany" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Germany",
+> 			"ex:altLabel": "Germany",
+> 			"ex:prefLabel": "Germany"
+> 		},
+> 		{
+> 			"@id": "ex:USA",
+> 			"ex:altLabel": "United States",
+> 			"ex:prefLabel": "USA"
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.6.3 sh:subsetOf
 
@@ -3285,7 +5731,7 @@ The following example illustrates the use of `sh:subsetOf` in a shape to specify
 that the favorite child of a person must be among the actual children.
 > **Example:**
 >
-> Example 53: Shape with sh:subsetOf between two IRI properties
+> Example 56: Shape with sh:subsetOf between two IRI properties
 >
 > ex:ParentShape
 > a sh:NodeShape ;
@@ -3298,6 +5744,38 @@ that the favorite child of a person must be among the actual children.
 > sh:subsetOf ex:child ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:ParentShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:ParentShape-favoriteChild"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Bob"
+> 				},
+> 				{
+> 					"@id": "ex:Carol"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:ParentShape-favoriteChild",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:path": {
+> 				"@id": "ex:favoriteChild"
+> 			},
+> 			"sh:subsetOf": {
+> 				"@id": "ex:child"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Bob
 > ex:child "Calvin" ;
 > ex:child "Donald" ;
@@ -3305,6 +5783,26 @@ that the favorite child of a person must be among the actual children.
 >
 > ex:Carol ex:child "Emma" ;
 > ex:favoriteChild "Frank" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:child": [
+> 				"Calvin",
+> 				"Donald"
+> 			],
+> 			"ex:favoriteChild": "Calvin"
+> 		},
+> 		{
+> 			"@id": "ex:Carol",
+> 			"ex:child": "Emma",
+> 			"ex:favoriteChild": "Frank"
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.6.4 sh:lessThan
 
@@ -3333,7 +5831,7 @@ The following example illustrates the use of `sh:lessThan` in a shape to specify
 that all values of `ex:startDate` are "before" the values of `ex:endDate`.
 > **Example:**
 >
-> Example 54: Shape with sh:lessThan between two IRI properties
+> Example 57: Shape with sh:lessThan between two IRI properties
 >
 > ex:LessThanExampleShape
 > a sh:NodeShape ;
@@ -3346,12 +5844,73 @@ that all values of `ex:startDate` are "before" the values of `ex:endDate`.
 > sh:lessThan ex:endDate ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:LessThanExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:LessThanExampleShape-startDate"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Project1"
+> 				},
+> 				{
+> 					"@id": "ex:Project2"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:LessThanExampleShape-startDate",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:lessThan": {
+> 				"@id": "ex:endDate"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:startDate"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Project1
 > ex:startDate "2024-01-15"^^xsd:date ;
 > ex:endDate "2024-06-30"^^xsd:date .
 >
 > ex:Project2 ex:startDate "2024-09-01"^^xsd:date ;
 > ex:endDate "2024-09-01"^^xsd:date .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Project1",
+> 			"ex:endDate": {
+> 				"@type": "xsd:date",
+> 				"@value": "2024-06-30"
+> 			},
+> 			"ex:startDate": {
+> 				"@type": "xsd:date",
+> 				"@value": "2024-01-15"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Project2",
+> 			"ex:endDate": {
+> 				"@type": "xsd:date",
+> 				"@value": "2024-09-01"
+> 			},
+> 			"ex:startDate": {
+> 				"@type": "xsd:date",
+> 				"@value": "2024-09-01"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.6.5 sh:lessThanOrEquals
 
@@ -3381,7 +5940,7 @@ that the values of `ex:startDate` are not after the values of `ex:endDate`.
 Unlike with `sh:lessThan`, a project may end on the day it starts.
 > **Example:**
 >
-> Example 55: Shape with sh:lessThanOrEquals between two IRI properties
+> Example 58: Shape with sh:lessThanOrEquals between two IRI properties
 >
 > ex:LessThanOrEqualsExampleShape
 > a sh:NodeShape ;
@@ -3394,12 +5953,73 @@ Unlike with `sh:lessThan`, a project may end on the day it starts.
 > sh:lessThanOrEquals ex:endDate ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:LessThanOrEqualsExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:LessThanOrEqualsExampleShape-startDate"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Project2"
+> 				},
+> 				{
+> 					"@id": "ex:Project3"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:LessThanOrEqualsExampleShape-startDate",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:lessThanOrEquals": {
+> 				"@id": "ex:endDate"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:startDate"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Project2
 > ex:startDate "2024-09-01"^^xsd:date ;
 > ex:endDate "2024-09-01"^^xsd:date .
 >
 > ex:Project3 ex:startDate "2024-12-01"^^xsd:date ;
 > ex:endDate "2024-11-01"^^xsd:date .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Project2",
+> 			"ex:endDate": {
+> 				"@type": "xsd:date",
+> 				"@value": "2024-09-01"
+> 			},
+> 			"ex:startDate": {
+> 				"@type": "xsd:date",
+> 				"@value": "2024-09-01"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Project3",
+> 			"ex:endDate": {
+> 				"@type": "xsd:date",
+> 				"@value": "2024-11-01"
+> 			},
+> 			"ex:startDate": {
+> 				"@type": "xsd:date",
+> 				"@value": "2024-12-01"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ##### 6.10.7 Logical Constraint Components
 
@@ -3433,7 +6053,7 @@ The following example illustrates the use of `sh:not` in a shape to specify the 
 that certain focus nodes cannot have any value of `ex:property`.
 > **Example:**
 >
-> Example 56: Shape with sh:not to specify that certain focus nodes cannot have any value of a property
+> Example 59: Shape with sh:not to specify that certain focus nodes cannot have any value of a property
 >
 > ex:NotExampleShape
 > a sh:NodeShape ;
@@ -3444,7 +6064,34 @@ that certain focus nodes cannot have any value of `ex:property`.
 > sh:minCount 1 ;
 > ] .
 >
+> ```
+> {
+> 	"@id": "ex:NotExampleShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:not": {
+> 		"@type": "sh:PropertyShape",
+> 		"sh:minCount": {
+> 			"@type": "xsd:integer",
+> 			"@value": "1"
+> 		},
+> 		"sh:path": {
+> 			"@id": "ex:property"
+> 		}
+> 	},
+> 	"sh:targetNode": {
+> 		"@id": "ex:InvalidInstance1"
+> 	}
+> }
+> ```
+>
 > ex:InvalidInstance1 ex:property "Some value" .
+>
+> ```
+> {
+> 	"@id": "ex:InvalidInstance1",
+> 	"ex:property": "Some value"
+> }
+> ```
 
 ###### 6.10.7.2 sh:and
 
@@ -3481,7 +6128,7 @@ the minimum count, and a property shape that additionally specifies the maximum 
 As shown here, `sh:and` can be used to implement a specialization mechanism between shapes.
 > **Example:**
 >
-> Example 57: Example of the use of sh:and
+> Example 60: Example of the use of sh:and
 >
 > ex:SuperShape
 > a sh:NodeShape ;
@@ -3502,12 +6149,78 @@ As shown here, `sh:and` can be used to implement a specialization mechanism betw
 > ) ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:ExampleAndShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:and": {
+> 				"@list": [
+> 					{
+> 						"@id": "ex:SuperShape"
+> 					},
+> 					{
+> 						"sh:maxCount": {
+> 							"@type": "xsd:integer",
+> 							"@value": "1"
+> 						},
+> 						"sh:path": {
+> 							"@id": "ex:property"
+> 						}
+> 					}
+> 				]
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:ValidInstance"
+> 				},
+> 				{
+> 					"@id": "ex:InvalidInstance"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:SuperShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"sh:minCount": {
+> 					"@type": "xsd:integer",
+> 					"@value": "1"
+> 				},
+> 				"sh:path": {
+> 					"@id": "ex:property"
+> 				}
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:ValidInstance
 > ex:property "One" .
 >
 > # Invalid: more than one property
 > ex:InvalidInstance ex:property "One" ;
 > ex:property "Two" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:InvalidInstance",
+> 			"ex:property": [
+> 				"One",
+> 				"Two"
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:ValidInstance",
+> 			"ex:property": "One"
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.7.3 sh:or
 
@@ -3540,7 +6253,7 @@ The following example illustrates the use of `sh:or` in a shape to specify the c
 that certain focus nodes have at least one value of `ex:firstName` or at least one value of `ex:givenName`.
 > **Example:**
 >
-> Example 58: Example of the use of sh:or
+> Example 61: Example of the use of sh:or
 >
 > ex:OrConstraintExampleShape
 > a sh:NodeShape ;
@@ -3557,13 +6270,52 @@ that certain focus nodes have at least one value of `ex:firstName` or at least o
 > ) ;
 > .
 >
+> ```
+> {
+> 	"@id": "ex:OrConstraintExampleShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:or": {
+> 		"@list": [
+> 			{
+> 				"sh:minCount": {
+> 					"@type": "xsd:integer",
+> 					"@value": "1"
+> 				},
+> 				"sh:path": {
+> 					"@id": "ex:firstName"
+> 				}
+> 			},
+> 			{
+> 				"sh:minCount": {
+> 					"@type": "xsd:integer",
+> 					"@value": "1"
+> 				},
+> 				"sh:path": {
+> 					"@id": "ex:givenName"
+> 				}
+> 			}
+> 		]
+> 	},
+> 	"sh:targetNode": {
+> 		"@id": "ex:Bob"
+> 	}
+> }
+> ```
+>
 > ex:Bob ex:firstName "Robert" .
+>
+> ```
+> {
+> 	"@id": "ex:Bob",
+> 	"ex:firstName": "Robert"
+> }
+> ```
 
 The next example shows how `sh:or` can be used in a property shape to state that the values of
 the given property `ex:address` may be either literals with datatype `xsd:string` or SHACL instances of the class `ex:Address`.
 > **Example:**
 >
-> Example 59: Example of the use of sh:or in a property shape
+> Example 62: Example of the use of sh:or in a property shape
 >
 > ex:PersonAddressShape
 > a sh:NodeShape ;
@@ -3583,17 +6335,91 @@ the given property `ex:address` may be either literals with datatype `xsd:string
 > )
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:PersonAddressShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:PersonAddressShape-address"
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonAddressShape-address",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:or": {
+> 				"@list": [
+> 					{
+> 						"sh:datatype": {
+> 							"@id": "xsd:string"
+> 						}
+> 					},
+> 					{
+> 						"sh:class": {
+> 							"@id": "ex:Address"
+> 						}
+> 					}
+> 				]
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:address"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Bob ex:address "123 Prinzengasse, Vaduz, Liechtenstein" .
+>
+> ```
+> {
+> 	"@id": "ex:Bob",
+> 	"ex:address": "123 Prinzengasse, Vaduz, Liechtenstein"
+> }
+> ```
 
 Note that all constraints in SHACL get ANDed for execution. Consider the following example:
 > **Example:**
 >
-> Example 60: Example of the use of sh:or to specify a condition that is a conjunction of disjunctions
+> Example 63: Example of the use of sh:or to specify a condition that is a conjunction of disjunctions
 >
 > ex:shapeRoot a sh:NodeShape;
 > sh:or
 > (ex:shapeA ex:shapeB),
 > (ex:shapeC ex:shapeD).
+>
+> ```
+> {
+> 	"@id": "ex:shapeRoot",
+> 	"@type": "sh:NodeShape",
+> 	"sh:or": [
+> 		{
+> 			"@list": [
+> 				{
+> 					"@id": "ex:shapeA"
+> 				},
+> 				{
+> 					"@id": "ex:shapeB"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@list": [
+> 				{
+> 					"@id": "ex:shapeC"
+> 				},
+> 				{
+> 					"@id": "ex:shapeD"
+> 				}
+> 			]
+> 		}
+> 	]
+> }
+> ```
 
 The correct interpretation is (`shapeA` OR `shapeB`) AND (`shapeC` OR `shapeD`).
 The target nodes need to conform to `shapeA` or `shapeB`, and then also `shapeC` or `shapeD`.
@@ -3627,7 +6453,7 @@ The following example illustrates the use of `sh:xone` in a shape to specify the
 that certain focus nodes must either have a value for `ex:fullName` or values for `ex:firstName` and `ex:lastName`, but not both.
 > **Example:**
 >
-> Example 61: Example of the use of sh:xone to specify that exactly one of two alternatives must hold
+> Example 64: Example of the use of sh:xone to specify that exactly one of two alternatives must hold
 >
 > ex:XoneConstraintExampleShape
 > a sh:NodeShape ;
@@ -3652,6 +6478,53 @@ that certain focus nodes must either have a value for `ex:fullName` or values fo
 > ) ;
 > .
 >
+> ```
+> {
+> 	"@id": "ex:XoneConstraintExampleShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:targetClass": {
+> 		"@id": "ex:Person"
+> 	},
+> 	"sh:xone": {
+> 		"@list": [
+> 			{
+> 				"sh:property": {
+> 					"sh:minCount": {
+> 						"@type": "xsd:integer",
+> 						"@value": "1"
+> 					},
+> 					"sh:path": {
+> 						"@id": "ex:fullName"
+> 					}
+> 				}
+> 			},
+> 			{
+> 				"sh:property": [
+> 					{
+> 						"sh:minCount": {
+> 							"@type": "xsd:integer",
+> 							"@value": "1"
+> 						},
+> 						"sh:path": {
+> 							"@id": "ex:firstName"
+> 						}
+> 					},
+> 					{
+> 						"sh:minCount": {
+> 							"@type": "xsd:integer",
+> 							"@value": "1"
+> 						},
+> 						"sh:path": {
+> 							"@id": "ex:lastName"
+> 						}
+> 					}
+> 				]
+> 			}
+> 		]
+> 	}
+> }
+> ```
+>
 > ex:Bob a ex:Person ;
 > ex:firstName "Robert" ;
 > ex:lastName "Coin" .
@@ -3663,6 +6536,31 @@ that certain focus nodes must either have a value for `ex:fullName` or values fo
 > ex:firstName "Dory" ;
 > ex:lastName "Dunce" ;
 > ex:fullName "Dory Dunce" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person",
+> 			"ex:firstName": "Robert",
+> 			"ex:lastName": "Coin"
+> 		},
+> 		{
+> 			"@id": "ex:Carla",
+> 			"@type": "ex:Person",
+> 			"ex:fullName": "Carla Miller"
+> 		},
+> 		{
+> 			"@id": "ex:Dory",
+> 			"@type": "ex:Person",
+> 			"ex:firstName": "Dory",
+> 			"ex:fullName": "Dory Dunce",
+> 			"ex:lastName": "Dunce"
+> 		}
+> 	]
+> }
+> ```
 
 ##### 6.10.8 Shape-based Constraint Components
 
@@ -3696,7 +6594,7 @@ All values of the property `ex:address` must fulfill the
 constraints expressed by the shape `ex:AddressShape`.
 > **Example:**
 >
-> Example 62: Example of sh:node in a property shape
+> Example 65: Example of sh:node in a property shape
 >
 > ex:AddressShape
 > a sh:NodeShape ;
@@ -3721,6 +6619,58 @@ constraints expressed by the shape `ex:AddressShape`.
 > sh:node ex:AddressShape ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:AddressShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:AddressShape-postalCode"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:AddressShape-postalCode",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@id": "xsd:string"
+> 			},
+> 			"sh:maxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:postalCode"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:PersonShape-address"
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonShape-address",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:minCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:node": {
+> 				"@id": "ex:AddressShape"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:address"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Bob a ex:Person ;
 > ex:address ex:BobsAddress .
 >
@@ -3732,6 +6682,38 @@ constraints expressed by the shape `ex:AddressShape`.
 >
 > ex:RetosAddress
 > ex:postalCode 5678 .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Bob",
+> 			"@type": "ex:Person",
+> 			"ex:address": {
+> 				"@id": "ex:BobsAddress"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:BobsAddress",
+> 			"ex:postalCode": "1234"
+> 		},
+> 		{
+> 			"@id": "ex:Reto",
+> 			"@type": "ex:Person",
+> 			"ex:address": {
+> 				"@id": "ex:RetosAddress"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:RetosAddress",
+> 			"ex:postalCode": {
+> 				"@type": "xsd:integer",
+> 				"@value": "5678"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 >
 > [
 > a sh:ValidationReport ;
@@ -3747,11 +6729,46 @@ constraints expressed by the shape `ex:AddressShape`.
 > sh:sourceShape ex:PersonShape-address ;
 > ] ;
 > ] .
+>
+> ```
+> {
+> 	"@type": "sh:ValidationReport",
+> 	"sh:conforms": {
+> 		"@type": "xsd:boolean",
+> 		"@value": "false"
+> 	},
+> 	"sh:result": {
+> 		"@type": "sh:ValidationResult",
+> 		"sh:focusNode": {
+> 			"@id": "ex:Reto"
+> 		},
+> 		"sh:resultMessage": {
+> 			"@language": "en",
+> 			"@value": "Value does not conform to shape ex:AddressShape."
+> 		},
+> 		"sh:resultPath": {
+> 			"@id": "ex:address"
+> 		},
+> 		"sh:resultSeverity": {
+> 			"@id": "sh:Violation"
+> 		},
+> 		"sh:sourceConstraintComponent": {
+> 			"@id": "sh:NodeConstraintComponent"
+> 		},
+> 		"sh:sourceShape": {
+> 			"@id": "ex:PersonShape-address"
+> 		},
+> 		"sh:value": {
+> 			"@id": "ex:RetosAddress"
+> 		}
+> 	}
+> }
+> ```
 
 The following example illustrates the use of `sh:node` in node shapes.
 > **Example:**
 >
-> Example 63: Example of sh:node in node shapes
+> Example 66: Example of sh:node in node shapes
 >
 > ex:PostalCodeShape
 > a sh:NodeShape ;
@@ -3778,6 +6795,88 @@ The following example illustrates the use of `sh:node` in node shapes.
 > sh:minLength 5 ;
 > sh:maxLength 10 ; **sh:node ex:PostalCodeShape** ;
 > .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:AustralianPostalCode",
+> 			"@type": "sh:NodeShape",
+> 			"rdfs:comment": {
+> 				"@language": "en",
+> 				"@value": "Constraints that specialize those from ex:PostalCodeShape."
+> 			},
+> 			"rdfs:label": {
+> 				"@language": "en",
+> 				"@value": "Postal code (Australia)"
+> 			},
+> 			"sh:intent": {
+> 				"@language": "en",
+> 				"@value": "Australian postal codes consist of 4 digits."
+> 			},
+> 			"sh:maxLength": {
+> 				"@type": "xsd:integer",
+> 				"@value": "4"
+> 			},
+> 			"sh:minLength": {
+> 				"@type": "xsd:integer",
+> 				"@value": "4"
+> 			},
+> 			"sh:node": {
+> 				"@id": "ex:PostalCodeShape"
+> 			},
+> 			"sh:pattern": "^\\d{4}$"
+> 		},
+> 		{
+> 			"@id": "ex:PostalCodeShape",
+> 			"@type": "sh:NodeShape",
+> 			"rdfs:comment": {
+> 				"@language": "en",
+> 				"@value": "General constraints for postal codes around the world."
+> 			},
+> 			"rdfs:label": {
+> 				"@language": "en",
+> 				"@value": "Postal code"
+> 			},
+> 			"sh:datatype": {
+> 				"@id": "xsd:string"
+> 			},
+> 			"sh:minLength": {
+> 				"@type": "xsd:integer",
+> 				"@value": "3"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:USZipCode",
+> 			"@type": "sh:NodeShape",
+> 			"rdfs:comment": {
+> 				"@language": "en",
+> 				"@value": "Constraints that specialize those from ex:PostalCodeShape."
+> 			},
+> 			"rdfs:label": {
+> 				"@language": "en",
+> 				"@value": "Zip code (USA)"
+> 			},
+> 			"sh:intent": {
+> 				"@language": "en",
+> 				"@value": "US zip codes are either 5 digits or 5 plus 4 with a dash in between."
+> 			},
+> 			"sh:maxLength": {
+> 				"@type": "xsd:integer",
+> 				"@value": "10"
+> 			},
+> 			"sh:minLength": {
+> 				"@type": "xsd:integer",
+> 				"@value": "5"
+> 			},
+> 			"sh:node": {
+> 				"@id": "ex:PostalCodeShape"
+> 			},
+> 			"sh:pattern": "^\\d{5}(-\\d{4})?$"
+> 		}
+> 	]
+> }
+> ```
 >
 > This example defines a general base shape for postal codes and two specializations
 > for specific countries.
@@ -3848,7 +6947,7 @@ In the following example, any nodes that conform to `ex:DuckFarmerShape` need to
 for `ex:tendsAnimal` that is a SHACL instance of `ex:Duck`.
 > **Example:**
 >
-> Example 64: Example of the use of sh:someValue
+> Example 67: Example of the use of sh:someValue
 >
 > ex:DuckFarmerShape
 > a sh:NodeShape ;
@@ -3861,6 +6960,32 @@ for `ex:tendsAnimal` that is a SHACL instance of `ex:Duck`.
 > sh:class ex:Duck ;
 > ] ;
 > .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:DuckFarmerShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:DuckFarmerShape-tendsAnimal"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:DuckFarmerShape-tendsAnimal",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:path": {
+> 				"@id": "ex:tendsAnimal"
+> 			},
+> 			"sh:someValue": {
+> 				"sh:class": {
+> 					"@id": "ex:Duck"
+> 				}
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 `sh:someValue` can be regarded as syntactic sugar for a combination of `sh:qualifiedValueShape` and `sh:qualifiedMinCount 1`.
 
@@ -3916,7 +7041,7 @@ The following example shape can be used to specify the condition that the proper
 and at least one of them is female.
 > **Example:**
 >
-> Example 65: Example of the use of sh:qualifiedValueShape, sh:qualifiedMinCount and sh:qualifiedMaxCount to specify qualified cardinality constraints
+> Example 68: Example of the use of sh:qualifiedValueShape, sh:qualifiedMinCount and sh:qualifiedMaxCount to specify qualified cardinality constraints
 >
 > ex:QualifiedValueShapeExampleShape
 > a sh:NodeShape ;
@@ -3935,6 +7060,50 @@ and at least one of them is female.
 > sh:qualifiedMinCount 1 ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:QualifiedValueShapeExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:QualifiedValueShapeExampleShape-parent"
+> 			},
+> 			"sh:targetNode": {
+> 				"@id": "ex:QualifiedValueShapeExampleValidResource"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:QualifiedValueShapeExampleShape-parent",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:maxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "2"
+> 			},
+> 			"sh:minCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "2"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:parent"
+> 			},
+> 			"sh:qualifiedMinCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:qualifiedValueShape": {
+> 				"sh:hasValue": {
+> 					"@id": "ex:female"
+> 				},
+> 				"sh:path": {
+> 					"@id": "ex:gender"
+> 				}
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:QualifiedValueShapeExampleValidResource
 > ex:parent ex:John ;
 > ex:parent ex:Jane .
@@ -3944,13 +7113,43 @@ and at least one of them is female.
 >
 > ex:Jane
 > ex:gender ex:female .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Jane",
+> 			"ex:gender": {
+> 				"@id": "ex:female"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:John",
+> 			"ex:gender": {
+> 				"@id": "ex:male"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:QualifiedValueShapeExampleValidResource",
+> 			"ex:parent": [
+> 				{
+> 					"@id": "ex:John"
+> 				},
+> 				{
+> 					"@id": "ex:Jane"
+> 				}
+> 			]
+> 		}
+> 	]
+> }
+> ```
 
 The following example illustrates the use of `sh:qualifiedValueShapesDisjoint` to express that a hand must have at most 5 values of `ex:digit` (expressed using `sh:maxCount`),
 and exactly one of them must be an instance of `ex:Thumb` while exactly 4 of them must be an instance of `ex:Finger` but thumbs and fingers must be disjoint.
 In other words, on a hand, none of the fingers can also be counted as the thumb.
 > **Example:**
 >
-> Example 66: Example of the use of sh:qualifiedValueShapesDisjoint
+> Example 69: Example of the use of sh:qualifiedValueShapesDisjoint
 >
 > ex:HandShape
 > a sh:NodeShape ;
@@ -3974,6 +7173,71 @@ In other words, on a hand, none of the fingers can also be counted as the thumb.
 > sh:qualifiedMaxCount 4 ;
 > ] ;
 > .
+>
+> ```
+> {
+> 	"@id": "ex:HandShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:property": [
+> 		{
+> 			"sh:maxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "5"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:digit"
+> 			}
+> 		},
+> 		{
+> 			"sh:path": {
+> 				"@id": "ex:digit"
+> 			},
+> 			"sh:qualifiedMaxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:qualifiedMinCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:qualifiedValueShape": {
+> 				"sh:class": {
+> 					"@id": "ex:Thumb"
+> 				}
+> 			},
+> 			"sh:qualifiedValueShapesDisjoint": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "true"
+> 			}
+> 		},
+> 		{
+> 			"sh:path": {
+> 				"@id": "ex:digit"
+> 			},
+> 			"sh:qualifiedMaxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "4"
+> 			},
+> 			"sh:qualifiedMinCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "4"
+> 			},
+> 			"sh:qualifiedValueShape": {
+> 				"sh:class": {
+> 					"@id": "ex:Finger"
+> 				}
+> 			},
+> 			"sh:qualifiedValueShapesDisjoint": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "true"
+> 			}
+> 		}
+> 	],
+> 	"sh:targetClass": {
+> 		"@id": "ex:Hand"
+> 	}
+> }
+> ```
 
 ###### 6.10.8.5 sh:reifierShape, sh:reificationRequired
 
@@ -4007,7 +7271,7 @@ there is a validation result with `v` as `sh:value`.
 *The remainder of this section is non-normative.*
 > **Example:**
 >
-> Example 67: Example of sh:reifierShape and sh:reificationRequired
+> Example 70: Example of sh:reifierShape and sh:reificationRequired
 >
 > ex:PersonShape
 > a sh:NodeShape ;
@@ -4043,6 +7307,96 @@ there is a validation result with `v` as `sh:value`.
 > sh:minCount 1 ;
 > sh:maxCount 1 ;
 > .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:PersonShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:PersonShape-age"
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Person"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonShape-age",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@id": "xsd:integer"
+> 			},
+> 			"sh:maxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:minCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:age"
+> 			},
+> 			"sh:reificationRequired": {
+> 				"@type": "xsd:boolean",
+> 				"@value": "true"
+> 			},
+> 			"sh:reifierShape": {
+> 				"@id": "ex:ProvenanceShape"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:ProvenanceShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": [
+> 				{
+> 					"@id": "ex:ProvenanceShape-date"
+> 				},
+> 				{
+> 					"@id": "ex:ProvenanceShape-author"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:ProvenanceShape-author",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:maxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:minCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:nodeKind": {
+> 				"@id": "sh:IRI"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:author"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:ProvenanceShape-date",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@id": "xsd:date"
+> 			},
+> 			"sh:maxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:minCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:date"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 >
 > In this example the shape `ex:PersonShape` states that all instances of `ex:Person` must reify its values of `ex:age` with a reifier that conforms to the shape `ex:ProvenanceShape`, i.e. it needs to specify an `ex:date` and an `ex:author`.
 >
@@ -4120,7 +7474,7 @@ that certain focus nodes only have values for `ex:firstName` and `ex:lastName`.
 The "ignored" property `rdf:type` would also be allowed.
 > **Example:**
 >
-> Example 68: Example of the use of sh:closed and sh:ignoredProperties
+> Example 71: Example of the use of sh:closed and sh:ignoredProperties
 >
 > ex:ClosedShapeExampleShape
 > a sh:NodeShape ;
@@ -4135,11 +7489,65 @@ The "ignored" property `rdf:type` would also be allowed.
 > ] ;
 > .
 >
+> ```
+> {
+> 	"@id": "ex:ClosedShapeExampleShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:closed": {
+> 		"@type": "xsd:boolean",
+> 		"@value": "true"
+> 	},
+> 	"sh:ignoredProperties": {
+> 		"@list": [
+> 			{
+> 				"@id": "rdf:type"
+> 			}
+> 		]
+> 	},
+> 	"sh:property": [
+> 		{
+> 			"sh:path": {
+> 				"@id": "ex:firstName"
+> 			}
+> 		},
+> 		{
+> 			"sh:path": {
+> 				"@id": "ex:lastName"
+> 			}
+> 		}
+> 	],
+> 	"sh:targetNode": [
+> 		{
+> 			"@id": "ex:Alice"
+> 		},
+> 		{
+> 			"@id": "ex:Bob"
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Alice
 > ex:firstName "Alice" .
 >
 > ex:Bob ex:firstName "Bob" ;
 > ex:middleInitial "J" .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:firstName": "Alice"
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:firstName": "Bob",
+> 			"ex:middleInitial": "J"
+> 		}
+> 	]
+> }
+> ```
 
 The use case for `sh:closed sh:ByTypes` includes properties that are declared
 in superclasses of the types of the current value node (via `rdfs:subClassOf`),
@@ -4168,7 +7576,7 @@ there is a validation result.
 *The remainder of this section is non-normative.*
 > **Example:**
 >
-> Example 69: Example of the use of sh:hasValue
+> Example 72: Example of the use of sh:hasValue
 >
 > ex:StanfordGraduate
 > a sh:NodeShape ;
@@ -4181,11 +7589,67 @@ there is a validation result.
 > sh:hasValue ex:Stanford ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:StanfordGraduate",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:StanfordGraduate-alumniOf"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:Alice"
+> 				},
+> 				{
+> 					"@id": "ex:Bob"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:StanfordGraduate-alumniOf",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:hasValue": {
+> 				"@id": "ex:Stanford"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:alumniOf"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Alice
 > ex:alumniOf ex:Harvard ;
 > ex:alumniOf ex:Stanford .
 >
 > ex:Bob ex:alumniOf ex:Harvard .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Alice",
+> 			"ex:alumniOf": [
+> 				{
+> 					"@id": "ex:Harvard"
+> 				},
+> 				{
+> 					"@id": "ex:Stanford"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:Bob",
+> 			"ex:alumniOf": {
+> 				"@id": "ex:Harvard"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.9.3 sh:in
 
@@ -4210,7 +7674,7 @@ there is a validation result with the value node as `sh:value`.
 Note that matching of literals needs to be exact, e.g. `"04"^^xsd:byte` does not match `"4"^^xsd:integer`.
 > **Example:**
 >
-> Example 70: Example of the use of sh:in
+> Example 73: Example of the use of sh:in
 >
 > ex:InExampleShape
 > a sh:NodeShape ;
@@ -4223,7 +7687,65 @@ Note that matching of literals needs to be exact, e.g. `"04"^^xsd:byte` does not
 > sh:in ( ex:Pink ex:Purple ) ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:InExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:InExampleShape-color"
+> 			},
+> 			"sh:targetNode": [
+> 				{
+> 					"@id": "ex:RainbowPony"
+> 				},
+> 				{
+> 					"@id": "ex:GrayPony"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:InExampleShape-color",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:in": {
+> 				"@list": [
+> 					{
+> 						"@id": "ex:Pink"
+> 					},
+> 					{
+> 						"@id": "ex:Purple"
+> 					}
+> 				]
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:color"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:RainbowPony ex:color ex:Pink . ex:GrayPony ex:color ex:Gray .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:GrayPony",
+> 			"ex:color": {
+> 				"@id": "ex:Gray"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:RainbowPony",
+> 			"ex:color": {
+> 				"@id": "ex:Pink"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.9.4 sh:rootClass
 
@@ -4256,7 +7778,7 @@ to restrict the allowed subclass hierarchy of value nodes.
 The given class acts as the upper boundary of the permitted class hierarchy.
 > **Example:**
 >
-> Example 71: Example of the use of sh:rootClass
+> Example 74: Example of the use of sh:rootClass
 >
 > ex:RootClassExampleShape
 > a sh:NodeShape ;
@@ -4270,6 +7792,33 @@ The given class acts as the upper boundary of the permitted class hierarchy.
 > sh:rootClass ex:Animal ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:RootClassExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:RootClassExampleShape-holds"
+> 			},
+> 			"sh:targetNode": {
+> 				"@id": "ex:Zoo"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:RootClassExampleShape-holds",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:path": {
+> 				"@id": "ex:holds"
+> 			},
+> 			"sh:rootClass": {
+> 				"@id": "ex:Animal"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Animal a rdfs:Class .
 > ex:Mammal rdfs:subClassOf ex:Animal .
 > ex:Dog rdfs:subClassOf ex:Mammal .
@@ -4278,6 +7827,49 @@ The given class acts as the upper boundary of the permitted class hierarchy.
 > ex:Zoo ex:holds ex:Dog ;
 > ex:holds ex:Animal ;
 > ex:holds ex:Plant .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Animal",
+> 			"@type": "rdfs:Class"
+> 		},
+> 		{
+> 			"@id": "ex:Dog",
+> 			"rdfs:subClassOf": {
+> 				"@id": "ex:Mammal"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Mammal",
+> 			"rdfs:subClassOf": {
+> 				"@id": "ex:Animal"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Plant",
+> 			"rdfs:subClassOf": {
+> 				"@id": "ex:Organism"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:Zoo",
+> 			"ex:holds": [
+> 				{
+> 					"@id": "ex:Animal"
+> 				},
+> 				{
+> 					"@id": "ex:Dog"
+> 				},
+> 				{
+> 					"@id": "ex:Plant"
+> 				}
+> 			]
+> 		}
+> 	]
+> }
+> ```
 
 ###### 6.10.9.5 sh:uniqueValuesFor
 
@@ -4310,7 +7902,7 @@ Also note that `sh:uniqueValuesFor` does not prescribe the existence of these va
 often combined with a `sh:minCount 1` constraint.
 > **Example:**
 >
-> Example 72: Example of sh:uniqueValuesFor on a single property
+> Example 75: Example of sh:uniqueValuesFor on a single property
 >
 > ex:SingleIdExampleShape
 > a sh:NodeShape ;
@@ -4325,6 +7917,41 @@ often combined with a `sh:minCount 1` constraint.
 > sh:maxCount 1 ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:SingleIdExampleShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": {
+> 				"@id": "ex:SingleIdExampleShape-id"
+> 			},
+> 			"sh:targetClass": {
+> 				"@id": "ex:Record"
+> 			},
+> 			"sh:uniqueValuesFor": {
+> 				"@id": "ex:id"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:SingleIdExampleShape-id",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:maxCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:minCount": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:id"
+> 			}
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:Record1
 > a ex:Record ;
 > ex:id "One" .
@@ -4338,6 +7965,32 @@ often combined with a `sh:minCount 1` constraint.
 > ex:Record3 a ex:Record ;
 > ex:id "Two" .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Record1",
+> 			"@type": "ex:Record",
+> 			"ex:id": "One"
+> 		},
+> 		{
+> 			"@id": "ex:Record2",
+> 			"@type": "ex:Record",
+> 			"ex:id": "Two"
+> 		},
+> 		{
+> 			"@id": "ex:Record3",
+> 			"@type": "ex:Record",
+> 			"ex:id": "Two"
+> 		},
+> 		{
+> 			"@id": "ex:UnrelatedNode",
+> 			"ex:id": "One"
+> 		}
+> 	]
+> }
+> ```
+>
 > In this example, two constraint violations will be reported, for `ex:Record2` and `ex:Record3` because they have exactly the same values for `ex:id` and are in the target of the same shape.
 >
 > However, no violation is reported for `ex:id "One"` because `ex:UnrelatedNode` is not an instance
@@ -4347,13 +8000,33 @@ Note that the computation of the target nodes depends only on the definition of 
 the `sh:targetClass` declaration of the shape that also holds the `sh:uniqueValuesFor` constraint.
 > **Example:**
 >
-> Example 73: Example of sh:uniqueValuesFor on a pair of two properties
+> Example 76: Example of sh:uniqueValuesFor on a pair of two properties
 >
 > ex:CombinedIdExampleShape
 > a sh:NodeShape ;
 > sh:targetClass ex:Concept ;
 > sh:uniqueValuesFor ( ex:notation ex:inScheme ) ;
 > .
+>
+> ```
+> {
+> 	"@id": "ex:CombinedIdExampleShape",
+> 	"@type": "sh:NodeShape",
+> 	"sh:targetClass": {
+> 		"@id": "ex:Concept"
+> 	},
+> 	"sh:uniqueValuesFor": {
+> 		"@list": [
+> 			{
+> 				"@id": "ex:notation"
+> 			},
+> 			{
+> 				"@id": "ex:inScheme"
+> 			}
+> 		]
+> 	}
+> }
+> ```
 >
 > ex:Concept1
 > a ex:Concept ;
@@ -4364,6 +8037,29 @@ the `sh:targetClass` declaration of the shape that also holds the `sh:uniqueValu
 > a ex:Concept ;
 > ex:notation "123" ;
 > ex:inScheme ex:Scheme2 .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Concept1",
+> 			"@type": "ex:Concept",
+> 			"ex:inScheme": {
+> 				"@id": "ex:Scheme1"
+> 			},
+> 			"ex:notation": "123"
+> 		},
+> 		{
+> 			"@id": "ex:Concept2",
+> 			"@type": "ex:Concept",
+> 			"ex:inScheme": {
+> 				"@id": "ex:Scheme2"
+> 			},
+> 			"ex:notation": "123"
+> 		}
+> 	]
+> }
+> ```
 >
 > In the example above, no violations are reported because none of the focus nodes of the shape
 > have the same combination of the two specified properties.
@@ -4389,13 +8085,25 @@ or the kind of resource targeted by a node shape:
 
 > **Example:**
 >
-> Example 74: A simple example of sh:name
+> Example 77: A simple example of sh:name
 >
 > ex:PersonShape
 > a sh:NodeShape ;
 > sh:name "Person" ;
 > rdfs:label "Person shape v3.2" ;
 > sh:targetClass ex:Person .
+>
+> ```
+> {
+> 	"@id": "ex:PersonShape",
+> 	"@type": "sh:NodeShape",
+> 	"rdfs:label": "Person shape v3.2",
+> 	"sh:name": "Person",
+> 	"sh:targetClass": {
+> 		"@id": "ex:Person"
+> 	}
+> }
+> ```
 > **Note:**
 >
 > > **Note:**
@@ -4407,7 +8115,7 @@ or the kind of resource targeted by a node shape:
 > the shape's defining characteristic, as described above.
 > **Example:**
 >
-> Example 75: An example distinguishing rdfs:label for the shape from sh:name for what it characterizes
+> Example 78: An example distinguishing rdfs:label for the shape from sh:name for what it characterizes
 >
 > ex:SocialNetworkParticipantShape
 > a sh:NodeShape ;
@@ -4422,6 +8130,26 @@ or the kind of resource targeted by a node shape:
 > # The following name and describe the kind of resource the shape's constraints characterize
 > sh:name "Social Network Participant" ;
 > sh:description "A participant in a social network." .
+>
+> ```
+> {
+> 	"@id": "ex:SocialNetworkParticipantShape",
+> 	"@type": "sh:NodeShape",
+> 	"rdfs:comment": "The constraints to apply to all participants in a social network.",
+> 	"rdfs:label": "Social Network Participant Shape",
+> 	"sh:description": "A participant in a social network.",
+> 	"sh:name": "Social Network Participant",
+> 	"sh:targetClass": {
+> 		"@id": "ex:Person"
+> 	},
+> 	"sh:targetObjectsOf": {
+> 		"@id": "ex:knows"
+> 	},
+> 	"sh:targetSubjectsOf": {
+> 		"@id": "ex:knows"
+> 	}
+> }
+> ```
 
 The values of `sh:name` are [literals](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-literal) with [datatype](https://www.w3.org/TR/rdf12-concepts/#dfn-datatype) `xsd:string`, `rdf:dirLangString`, or `rdf:langString`.
 
@@ -4455,7 +8183,7 @@ shapes graph, the [triple](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-triple)
 However, like all non-validating properties, the presence or content of `sh:intent` does not affect SHACL validation or conformance.
 > **Example:**
 >
-> Example 76: Examples of sh:intent at a node shape about parents
+> Example 79: Examples of sh:intent at a node shape about parents
 >
 > ex:ParentShape
 > a sh:NodeShape ;
@@ -4466,9 +8194,37 @@ However, like all non-validating properties, the presence or content of `sh:inte
 > sh:intent "If the age of either the parent or child is unknown, the data should be treated as incomplete rather than valid."@en ;
 > sh:intent "Age values are compared in years using the same reference date."@en ;
 > .
+>
+> ```
+> {
+> 	"@id": "ex:ParentShape",
+> 	"@type": "sh:NodeShape",
+> 	"rdfs:comment": {
+> 		"@language": "en",
+> 		"@value": "Represents individuals who have one or more (biological) children."
+> 	},
+> 	"sh:intent": [
+> 		{
+> 			"@language": "en",
+> 			"@value": "A parent must be strictly older than each of their children."
+> 		},
+> 		{
+> 			"@language": "en",
+> 			"@value": "If the age of either the parent or child is unknown, the data should be treated as incomplete rather than valid."
+> 		},
+> 		{
+> 			"@language": "en",
+> 			"@value": "Age values are compared in years using the same reference date."
+> 		}
+> 	],
+> 	"sh:targetObjectsOf": {
+> 		"@id": "ex:parent"
+> 	}
+> }
+> ```
 > **Example:**
 >
-> Example 77: Examples of sh:intent at a birth date property shape
+> Example 80: Examples of sh:intent at a birth date property shape
 >
 > ex:Person-birthDate
 > a sh:PropertyShape ;
@@ -4497,7 +8253,7 @@ This property can be used to represent textual instructions that can be sent to 
 that understands natural language.
 > **Example:**
 >
-> Example 78: Examples of sh:agentInstruction
+> Example 81: Examples of sh:agentInstruction
 >
 > ex:FootballPlayer
 > a sh:ShapeClass ;
@@ -4505,6 +8261,27 @@ that understands natural language.
 > sh:agentInstruction "When populating instances of this class, look up matching values from Wikidata."@en ;
 > sh:agentInstruction "Additional statistics can be found at the World Soccer Database."@en ;
 > .
+>
+> ```
+> {
+> 	"@id": "ex:FootballPlayer",
+> 	"@type": "sh:ShapeClass",
+> 	"sh:agentInstruction": [
+> 		{
+> 			"@language": "en",
+> 			"@value": "Don't confuse this with American Football or Rugby — this is about soccer."
+> 		},
+> 		{
+> 			"@language": "en",
+> 			"@value": "When populating instances of this class, look up matching values from Wikidata."
+> 		},
+> 		{
+> 			"@language": "en",
+> 			"@value": "Additional statistics can be found at the World Soccer Database."
+> 		}
+> 	]
+> }
+> ```
 > **Note:**
 >
 > > **Note:**
@@ -4587,7 +8364,7 @@ Depending on a user's locale such tools may even automatically convert between u
 or even allow data entry in units different than those that the actual values will be stored as.
 > **Example:**
 >
-> Example 79: Example unit declarations in property shapes
+> Example 82: Example unit declarations in property shapes
 >
 > ex:Fridge
 > a sh:ShapeClass ;
@@ -4607,11 +8384,67 @@ or even allow data entry in units different than those that the actual values wi
 > sh:unit "EUR" ;
 > .
 >
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Fridge",
+> 			"@type": "sh:ShapeClass",
+> 			"sh:property": [
+> 				{
+> 					"@id": "ex:Fridge-height"
+> 				},
+> 				{
+> 					"@id": "ex:Fridge-price"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:Fridge-height",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@id": "xsd:decimal"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:height"
+> 			},
+> 			"sh:unit": "cm"
+> 		},
+> 		{
+> 			"@id": "ex:Fridge-price",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:datatype": {
+> 				"@id": "xsd:decimal"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:price"
+> 			},
+> 			"sh:unit": "EUR"
+> 		}
+> 	]
+> }
+> ```
+>
 > ex:SomeFridge
 > a ex:Fridge ;
 > ex:height 180.5 ;
 > ex:price 999.95 ;
 > .
+>
+> ```
+> {
+> 	"@id": "ex:SomeFridge",
+> 	"@type": "ex:Fridge",
+> 	"ex:height": {
+> 		"@type": "xsd:decimal",
+> 		"@value": "180.5"
+> 	},
+> 	"ex:price": {
+> 		"@type": "xsd:decimal",
+> 		"@value": "999.95"
+> 	}
+> }
+> ```
 >
 > For this example, a user interface may render the height as
 >
@@ -4635,7 +8468,7 @@ a reusable definition of "price in Euros" that includes the unit but also constr
 such as the minimum value.
 > **Example:**
 >
-> Example 80: A node shape with a unit declaration
+> Example 83: A node shape with a unit declaration
 >
 > ex:PriceEUR
 > a sh:NodeShape ;
@@ -4648,6 +8481,35 @@ such as the minimum value.
 > sh:path ex:price ;
 > sh:node ex:PriceEUR ;
 > .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:Fridge-price",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:node": {
+> 				"@id": "ex:PriceEUR"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:price"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PriceEUR",
+> 			"@type": "sh:NodeShape",
+> 			"sh:datatype": {
+> 				"@id": "xsd:decimal"
+> 			},
+> 			"sh:minInclusive": {
+> 				"@type": "xsd:decimal",
+> 				"@value": "0"
+> 			},
+> 			"sh:unit": "EUR"
+> 		}
+> 	]
+> }
+> ```
 
 ##### 6.11.7 sh:order
 
@@ -4678,7 +8540,7 @@ the relative ordering of groups within the same form.
 The following example illustrates the use of these various features together.
 > **Example:**
 >
-> Example 81: Example of sh:order and sh:group for form building
+> Example 84: Example of sh:order and sh:group for form building
 >
 > ex:PersonFormShape
 > a sh:NodeShape ;
@@ -4741,6 +8603,174 @@ The following example illustrates the use of these various features together.
 > sh:order 1 ;
 > rdfs:label "Address"@en ;
 > .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:AddressGroup",
+> 			"@type": "sh:PropertyGroup",
+> 			"rdfs:label": {
+> 				"@language": "en",
+> 				"@value": "Address"
+> 			},
+> 			"sh:order": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:NameGroup",
+> 			"@type": "sh:PropertyGroup",
+> 			"rdfs:label": {
+> 				"@language": "en",
+> 				"@value": "Name"
+> 			},
+> 			"sh:order": {
+> 				"@type": "xsd:integer",
+> 				"@value": "0"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonFormShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": [
+> 				{
+> 					"@id": "ex:PersonFormShape-firstName"
+> 				},
+> 				{
+> 					"@id": "ex:PersonFormShape-lastName"
+> 				},
+> 				{
+> 					"@id": "ex:PersonFormShape-streetAddress"
+> 				},
+> 				{
+> 					"@id": "ex:PersonFormShape-locality"
+> 				},
+> 				{
+> 					"@id": "ex:PersonFormShape-postalCode"
+> 				}
+> 			]
+> 		},
+> 		{
+> 			"@id": "ex:PersonFormShape-firstName",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:description": {
+> 				"@language": "en",
+> 				"@value": "The person's given name(s)"
+> 			},
+> 			"sh:group": {
+> 				"@id": "ex:NameGroup"
+> 			},
+> 			"sh:name": {
+> 				"@language": "en",
+> 				"@value": "first name"
+> 			},
+> 			"sh:order": {
+> 				"@type": "xsd:integer",
+> 				"@value": "0"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:firstName"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonFormShape-lastName",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:description": {
+> 				"@language": "en",
+> 				"@value": "The person's last name"
+> 			},
+> 			"sh:group": {
+> 				"@id": "ex:NameGroup"
+> 			},
+> 			"sh:name": {
+> 				"@language": "en",
+> 				"@value": "last name"
+> 			},
+> 			"sh:order": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:lastName"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonFormShape-locality",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:description": {
+> 				"@language": "en",
+> 				"@value": "The city or town of the address"
+> 			},
+> 			"sh:group": {
+> 				"@id": "ex:AddressGroup"
+> 			},
+> 			"sh:name": {
+> 				"@language": "en",
+> 				"@value": "locality"
+> 			},
+> 			"sh:order": {
+> 				"@type": "xsd:integer",
+> 				"@value": "12"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:locality"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonFormShape-postalCode",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:description": {
+> 				"@language": "en",
+> 				"@value": "The postal code of the locality"
+> 			},
+> 			"sh:group": {
+> 				"@id": "ex:AddressGroup"
+> 			},
+> 			"sh:name": [
+> 				{
+> 					"@language": "en",
+> 					"@value": "postal code"
+> 				},
+> 				{
+> 					"@language": "en-us",
+> 					"@value": "zip code"
+> 				}
+> 			],
+> 			"sh:order": {
+> 				"@type": "xsd:integer",
+> 				"@value": "13"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:postalCode"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonFormShape-streetAddress",
+> 			"@type": "sh:PropertyShape",
+> 			"sh:description": {
+> 				"@language": "en",
+> 				"@value": "The street address including number"
+> 			},
+> 			"sh:group": {
+> 				"@id": "ex:AddressGroup"
+> 			},
+> 			"sh:name": {
+> 				"@language": "en",
+> 				"@value": "street address"
+> 			},
+> 			"sh:order": {
+> 				"@type": "xsd:integer",
+> 				"@value": "11"
+> 			},
+> 			"sh:path": {
+> 				"@id": "ex:streetAddress"
+> 			}
+> 		}
+> 	]
+> }
+> ```
 
 A form building application may use the information above to display information as follows:
 
@@ -4761,7 +8791,7 @@ Note that the same information would be generated by the following example,
 which changes the order of the triples but not the `sh:order` values:
 > **Example:**
 >
-> Example 82: Example of the use of sh:order and sh:group for form building
+> Example 85: Example of the use of sh:order and sh:group for form building
 >
 > ex:PersonFormShape
 > a sh:NodeShape ;
@@ -4814,6 +8844,149 @@ which changes the order of the triples but not the `sh:order` values:
 > sh:order 0 ;
 > rdfs:label "Name"@en ;
 > .
+>
+> ```
+> {
+> 	"@graph": [
+> 		{
+> 			"@id": "ex:AddressGroup",
+> 			"@type": "sh:PropertyGroup",
+> 			"rdfs:label": {
+> 				"@language": "en",
+> 				"@value": "Address"
+> 			},
+> 			"sh:order": {
+> 				"@type": "xsd:integer",
+> 				"@value": "1"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:NameGroup",
+> 			"@type": "sh:PropertyGroup",
+> 			"rdfs:label": {
+> 				"@language": "en",
+> 				"@value": "Name"
+> 			},
+> 			"sh:order": {
+> 				"@type": "xsd:integer",
+> 				"@value": "0"
+> 			}
+> 		},
+> 		{
+> 			"@id": "ex:PersonFormShape",
+> 			"@type": "sh:NodeShape",
+> 			"sh:property": [
+> 				{
+> 					"sh:description": {
+> 						"@language": "en",
+> 						"@value": "The person's last name"
+> 					},
+> 					"sh:group": {
+> 						"@id": "ex:NameGroup"
+> 					},
+> 					"sh:name": {
+> 						"@language": "en",
+> 						"@value": "last name"
+> 					},
+> 					"sh:order": {
+> 						"@type": "xsd:integer",
+> 						"@value": "1"
+> 					},
+> 					"sh:path": {
+> 						"@id": "ex:lastName"
+> 					}
+> 				},
+> 				{
+> 					"sh:description": {
+> 						"@language": "en",
+> 						"@value": "The person's given name(s)"
+> 					},
+> 					"sh:group": {
+> 						"@id": "ex:NameGroup"
+> 					},
+> 					"sh:name": {
+> 						"@language": "en",
+> 						"@value": "first name"
+> 					},
+> 					"sh:order": {
+> 						"@type": "xsd:integer",
+> 						"@value": "0"
+> 					},
+> 					"sh:path": {
+> 						"@id": "ex:firstName"
+> 					}
+> 				},
+> 				{
+> 					"sh:description": {
+> 						"@language": "en",
+> 						"@value": "The postal code of the locality"
+> 					},
+> 					"sh:group": {
+> 						"@id": "ex:AddressGroup"
+> 					},
+> 					"sh:name": [
+> 						{
+> 							"@language": "en",
+> 							"@value": "postal code"
+> 						},
+> 						{
+> 							"@language": "en-us",
+> 							"@value": "zip code"
+> 						}
+> 					],
+> 					"sh:order": {
+> 						"@type": "xsd:integer",
+> 						"@value": "13"
+> 					},
+> 					"sh:path": {
+> 						"@id": "ex:postalCode"
+> 					}
+> 				},
+> 				{
+> 					"sh:description": {
+> 						"@language": "en",
+> 						"@value": "The street address including number"
+> 					},
+> 					"sh:group": {
+> 						"@id": "ex:AddressGroup"
+> 					},
+> 					"sh:name": {
+> 						"@language": "en",
+> 						"@value": "street address"
+> 					},
+> 					"sh:order": {
+> 						"@type": "xsd:integer",
+> 						"@value": "11"
+> 					},
+> 					"sh:path": {
+> 						"@id": "ex:streetAddress"
+> 					}
+> 				},
+> 				{
+> 					"sh:description": {
+> 						"@language": "en",
+> 						"@value": "The city or town of the address"
+> 					},
+> 					"sh:group": {
+> 						"@id": "ex:AddressGroup"
+> 					},
+> 					"sh:name": {
+> 						"@language": "en",
+> 						"@value": "locality"
+> 					},
+> 					"sh:order": {
+> 						"@type": "xsd:integer",
+> 						"@value": "12"
+> 					},
+> 					"sh:path": {
+> 						"@id": "ex:locality"
+> 					}
+> 				}
+> 			]
+> 		}
+> 	]
+> }
+> ```
 > **Note:**
 >
 > > **Note:**
@@ -4840,7 +9013,7 @@ A few rules, such as those for `sh:incomplete` and `sh:incompleteURIStart`, appl
 | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | SHACL-list                                                       | A SHACL list in an RDF graph `G` is an [IRI](https://www.w3.org/TR/rdf12-concepts/#dfn-iri) or a [blank node](https://www.w3.org/TR/rdf12-concepts/#dfn-blank-node) that is either `rdf:nil` (provided that `rdf:nil` has no value for either `rdf:first` or `rdf:rest`), or has exactly one value for the property `rdf:first` in `G` and exactly one value for the property `rdf:rest` in `G` that is also a SHACL list in `G`, and the list does not have itself as a value of the property path `rdf:rest+` in `G`. |
 | entailment-nodeKind                                     | The values of the property `sh:entailment` are IRIs.                                                                                                    |
-| shape                                                                 | A shape is an [IRI](https://www.w3.org/TR/rdf12-concepts/#dfn-iri) or [blank node](https://www.w3.org/TR/rdf12-concepts/#dfn-blank-node) `s` that fulfills at least one of the following conditions in the shapes graph: `s` is a SHACL instance of `sh:NodeShape` or `sh:PropertyShape`. `s` is [subject](https://www.w3.org/TR/rdf12-concepts/#dfn-subject) of a triple that has `sh:targetClass`, `sh:targetNode`, `sh:targetObjectsOf`, `sh:targetSubjectsOf` or `sh:targetWhere` as [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate). `s` is [subject](https://www.w3.org/TR/rdf12-concepts/#dfn-subject) of a triple that has a parameter as [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate). `s` is a value of a shape-expecting, non-list-taking parameter such as `sh:node`, or a member of a SHACL list that is a value of a shape-expecting and list-taking parameter such as `sh:or`. |
+| shape                                                                 | A shape is an [IRI](https://www.w3.org/TR/rdf12-concepts/#dfn-iri) or [blank node](https://www.w3.org/TR/rdf12-concepts/#dfn-blank-node) `s` that fulfills at least one of the following conditions in the shapes graph: `s` is a SHACL instance of `sh:NodeShape` or `sh:PropertyShape`. `s` is [subject](https://www.w3.org/TR/rdf12-concepts/#dfn-subject) of a triple that has `sh:targetClass`, `sh:targetNode`, `sh:targetObjectsOf`, `sh:targetSubjectsOf` or `sh:targetWhere` as [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate). `s` is [subject](https://www.w3.org/TR/rdf12-concepts/#dfn-subject) of a triple that has a parameter as [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate). `s` is a value of a shape-expecting, non-list-taking parameter such as `sh:node`, or a member of a SHACL list that is a value of a shape-expecting and list-taking parameter such as `sh:or`. `s` is a value of `sh:condition`. |
 | multiple-parameters                                     | Some constraint components such as `sh:PatternConstraintComponent` (§6.10.4.3) declare more than one parameter. Shapes that have more than one value for any of the parameters of such components are ill-formed. |
 | targetNode-nodeKind                                     | Each value of `sh:targetNode` in a shape is a well-formed node expression.                   |
 | targetClass-nodeKind                                   | Each value of `sh:targetClass` in a shape is an [IRI](https://www.w3.org/TR/rdf12-concepts/#dfn-iri).                                                                                                    |
@@ -4856,6 +9029,7 @@ A few rules, such as those for `sh:incomplete` and `sh:incompleteURIStart`, appl
 | deactivated-maxCount                                   | Shapes can have at most one value for the property `sh:deactivated`.                                                                                                                                     |
 | deactivated-datatype                                   | The value of `sh:deactivated` is a node expression that must have either `true` or `false` as the (only) output node. |
 | deactivated-reifier-maxCount                   | A [triple](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-triple) that has a shape as [subject](https://www.w3.org/TR/rdf12-concepts/#dfn-subject), a parameter (such as `sh:minCount`) as [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate) can have at most one [reifier](https://www.w3.org/TR/rdf12-concepts/#dfn-reifier) with a value for the property `sh:deactivated`. |
+| condition-node                                               | The values of `sh:condition` in a shape must be well-formed shapes. |
 | NodeShape-path-maxCount                             | SHACL instances of `sh:NodeShape` cannot have a value for the property `sh:path`.             |
 | PropertyShape                                                 | A property shape is a shape in the shapes graph that is the [subject](https://www.w3.org/TR/rdf12-concepts/#dfn-subject) of a [triple](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-triple) that has `sh:path` as its [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate). |
 | path-maxCount                                                 | A shape has at most one value for `sh:path`.                                                                                                            |
@@ -5039,6 +9213,7 @@ report may expose content that is considered private (e.g., as values of `sh:val
 - alternative path §4.3
 - class target §3.1.3.2
 - complex path §4.
+- conditions §3.1.7
 - Conformance checking §6.8
 - conforms §6.8
 - constraint §3.1.1
@@ -5066,6 +9241,7 @@ report may expose content that is considered private (e.g., as values of `sh:val
 - list-taking constraint parameters §6.7.3
 - literal expression §5.2
 - mandatory parameters §3.1.1
+- meets the conditions §3.1.7
 - members §1.1
 - node expression §5.
 - node expression function §5.
@@ -5194,6 +9370,7 @@ report may expose content that is considered private (e.g., as values of `sh:val
 - Individual constraints can now declare their own `sh:severity` (§3.1.4), `sh:message` (§3.1.5) and `sh:deactivated` (§3.1.6) using reification of the triples that hold their parameters
 - Added the properties `sh:usedDataGraph` (§6.9.1.5), `sh:usedShapesGraph` (§6.9.1.6) and `sh:usedConfiguration` (§6.9.1.7) and the class `sh:ProcessorConfiguration` (§6.9.1.8) to the validation report
 - Added the property `sh:conformsToShapesGraph` (§6.8.1) for data graphs
+- Added the property `sh:condition` (§3.1.7) for shapes that only apply to the focus nodes that conform to given shapes
 - Added the property `sh:dataGraph` (§6.6) to link shapes graphs to the data graphs they are intended to validate
 - Added the node kind `sh:TripleTerm` to `sh:nodeKind` (§6.10.1.3)
 - Added the new constraint component `sh:memberShape` (§6.10.5.1)
@@ -5231,15 +9408,15 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [shacl12-node-expr]
 
-[SHACL 1.2 Node Expressions](https://www.w3.org/TR/shacl12-node-expr/). Robert David; Holger Knublauch; Simon Steyskal. W3C. 28 October 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-node-expr/>
+[SHACL 1.2 Node Expressions](https://www.w3.org/TR/shacl12-node-expr/). Robert David; Holger Knublauch; Simon Steyskal. W3C. 16 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-node-expr/>
 
 [shacl12-profiling]
 
-[SHACL 1.2 Profiling](https://www.w3.org/TR/shacl12-profiling/). Nicholas Car; Scott Henninger; Yousouf Taghzouti; Alexander Nelson; Matt Goldberg. W3C. 2 July 2026. FPWD. URL: <https://www.w3.org/TR/shacl12-profiling/>
+[SHACL 1.2 Profiling](https://www.w3.org/TR/shacl12-profiling/). Nicholas Car; Alexander Nelson; Yousouf Taghzouti; Scott Henninger; Matt Goldberg. W3C. 25 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-profiling/>
 
 [shacl12-sparql]
 
-[SHACL 1.2 SPARQL-Related Features](https://www.w3.org/TR/shacl12-sparql/). Holger Knublauch; Matt Goldberg; Scott Henninger; Livio Robaldo. W3C. 22 October 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-sparql/>
+[SHACL 1.2 SPARQL-Related Features](https://www.w3.org/TR/shacl12-sparql/). Holger Knublauch; Matt Goldberg; Scott Henninger; Livio Robaldo. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-sparql/>
 
 [sparql12-entailment]
 
@@ -5247,7 +9424,7 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [sparql12-query]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 16 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 #### A.2 Informative references
 
@@ -5265,11 +9442,11 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [shacl12-core]
 
-[SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/). Holger Knublauch; Thomas Bergwinkl; Yousouf Taghzouti; Jesse Wright. W3C. 10 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-core/>
+[SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/). Holger Knublauch; Thomas Bergwinkl; Yousouf Taghzouti; Jesse Wright. W3C. 24 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-core/>
 
 [shacl12-inference-rules]
 
-[SHACL 1.2 Inference Rules](https://www.w3.org/TR/shacl12-inference-rules/). Holger Knublauch; Matt Goldberg; Scott Henninger; Livio Robaldo; Simon Steyskal. W3C. 10 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-inference-rules/>
+[SHACL 1.2 Inference Rules](https://www.w3.org/TR/shacl12-inference-rules/). Holger Knublauch; Matt Goldberg; Scott Henninger; Livio Robaldo; Simon Steyskal. W3C. 23 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-inference-rules/>
 
 [shacl12-overview]
 
@@ -5277,11 +9454,11 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [shacl12-ui]
 
-[SHACL 1.2 User Interfaces](https://www.w3.org/TR/shacl12-ui/). Edmond Chuc; Thomas Bergwinkl; Ieben Smessaert; Daniël Beeke. W3C. 11 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-ui/>
+[SHACL 1.2 User Interfaces](https://www.w3.org/TR/shacl12-ui/). Edmond Chuc; Thomas Bergwinkl; Ieben Smessaert; Daniël Beeke. W3C. 20 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-ui/>
 
 [sparql12-rl]
 
-[SPARQL 1.2 RL](https://www.w3.org/TR/sparql12-rl/). Robert David; David Habgood; Andy Seaborne; Simon Steyskal. W3C. 15 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-rl/>
+[SPARQL 1.2 RL](https://www.w3.org/TR/sparql12-rl/). Robert David; David Habgood; Andy Seaborne; Simon Steyskal. W3C. 26 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-rl/>
 
 Permalink
 
@@ -5302,7 +9479,7 @@ Permalink
 - § 1.1 Terminology (2) (3) (4) (5)
 - § 1.4 Relationship between SHACL and RDFS inferencing
 - § 2.6 Introducing some SHACL Terminology (2)
-- § 3.1 Shapes (2) (3) (4)
+- § 3.1 Shapes (2) (3) (4) (5)
 - § 3.1.1 Constraints, Parameters and Constraint Components (2) (3) (4) (5) (6)
 - § 3.1.3.1 Node targets (sh:targetNode) (2)
 - § 3.1.3.2 Class-based Targets (sh:targetClass)
@@ -5312,6 +9489,7 @@ Permalink
 - § 3.1.3.7 Explicit shape targets (sh:shape) (2)
 - § 3.1.4 Declaring the Severity of a Shape or Constraint (2)
 - § 3.1.6 Deactivating Shapes and Constraints (2) (3)
+- § 3.1.7 Conditional Shapes (sh:condition) (2)
 - § 3.2 Node Shapes
 - § 3.3 Property Shapes (2) (3) (4) (5) (6) (7) (8) (9)
 - § 4.2 Sequence Paths
@@ -5352,7 +9530,7 @@ Permalink
 - § 6.11.5 sh:codeType
 - § 6.11.6 sh:unit
 - § 6.11.7 sh:order
-- § 6.12 Summary of SHACL Syntax Rules (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12) (13) (14) (15) (16) (17) (18) (19) (20) (21) (22) (23) (24) (25) (26) (27)
+- § 6.12 Summary of SHACL Syntax Rules (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12) (13) (14) (15) (16) (17) (18) (19) (20) (21) (22) (23) (24) (25) (26) (27) (28) (29)
 - § 6.14 Summary of SHACL Core Validators (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12) (13) (14) (15) (16) (17) (18) (19) (20) (21) (22) (23) (24) (25) (26)
 
 Permalink
@@ -5422,6 +9600,7 @@ Permalink
 
 - § 1.1 Terminology
 - § 3.1 Shapes
+- § 3.1.7 Conditional Shapes (sh:condition)
 
 Permalink
 
@@ -5448,6 +9627,7 @@ Permalink
 - § 3.1.3.2 Class-based Targets (sh:targetClass) (2)
 - § 3.1.3.3 Implicit Class Targets and sh:ShapeClass (2) (3) (4) (5) (6) (7) (8) (9)
 - § 3.1.3.6 Where Targets (sh:targetWhere)
+- § 3.1.7 Conditional Shapes (sh:condition) (2)
 - § 3.2 Node Shapes (2)
 - § 3.3 Property Shapes (2)
 - § 6.4 Graph for rdfs:subClassOf Triples
@@ -5488,6 +9668,7 @@ Permalink
 - § 1.3 Conformance (2)
 - § 3.1 Shapes
 - § 3.1.3.6 Where Targets (sh:targetWhere)
+- § 3.1.7 Conditional Shapes (sh:condition)
 - § 3.3 Property Shapes (2) (3) (4)
 - § 4. SHACL Property Paths (2) (3)
 - § 4.2 Sequence Paths
@@ -5520,7 +9701,7 @@ Permalink
 - § 6.10.8.4 sh:qualifiedValueShape, sh:qualifiedMinCount, sh:qualifiedMaxCount
 - § 6.10.8.5 sh:reifierShape, sh:reificationRequired
 - § 6.10.9.4 sh:rootClass
-- § 6.12 Summary of SHACL Syntax Rules (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12) (13) (14) (15) (16) (17) (18) (19) (20) (21) (22) (23) (24) (25) (26) (27) (28) (29) (30) (31) (32) (33)
+- § 6.12 Summary of SHACL Syntax Rules (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12) (13) (14) (15) (16) (17) (18) (19) (20) (21) (22) (23) (24) (25) (26) (27) (28) (29) (30) (31) (32) (33) (34)
 - § 6.18 Changes between the original SHACL Core and SHACL 1.2 Core
 
 Permalink
@@ -5538,10 +9719,11 @@ Permalink
 - § 3.1.4 Declaring the Severity of a Shape or Constraint (2)
 - § 3.1.5 Declaring Messages for a Shape or Constraint
 - § 3.1.6 Deactivating Shapes and Constraints (2) (3)
+- § 3.1.7 Conditional Shapes (sh:condition) (2) (3) (4) (5)
 - § 3.2 Node Shapes
 - § 3.3 Property Shapes
 - § 6.1 Shapes Graph
-- § 6.7 Validation (2) (3) (4) (5) (6) (7)
+- § 6.7 Validation (2) (3) (4) (5) (6) (7) (8)
 - § 6.8 Conformance Checking (2) (3)
 - § 6.9.1.9 Node Assignment Count (sh:nodeAssignmentCount)
 - § 6.9.1.10 Assignment (sh:assignment)
@@ -5558,7 +9740,7 @@ Permalink
 - § 6.10.8.3 sh:someValue (2) (3)
 - § 6.10.8.4 sh:qualifiedValueShape, sh:qualifiedMinCount, sh:qualifiedMaxCount (2) (3) (4)
 - § 6.10.9.5 sh:uniqueValuesFor (2) (3)
-- § 6.12 Summary of SHACL Syntax Rules (2) (3) (4) (5) (6) (7) (8) (9) (10) (11)
+- § 6.12 Summary of SHACL Syntax Rules (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12)
 - § 6.14 Summary of SHACL Core Validators (2)
 
 Permalink
@@ -5615,6 +9797,7 @@ Permalink
 - § 3.1.2 Focus Nodes
 - § 3.1.4 Declaring the Severity of a Shape or Constraint (2)
 - § 3.1.5 Declaring Messages for a Shape or Constraint
+- § 3.1.7 Conditional Shapes (sh:condition) (2)
 - § 6.7 Validation (2) (3)
 - § 6.9.2.8 Severity (sh:resultSeverity)
 - § 6.10.8.2 sh:property
@@ -5647,9 +9830,10 @@ Permalink
 - § 3.1.2 Focus Nodes
 - § 3.1.3 Targets
 - § 3.1.6 Deactivating Shapes and Constraints (2)
+- § 3.1.7 Conditional Shapes (sh:condition) (2) (3) (4)
 - § 3.2 Node Shapes
 - § 3.3 Property Shapes
-- § 6.7 Validation (2) (3) (4) (5)
+- § 6.7 Validation (2) (3) (4) (5) (6)
 - § 6.8 Conformance Checking (2) (3)
 - § 6.9.1.9 Node Assignment Count (sh:nodeAssignmentCount)
 - § 6.9.1.10 Assignment (sh:assignment)
@@ -5689,6 +9873,7 @@ Permalink
 - § 3.1.3.5 Objects-of targets (sh:targetObjectsOf)
 - § 3.1.3.6 Where Targets (sh:targetWhere)
 - § 3.1.3.7 Explicit shape targets (sh:shape)
+- § 3.1.7 Conditional Shapes (sh:condition) (2)
 - § 6.7 Validation
 - § 6.10.9.5 sh:uniqueValuesFor (2) (3) (4)
 - § 6.14 Summary of SHACL Core Validators
@@ -5746,6 +9931,7 @@ Permalink
 
 **Referenced in:**
 
+- § 3.1.7 Conditional Shapes (sh:condition)
 - § 6.7 Validation
 
 Permalink
@@ -5758,8 +9944,22 @@ Permalink
 
 **Referenced in:**
 
+- § 3.1.7 Conditional Shapes (sh:condition) (2) (3)
+- § 6.8 Conformance Checking
+
+Permalink
+
+**Referenced in:**
+
+- § 6.7 Validation
+
+Permalink
+
+**Referenced in:**
+
 - § 2.6 Introducing some SHACL Terminology (2)
 - § 3.1 Shapes
+- § 3.1.7 Conditional Shapes (sh:condition)
 - § 3.2 Node Shapes
 - § 3.3 Property Shapes
 - § 6.9.4.1 Value Nodes of Node Shapes
@@ -5785,6 +9985,7 @@ Permalink
 - § 2.6 Introducing some SHACL Terminology (2) (3) (4)
 - § 3.1 Shapes
 - § 3.1.6 Deactivating Shapes and Constraints
+- § 3.1.7 Conditional Shapes (sh:condition) (2) (3)
 - § 3.2 Node Shapes
 - § 3.3 Property Shapes (2) (3) (4) (5)
 - § 6.9.2.2 Path (sh:resultPath)
@@ -6071,6 +10272,7 @@ Permalink
 
 - § 1.4 Relationship between SHACL and RDFS inferencing
 - § 3.1.2 Focus Nodes
+- § 3.1.7 Conditional Shapes (sh:condition) (2)
 - § 6. Validation and Graphs
 - § 6.1 Shapes Graph (2) (3)
 - § 6.2 Data Graph
@@ -6117,6 +10319,7 @@ Permalink
 **Referenced in:**
 
 - § 1.4 Relationship between SHACL and RDFS inferencing
+- § 3.1.7 Conditional Shapes (sh:condition) (2)
 - § 6.7.2 Handling of Ill-formed Shapes Graphs
 - § 6.8 Conformance Checking
 - § 6.10.7.1 sh:not (2)
@@ -6137,6 +10340,7 @@ Permalink
 - § 3.1 Shapes (2)
 - § 3.1.2 Focus Nodes
 - § 3.1.3 Targets
+- § 3.1.7 Conditional Shapes (sh:condition)
 - § 6.12 Summary of SHACL Syntax Rules (2)
 
 Permalink
@@ -6163,6 +10367,7 @@ Permalink
 **Referenced in:**
 
 - § 3.1.3.6 Where Targets (sh:targetWhere)
+- § 3.1.7 Conditional Shapes (sh:condition) (2)
 - § 6.8 Conformance Checking
 - § 6.8.1 Conforms To Shapes Graph (sh:conformsToShapesGraph)
 - § 6.9 Validation Report
@@ -6182,6 +10387,7 @@ Permalink
 **Referenced in:**
 
 - § 3.1.4 Declaring the Severity of a Shape or Constraint
+- § 3.1.7 Conditional Shapes (sh:condition) (2) (3)
 - § 6. Validation and Graphs
 - § 6.7.1 Failures
 - § 6.9.1.1 Conforms (sh:conforms)
@@ -6207,6 +10413,7 @@ Permalink
 **Referenced in:**
 
 - § 3.1.5 Declaring Messages for a Shape or Constraint
+- § 3.1.7 Conditional Shapes (sh:condition) (2) (3)
 - § 6.7 Validation (2) (3) (4) (5) (6)
 - § 6.8 Conformance Checking (2)
 - § 6.9 Validation Report
@@ -6271,6 +10478,7 @@ Permalink
 
 **Referenced in:**
 
+- § 3.1.7 Conditional Shapes (sh:condition)
 - § 4. SHACL Property Paths
 - § 6.7 Validation
 - § 6.8 Conformance Checking
