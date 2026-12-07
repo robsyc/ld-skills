@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/shacl12-rules/
 family: shacl
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-11-26
-fetched: 2026-11-30
+spec_date: 2026-12-07
+fetched: 2026-12-07
 ---
 
 # SPARQL 1.2 RL
@@ -35,7 +35,7 @@ fetched: 2026-11-30
   - 4.2 Well-formedness Conditions
     - 4.2.1 In-scope Variables
     - 4.2.2 In-use Variables
-    - 4.2.3 In-use Blank Nodes
+    - 4.2.3 Use of Blank Nodes
     - 4.2.4 Well-formed Rules
   - 4.3 Rule Dependency
     - 4.3.1 Dependency Graph
@@ -168,13 +168,16 @@ This specification defines conformance criteria for:
 A *conforming SPARQL-RL document* is an [RDF string](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-string), encoded in UTF-8 [RFC3629],
 and that conforms to the grammar and
 additional constraints defined in 7.6 Grammar (§7.6).
+
+Evaluation of a rule set obtained from a conforming SPARQL-RL document requires that the rule set
+is well-formed and has a stratification.
 > **Note:**
 >
 > > **Note:**
 > >
 > > Note
 >
-> This specification does not define how a SPARQL-RL processor handles non-conforming SPARQL-RL documents.
+> This specification does not define evaluation (§6) for non-conforming SPARQL-RL documents or for rule sets that are not well-formed or do not have a stratification.
 
 ## 3. SPARQL-RL Overview
 
@@ -695,7 +698,9 @@ A negation element is a rule element.
 It has a *negation element body* composed of a sequence of triple pattern elements and filter elements.
 A negation element has a flag, `.evalground`,
 to indicate which graph to use for matching
-the negation element body.
+the negation element body;
+the flag is *true* for a negation element that matches only
+the base graph.
 
 *Assignment element*
 
@@ -754,7 +759,8 @@ for other rule sets that will be included during evaluation.
 A rule contains a rule head (often just "head"),
 a rule body (often just "body"),
 and a flag `.evalground` to indicate which
-graph to use for matching triple patterns in the body.
+graph to use for matching triple patterns in the body;
+the flag is *true* for a rule that matches only the base graph.
 A rule can be given a URI or a blank node to help identify it.
 
 *Run-once rule*
@@ -850,13 +856,13 @@ The following notation is used for the various components of rule sets and rules
 | `ruleset.imports`      | The set of imports of a rule set.                                            |
 | `rule.head`            | The triple templates of the rule head.                                   |
 | `rule.body`            | The rule elements of the rule.                                                   |
-| `rule.evalground`      | A boolean flag; if *false*, the rule body is matched against the base graph.  |
+| `rule.evalground`      | A boolean flag; if *true*, the rule body is matched against the base graph.   |
 | `rule.id`              | An identifier for the rule, which is a [blank node](https://www.w3.org/TR/rdf12-concepts/#dfn-blank-node) or [IRI](https://www.w3.org/TR/rdf12-concepts/#dfn-iri).                     |
 | `filter.expr`          | The expression of a filter element.                                      |
 | `assign.var`           | The assignment variable of the assignment element.          |
 | `assign.expr`          | The assignment expression.                                                                                             |
 | `negation.inner`       | The negation element body of a negation element.            |
-| `negation.evalground`  | A boolean flag; if *false*, the `negation.inner` is matched against the base graph.                                               |
+| `negation.evalground`  | A boolean flag; if *true*, the `negation.inner` is matched against the base graph.                                                |
 | `group.keys`           | The set of group keys of a group element.                                 |
 | `group.pattern`        | The group pattern of a group element.                                  |
 | `group.aggregations`   | The aggregation assignments of a group element.               |
@@ -869,110 +875,255 @@ The following notation is used for the various components of rule sets and rules
 ### 4.2 Well-formedness Conditions
 
 *Well-formedness* is a set of conditions on the abstract syntax of
-a rule set. Together, these conditions ensure
-that a [variable](https://www.w3.org/TR/sparql12-query/#defn_QueryVariable) in the head of a rule has a value defined in the body of the rule;
-that each variable in a filter element or assignment expression has a value at the point of evaluation;
-and that each assignment variable and aggregation variable in a rule is new.
-Variable names are not reused in a rule: a name that has been used
-in one part of a rule is not set again in another part,
-whether at the top level of the rule body,
-a negation element body, or a group pattern.
+a rule set.
 
-In a well-formed rule, the set of [variables](https://www.w3.org/TR/sparql12-query/#defn_QueryVariable) *in-scope*, calculated by *inScope*, is the same as the domain of every [solution mapping](https://www.w3.org/TR/sparql12-query/#defn_sparqlSolutionMapping) that arises during evaluation.
+These conditions ensure that a variable always has a value before it is
+used and is not given a new value:
 
-The set of [variables](https://www.w3.org/TR/sparql12-query/#defn_QueryVariable) *in-use*, calculated by *inUse*,
-is the set of variables that have been used in the rule but which
-do not have a value at the point in question.
-The variables used in a negation element body or a group pattern are not in-scope outside it.
-A group pattern is also connected to the enclosing sequence of rule elements only by its group keys, so the other [variables](https://www.w3.org/TR/sparql12-query/#defn_QueryVariable) in-scope before the group element do not have a
-value inside it.
-A variable name that is in-use may not be set again, whether by a
-later rule element in the sequence or inside a negation element body or group pattern.
+- A [variable](https://www.w3.org/TR/sparql12-query/#defn_QueryVariable) in the head of a rule has a value
+  defined in the body of the rule.
+- Each variable in a filter element or assignment expression has a value at the point of evaluation.
+- Each variable used as an assignment variable or an aggregation variable has not been used as an assignment variable or an aggregation variable elsewhere in the rule body.
 
-Let *S* be a sequence of rule elements.
+Well-formedness also has conditions that aid writing
+and maintaining rules, and aid translating a rule body to a [WhereClause](https://www.w3.org/TR/sparql12-query/#rWhereClause) of SPARQL Query or SPARQL Update:
 
-Let *elti* be the *i*-th element of *S*,
-and let *N* be the length of the sequence.
+- A [variable](https://www.w3.org/TR/sparql12-query/#defn_QueryVariable) name is not reused in a different scope within the same rule.
+- A [blank node](https://www.w3.org/TR/rdf12-concepts/#dfn-blank-node) may appear in only one triple pattern block.
 
 #### 4.2.1 In-scope Variables
 
-Let *V0* be a set of variables, called the initial
-variables of the sequence *S*.
+In a well-formed rule,
+variables are defined before they are used.
+A variable is *in-scope* at a point in a
+sequence of rule elements if it is defined in the sequence before the point.
+Variables are defined by triple pattern elements, assignment elements, and group elements.
+> **Note:**
+>
+> > **Note:**
+> >
+> > Note
+>
+> The set of variables in-scope at a point in the
+> evaluation of a sequence of rule elements corresponds to the domain of [solution mappings](https://www.w3.org/TR/sparql12-query/#defn_sparqlSolutionMapping) that arise at that point during evaluation.
 
-Define *inScope(S, i, V0)* as the set of variables
-that are in-scope after the *i*-th element of the sequence *S*,
-given the initial variables *V0*. *inScope(S, i, V0)* is defined inductively,
-writing *Vin* for *inScope(S, i-1, V0)*:
+The following algorithm calculates the set of variables in-scope at position *i* of a sequence of rule elements *S*,
+where *V0* is a set of initial variables.
+This is written *inScope(S, i, V0)*. *inScope(S, 0, V0)* is equal to *V0*.
 
-- Let *inScope(S, 0, V0)* be *V0*.
-- Let *inScope(S, i, V0)*, for each *i* from 1 to *N* be
-  * if *elti* is a triple pattern element and *X* is the set of variables that occur in the triple pattern element then
-    + *inScope(S, i, V0)* is the set *X* ∪ *Vin*.
-  * if *elti* is an assignment element with assignment variable *avar* then
-    + *inScope(S, i, V0)* is the set `{` *avar* `}` ∪ *Vin*.
-  * if *elti* is a group element, *GRP*,
-    where the set *aggVars* is the set of aggregation variables of *GRP* then
-    + *inScope(S, i, V0)* is the set *Vin* ∪ *GRP.keys* ∪ *aggVars*.
-  * otherwise,
-    + *inScope(S, i, V0)* is equal to the set *Vin*.
+```
+# Calculate the variables in-scope for a sequence of rule elements.
+# output -- The set of variables in-scope after the i-th element of S.
+#           inScope(S, 0, V0) is equal to V0.
 
-Define *inScope(S, V0)*, the set of variables in-scope for *S* as *inScope(S, N, V0)*, the set of variables in-scope
-after the last element of the sequence.
+define inScope(S, i, V0):
+    where
+        S is a sequence of rule elements
+        i is an index, 0 <= i <= N, where N is the length of S
+        V0 is the set of initial variables
+
+    let V = V0
+
+    foreach k = 1 to i:
+        let elt = the k-th element of S
+
+        if elt is a triple pattern element:
+            let X = the set of variables that occur in elt
+            V = V ∪ X
+        else if elt is an assignment element:
+            V = V ∪ { elt.var }
+        else if elt is a group element:
+            V = V ∪ elt.keys
+            foreach aggregation assignment A in elt.aggregations:
+                V = V ∪ { A.variable }
+            endfor
+        else:
+            # Filter and negation elements do not add variables.
+        endif
+    endfor
+
+    the result is V
+enddefine
+```
+
+*inScope(S, V0)* is the set of variables in-scope for *S*. It is the value of *inScope(S, N, V0)*,
+where *N* is the length of *S*.
 
 #### 4.2.2 In-use Variables
 
-Let *U0* be a set of variables, called the initial
-in-use variables of the sequence *S*.
-
-Define *inUse(S, i, V0, U0)* as the set of
-variables that are in-use after the *i*-th element of the sequence *S*, given the initial variables *V0* and the initial in-use variables *U0*. *inUse(S, i, V0, U0)* is defined inductively,
-writing *Vin* for *inScope(S, i-1, V0)* and *Uin* for *inUse(S, i-1, V0, U0)*:
-
-- Let *inUse(S, 0, V0, U0)* be *U0*.
-- Let *inUse(S, i, V0, U0)*, for each *i* from 1 to *N* be
-  * if *elti* is a negation element with negation element body *NEG* then
-    + *inUse(S, i, V0, U0)* is the set *Uin* ∪
-      ( ( *inScope(NEG, Vin)* ∪ *inUse(NEG, Vin, Uin)* )
-      ∖ *inScope(S, i, V0)* ).
-  * if *elti* is a group element, *GRP*,
-    where *GKin* is *GRP.keys ∩ Vin* and *GUin* is *Uin ∪ ( Vin ∖ GRP.keys )* then
-    + *inUse(S, i, V0, U0)* is the set *Uin* ∪
-      ( ( *inScope(GRP.pattern, GKin)* ∪ *inUse(GRP.pattern, GKin, GUin)* )
-      ∖ *inScope(S, i, V0)* ).
-  * otherwise,
-    + *inUse(S, i, V0, U0)* is equal to the set *Uin*.
-
-Define *inUse(S, V0, U0)*, the set of variables in-use for *S* as *inUse(S, N, V0, U0)*, the set of variables in-use
-after the last element of the sequence.
-
-#### 4.2.3 In-use Blank Nodes
-> **Issue:**
+A variable is *in-use* at a point in a sequence of rule elements if it has been used in the sequence
+but is not in-scope there.
+> **Note:**
 >
-> > **Issue:**
+> > **Note:**
 > >
-> > [(Feature at Risk) Issue 1445](https://github.com/w3c/data-shapes/issues/1445): SRL: "inUse" well-formedness for blank nodes in the rule body [SPARQL-RL](https://github.com/w3c/data-shapes/issues/?q=is%3Aissue+is%3Aopen+label%3A%22SPARQL-RL%22)
+> > Note
 >
-> Blank nodes are treated as a variables in a rule body. When blank
-> nodes are given explicit labels (that is, written as `_:...`),
-> they may appear in any place in rule body element
-> which uses triple patterns.
-> Usage of blank nodes should align with expectations from SPARQL Query.
+> Variables introduced in a negation element body are
+> not in-scope outside it.
+> Variables introduced in a group pattern are not
+> in-scope outside it unless they are group keys.
+> **Note:**
 >
-> In SPARQL Query, there is a parser rule forbidding reuse of labels
-> across basic graph pattern (BGP) boundaries. This is related to the
-> entailment extension point. The effect in SPARQL Query is that a blank
-> node identifier cannot occur in more than one basic graph pattern.
+> > **Note:**
+> >
+> > Note
 >
-> SPARQL-RL does not have basic graph patterns as such, but adjacent
-> triple patterns have a similar effect.
+> A group pattern is connected to the enclosing sequence of rule elements only by its group keys, so the other [variables](https://www.w3.org/TR/sparql12-query/#defn_QueryVariable) in-scope before the group element do not have a
+> value inside it. The aggregation variables of the group element are also in-scope after it.
+
+A variable that is in-use cannot be used again: neither by a
+later rule element in the sequence nor inside a negation element body or group pattern.
+
+The following algorithm calculates the set of variables in-use at position *i* of a sequence of rule elements *S*,
+where *V0* is a set of initial variables
+and *U0* is a set of initial in-use variables.
+This is written *inUse(S, i, V0, U0)*. *inUse(S, 0, V0, U0)* is equal to *U0*.
+
+```
+# Calculate the variables in-use for a sequence of rule elements.
+# output -- The set of variables in-use after the i-th element of S.
+#           inUse(S, 0, V0, U0) is equal to U0.
+
+define inUse(S, i, V0, U0):
+    where
+        S is a sequence of rule elements
+        i is an index, 0 <= i <= N, where N is the length of S
+        V0 is the set of initial variables
+        U0 is the set of initial in-use variables
+
+    let U = U0
+
+    foreach k = 1 to i:
+        let elt = the k-th element of S
+        # Vin and Vout are the variables in-scope before and after elt.
+        # U is the set of variables in-use before elt.
+        let Vin = inScope(S, k-1, V0)
+        let Vout = inScope(S, k, V0)
+
+        if elt is a negation element:
+            # The variables of the negation element body that do not
+            # have a value after elt.
+            let W = inScope(elt.inner, Vin) ∪ inUse(elt.inner, Vin, U)
+            U = U ∪ ( W ∖ Vout )
+        else if elt is a group element:
+            # The group pattern sees only the group keys.
+            # The other variables in scope before elt are in-use
+            # inside it.
+            let GKin = elt.keys ∩ Vin
+            let GUin = U ∪ ( Vin ∖ elt.keys )
+            let W = inScope(elt.pattern, GKin) ∪ inUse(elt.pattern, GKin, GUin)
+            U = U ∪ ( W ∖ Vout )
+        else:
+            # Triple pattern, filter and assignment elements do not
+            # put a variable out of scope.
+        endif
+    endfor
+
+    the result is U
+enddefine
+```
+
+*inUse(S, V0, U0)* is the set of variables in-use for *S*. It is the value of *inUse(S, N, V0, U0)*,
+where *N* is the length of *S*.
+
+#### 4.2.3 Use of Blank Nodes
+
+A *triple pattern block* is a maximal run of adjacent triple pattern elements in a sequence of rule elements.
+
+Triple pattern blocks occur in the rule body,
+in the negation element body of a negation element,
+and in the group pattern of a group element.
+> **Note:**
+>
+> > **Note:**
+> >
+> > Note
+>
+> A blank node in a rule body is treated as a variable during
+> evaluation. The conditions here apply to the blank nodes themselves,
+> as they appear in the abstract syntax.
+
+Define *tpBlocks(S)* as the sequence of triple pattern blocks of *S*, in left-to-right
+order, including the triple pattern blocks of the negation element body of each negation element of *S* and of the group pattern of each group element of *S*, at any depth of nesting. *tpBlocks(S)* is calculated by the following algorithm:
+
+```
+# Calculate the triple pattern blocks of a sequence of rule elements,
+# including those of the inner sequences of rule elements of any
+# negation element or group element.
+# output -- A sequence of triple pattern blocks, in left-to-right order.
+
+define tpBlocks(S):
+    where
+        S is a sequence of rule elements
+
+    # The result.
+    let blocks = empty sequence
+    # The triple pattern block being accumulated.
+    let tpBlock = empty sequence
+
+    foreach rule element elt in S:
+        if elt is a triple pattern element:
+            add elt to tpBlock
+        else:
+            # Any rule element that is not a triple pattern element
+            # ends the triple pattern block before it.
+            if tpBlock is not empty:
+                add tpBlock to blocks
+                tpBlock = empty sequence
+            endif
+
+            # A negation element and a group element each contain a
+            # sequence of rule elements with triple pattern blocks of
+            # its own.
+            if elt is a negation element:
+                add each block of tpBlocks(elt.inner) to blocks, in order
+            else if elt is a group element:
+                add each block of tpBlocks(elt.pattern) to blocks, in order
+            else:
+                # Filter and assignment elements do not contain
+                # triple pattern elements.
+            endif
+        endif
+    endfor
+
+    # A triple pattern block that ends the sequence S.
+    if tpBlock is not empty:
+        add tpBlock to blocks
+    endif
+
+    the result is blocks
+enddefine
+```
+
+A sequence of rule elements, *S*, has *localized blank nodes* if no [blank node](https://www.w3.org/TR/rdf12-concepts/#dfn-blank-node) occurs in more than one triple pattern block of *tpBlocks(S)*.
+> **Note:**
+>
+> > **Note:**
+> >
+> > Note
+>
+> The length of *tpBlocks(S)* is not, in general, the
+> length of *S*. It is the number of triple pattern blocks in *S*, counting those of
+> every inner sequence of rule elements, which is zero if
+> there is no triple pattern element anywhere in *S*.
+> **Note:**
+>
+> > **Note:**
+> >
+> > Note
+>
+> A blank node from a short-hand syntax form, `[ … ]` for a blank node property list or `( … )` for an [RDF collection](https://www.w3.org/TR/rdf12-schema/#ch_collectionvocab),
+> occurs in only one triple pattern block, so these forms never prevent
+> a sequence from having localized blank nodes.
 
 #### 4.2.4 Well-formed Rules
 
 A sequence of rule elements, *S*,
 is a *well-formed sequence*,
-given a set of variables *V0* and a set of in-use variables *U0*,
-if the following conditions are met for each *i*,
-from 1 to *N*:
+given a set of in-scope variables *V0* and a set of in-use variables *U0*,
+if, writing *elti* for the *i*-th
+element of *S* and *N* for the length of *S*, the following conditions are met for each *i* from 1 to *N*:
 
 - if *elti* is a triple pattern element then
   * no [variable](https://www.w3.org/TR/sparql12-query/#defn_QueryVariable) that occurs in the triple pattern element is an element of *inUse(S, i-1, V0, U0)*.
@@ -992,10 +1143,14 @@ from 1 to *N*:
   * no two aggregation assignments of *GRP* have the same aggregation variable.
   * each aggregation argument that is a [variable](https://www.w3.org/TR/sparql12-query/#defn_QueryVariable) is an element of *inScope(GRP.pattern, GKin)*.
 
-A rule is a *well-formed rule* if the sequence of rule elements of the rule body is a well-formed sequence, starting with *V0* and *U0* both being the empty set,
-and if each variable in a triple template of the rule head is an element of *inScope(S, V0)*.
+A rule is a *well-formed rule* if the following conditions hold for the rule body *B*:
 
-A rule set is a *well-formed rule set* if and only if all
+- *B* is a well-formed sequence given *V0* and *U0* both
+  being the empty set.
+- *B* has localized blank nodes.
+- Each variable in a triple template of the rule head is an element of *inScope(B, {})*.
+
+A rule set is a *well-formed rule set* if all
 rules of the rule set are well-formed rules.
 
 ### 4.3 Rule Dependency
@@ -1012,7 +1167,7 @@ It allows the first rule `R1` to be executed
 while the rule `R2` might be run again to generate further triples
 which can then cause `R1` to be reevaluated with the new triples from `R2`.
 
-A rule with flag `.evalground` set to `false` matches using the base graph and the rule has no dependencies.
+A rule with flag `.evalground` set to `true` matches using the base graph and the rule has no dependencies.
 
 In this first example, the first rule has an open dependency
 on the second rule.
@@ -1052,15 +1207,15 @@ A triple pattern *depends on* a triple template if the triple pattern can match 
 
 *Rule dependency*
 
-Rule `R1` *depends on* rule `R2` if `R1.evalground` is `true` and any triple pattern in the body of `R1`,
-whether as a triple pattern element, inside a negation element `neg` where `neg.evalground` is `true`,
+Rule `R1` *depends on* rule `R2` if `R1.evalground` is `false` and any triple pattern in the body of `R1`,
+whether as a triple pattern element, inside a negation element `neg` where `neg.evalground` is `false`,
 or inside a group pattern, depends on a triple template in the head of `R2`.
 
 *Closed dependency*
 
 A rule dependency of rule `R1` on rule `R2` is a closed dependency if any of the following conditions hold:
 
-- A triple pattern occurring inside a negation element of `R1` where the negation element flag `.evalground` is `true` matches a triple template in the rule head of `R2`.
+- A triple pattern occurring inside a negation element of `R1` where the negation element flag `.evalground` is `false` matches a triple template in the rule head of `R2`.
 - Rule `R1` depends on rule `R2` and `R1` is a run-once rule.
 
 *Open dependency*
@@ -1136,7 +1291,7 @@ define buildDependencyGraph(ruleSet):
     foreach rule R1 in ruleSet.rules:
         let bodyDependencies = {}
 
-        if R1.evalground then:
+        if R1.evalground is false then:
             # Classify each triple pattern TP in the rule as requiring
             # "open" or "closed" depending on whether it is in a
             # negation element or a group pattern, or not.
@@ -1147,7 +1302,7 @@ define buildDependencyGraph(ruleSet):
                 else if RBE is a filter element:
                     # Do nothing
                 else if RBE is a negation element:
-                    if RBE.evalground then:
+                    if RBE.evalground is false then:
                         foreach triple pattern TP in RBE.inner:
                             let item be a pair (TP, "closed")
                             add item to bodyDependencies
@@ -1573,7 +1728,7 @@ Next, the combined rule set is prepared
 for evaluation with the following steps.
 
 1. Check that each rule is a well-formed rule, as described in 4.2 Well-formedness Conditions (§4.2).
-2. Calculate the dependency graph, as described in 4.3.2 Dependency Graph Algorithm (§4.3.2).
+2. Calculate the dependency graph, as described in 4.3.1 Dependency Graph (§4.3.1).
 3. Calculate a stratification of the combined rule set, as described in 4.4 Stratification (§4.4). 4.4.2 Stratification Algorithm (§4.4.2) gives one way to calculate a stratification.
 
 ### 6.3 Evaluation of an Expression
@@ -1687,12 +1842,11 @@ This is compatible with [SPARQL graph pattern matching](https://www.w3.org/TR/sp
 
 *Treating blank nodes as variables*
 
-Blank nodes are treated as variables within triple patterns of a rule body by replacing each blank node by a variable which is
-not used in the rule.
-This includes replacing blank nodes inside [triple terms](https://www.w3.org/TR/rdf12-concepts/#dfn-triple-term).
-The same variable is used for each occurrence of
-the same blank node, and a different variable is used for each
-different blank node.
+Blank nodes are treated as variables within triple patterns of a rule body. During evaluation, each blank node is replaced by a
+variable which is not used in the rule. This includes replacing
+blank nodes inside [triple terms](https://www.w3.org/TR/rdf12-concepts/#dfn-triple-term). The same variable is used for
+each occurrence of the same blank node, and a different variable is
+used for each different blank node.
 
 ```
 # Evaluate rule body
@@ -1734,9 +1888,9 @@ define evalRuleElements(B, SEQ, G, GD):
             foreach solution μ in SEQ:
                 S = sequence{ μ }
                 if N.evalground:
-                    NEG = evalRuleElements(N.inner, S, G, GD)
-                else:
                     NEG = evalRuleElements(N.inner, S, GD, GD)
+                else:
+                    NEG = evalRuleElements(N.inner, S, G, GD)
                 endif
                 if NEG is empty:
                     add μ to SEQ1
@@ -1823,9 +1977,9 @@ define evalRule(R, G, GD):
     let SEQ0 be the solution sequence { μ0 }
 
     if R.evalground:
-        let SEQ = evalRuleElements(B, SEQ0, G, GD)
-    else:
         let SEQ = evalRuleElements(B, SEQ0, GD, GD)
+    else:
+        let SEQ = evalRuleElements(B, SEQ0, G, GD)
     endif
 
     # Evaluate rule head
@@ -2610,7 +2764,7 @@ File extension(s):
 
 Base URI:
 
-The SPARQL-RL 'BASE <IRIref>' term can change the
+The SPARQL-RL 'BASE \<IRIref>' term can change the
 current base URI for resolving IRIrefs in the language.
 
 Email address to contact for further information:
@@ -2709,8 +2863,11 @@ particularly whether authorization measures are needed for access to the data.
 - Group element §4.1
 - group keys §4.1
 - group pattern §4.1
+- in-scope §4.2.1
+- in-use §4.2.2
 - Infer §4.1
 - Inference graph §4.1
+- localized blank nodes §4.2.3
 - matches §4.3
 - Negation element §4.1
 - negation element body §4.1
@@ -2746,6 +2903,7 @@ particularly whether authorization measures are needed for access to the data.
 - Transitive rule dependency §4.3.1
 - Treating blank nodes as variables §6.5
 - Triple pattern §4.1
+- triple pattern block §4.2.3
 - Triple pattern dependency §4.3
 - Triple pattern element §4.1
 - Triple pattern matching §4.3
@@ -2774,6 +2932,8 @@ particularly whether authorization measures are needed for access to the data.
   * RDF triples
   * Relative IRI references
   * triple term
+- [RDF12-SCHEMA] defines the following:
+  * RDF collection
 - [RDF12-SEMANTICS] defines the following:
   * RDF merge
 - [RDF12-TURTLE] defines the following:
@@ -2796,6 +2956,7 @@ particularly whether authorization measures are needed for access to the data.
   * SPARQL set function
   * SPARQL Sum
   * variables
+  * WhereClause
 
 ## I. References
 
@@ -2843,13 +3004,17 @@ particularly whether authorization measures are needed for access to the data.
 
 [SPARQL12-QUERY]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 [UNICODE]
 
 [The Unicode Standard](https://www.unicode.org/versions/latest/). Unicode Consortium. URL: <https://www.unicode.org/versions/latest/>
 
 ### I.2 Informative references
+
+[RDF12-SCHEMA]
+
+[RDF 1.2 Schema](https://www.w3.org/TR/rdf12-schema/). Dominik Tomaszuk. W3C. 23 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-schema/>
 
 [RDF12-SEMANTICS]
 
@@ -2859,7 +3024,7 @@ Permalink
 
 **Referenced in:**
 
-- Not referenced in this document.
+- § 2. Conformance
 
 Permalink
 
@@ -2899,7 +3064,8 @@ Permalink
 **Referenced in:**
 
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5)
-- § 4.2.1 In-scope Variables (2)
+- § 4.2.1 In-scope Variables
+- § 4.2.3 Use of Blank Nodes (2)
 - § 4.2.4 Well-formed Rules (2)
 - § 4.3 Rule Dependency (2)
 - § 5. Relationship between SPARQL-RL and SPARQL
@@ -2921,7 +3087,7 @@ Permalink
 
 - § 3.10 Evaluating a Rule Set
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5)
-- § 4.2.2 In-use Variables
+- § 4.2.3 Use of Blank Nodes (2)
 - § 4.2.4 Well-formed Rules
 - § 4.3 Rule Dependency (2) (3) (4) (5)
 - § 4.4 Stratification
@@ -2932,8 +3098,8 @@ Permalink
 **Referenced in:**
 
 - § 4.1 Elements of the Abstract Syntax (2)
-- § 4.2 Well-formedness Conditions (2) (3)
-- § 4.2.2 In-use Variables
+- § 4.2.2 In-use Variables (2)
+- § 4.2.3 Use of Blank Nodes (2)
 - § 4.2.4 Well-formed Rules
 
 Permalink
@@ -2952,8 +3118,7 @@ Permalink
 **Referenced in:**
 
 - § 4.1 Elements of the Abstract Syntax
-- § 4.2 Well-formedness Conditions
-- § 4.2.1 In-scope Variables
+- § 4.2 Well-formedness Conditions (2)
 - § 4.2.4 Well-formed Rules
 - § 5. Relationship between SPARQL-RL and SPARQL
 
@@ -2978,8 +3143,8 @@ Permalink
 
 - § 3.6 Grouping and Aggregation (2) (3)
 - § 4.1 Elements of the Abstract Syntax
-- § 4.2 Well-formedness Conditions
-- § 4.2.1 In-scope Variables
+- § 4.2 Well-formedness Conditions (2)
+- § 4.2.2 In-use Variables
 - § 4.2.4 Well-formed Rules (2)
 
 Permalink
@@ -3010,9 +3175,9 @@ Permalink
 
 - § 3.6 Grouping and Aggregation (2) (3)
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7) (8)
-- § 4.2 Well-formedness Conditions
 - § 4.2.1 In-scope Variables
-- § 4.2.2 In-use Variables
+- § 4.2.2 In-use Variables (2)
+- § 4.2.3 Use of Blank Nodes (2)
 - § 4.2.4 Well-formed Rules
 - § 4.4 Stratification
 
@@ -3022,7 +3187,7 @@ Permalink
 
 - § 3.6 Grouping and Aggregation (2) (3) (4) (5)
 - § 4.1 Elements of the Abstract Syntax
-- § 4.2 Well-formedness Conditions
+- § 4.2.2 In-use Variables (2)
 - § 4.2.4 Well-formed Rules
 
 Permalink
@@ -3031,7 +3196,8 @@ Permalink
 
 - § 3.6 Grouping and Aggregation (2) (3) (4)
 - § 4.1 Elements of the Abstract Syntax (2)
-- § 4.2 Well-formedness Conditions (2) (3) (4)
+- § 4.2.2 In-use Variables (2) (3)
+- § 4.2.3 Use of Blank Nodes (2)
 - § 4.2.4 Well-formed Rules
 - § 4.3 Rule Dependency (2)
 
@@ -3041,8 +3207,10 @@ Permalink
 
 - § 3.6 Grouping and Aggregation
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7) (8) (9)
-- § 4.2 Well-formedness Conditions (2) (3)
-- § 4.2.4 Well-formed Rules (2) (3) (4)
+- § 4.2.1 In-scope Variables (2) (3)
+- § 4.2.2 In-use Variables (2) (3) (4)
+- § 4.2.3 Use of Blank Nodes (2) (3)
+- § 4.2.4 Well-formed Rules (2) (3)
 
 Permalink
 
@@ -3065,7 +3233,8 @@ Permalink
 - § 3. SPARQL-RL Overview
 - § 3.9 Matching Base Data
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7)
-- § 4.2 Well-formedness Conditions (2)
+- § 4.2 Well-formedness Conditions (2) (3)
+- § 4.2.3 Use of Blank Nodes (2)
 - § 4.2.4 Well-formed Rules
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.5 Evaluation of a Rule (2)
@@ -3116,6 +3285,7 @@ Permalink
 
 **Referenced in:**
 
+- § 2. Conformance (2)
 - § 3. SPARQL-RL Overview
 - § 3.7 Importing Rule Sets
 - § 3.9 Matching Base Data
@@ -3147,7 +3317,7 @@ Permalink
 - § 3.5 Assignment and Creating RDF Terms
 - § 3.9 Matching Base Data (2) (3)
 - § 3.10 Evaluating a Rule Set (2) (3)
-- § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7) (8) (9) (10)
+- § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12)
 - § 4.3 Rule Dependency
 - § 4.3.1 Dependency Graph
 - § 4.4 Stratification (2)
@@ -3193,7 +3363,6 @@ Permalink
 
 **Referenced in:**
 
-- § 2. Conformance
 - § 3.7 Importing Rule Sets
 - § 4.1 Elements of the Abstract Syntax
 - § 4.5 Processing Imports
@@ -3202,7 +3371,37 @@ Permalink
 
 **Referenced in:**
 
-- Not referenced in this document.
+- § 2. Conformance (2)
+- § 4.2 Well-formedness Conditions
+
+Permalink
+
+**Referenced in:**
+
+- § 4.2.1 In-scope Variables (2) (3)
+- § 4.2.2 In-use Variables
+- § 4.2.4 Well-formed Rules
+
+Permalink
+
+**Referenced in:**
+
+- § 4.2.2 In-use Variables (2) (3)
+- § 4.2.4 Well-formed Rules
+
+Permalink
+
+**Referenced in:**
+
+- § 4.2 Well-formedness Conditions
+- § 4.2.3 Use of Blank Nodes (2) (3) (4) (5) (6)
+
+Permalink
+
+**Referenced in:**
+
+- § 4.2.3 Use of Blank Nodes
+- § 4.2.4 Well-formed Rules
 
 Permalink
 
@@ -3215,7 +3414,7 @@ Permalink
 **Referenced in:**
 
 - § 3.10 Evaluating a Rule Set
-- § 4.2 Well-formedness Conditions
+- § 4.2.1 In-scope Variables
 - § 4.2.4 Well-formed Rules
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.2 Preparation for Evaluation
@@ -3321,6 +3520,7 @@ Permalink
 
 **Referenced in:**
 
+- § 2. Conformance (2)
 - § 3.4 Negation
 - § 3.10 Evaluating a Rule Set (2)
 - § 4.4 Stratification (2) (3) (4) (5) (6)
@@ -3392,6 +3592,7 @@ Permalink
 
 **Referenced in:**
 
+- § 4.2.3 Use of Blank Nodes
 - § 4.3 Rule Dependency
 - § 6.5 Evaluation of a Rule
 
@@ -3460,6 +3661,8 @@ Permalink
 **Referenced in:**
 
 - § 4.1 Elements of the Abstract Syntax (2)
+- § 4.2 Well-formedness Conditions
+- § 4.2.3 Use of Blank Nodes
 - § 6.1 Evaluation Definitions
 
 Permalink
@@ -3538,6 +3741,12 @@ Permalink
 
 **Referenced in:**
 
+- § 4.2.3 Use of Blank Nodes
+
+Permalink
+
+**Referenced in:**
+
 - § B. Example Imports Algorithm
 
 Permalink
@@ -3588,7 +3797,7 @@ Permalink
 
 - § 3.6 Grouping and Aggregation
 - § 4.1 Elements of the Abstract Syntax (2)
-- § 4.2 Well-formedness Conditions
+- § 4.2.1 In-scope Variables
 - § 6.1 Evaluation Definitions (2) (3) (4) (5) (6) (7)
 - § 6.3 Evaluation of an Expression
 - § 6.4 Evaluation of an Aggregate Function (2)
@@ -3648,5 +3857,12 @@ Permalink
 
 - § 3.5 Assignment and Creating RDF Terms
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12) (13) (14)
-- § 4.2 Well-formedness Conditions (2) (3) (4)
+- § 4.2 Well-formedness Conditions (2)
+- § 4.2.2 In-use Variables
 - § 4.2.4 Well-formed Rules (2) (3)
+
+Permalink
+
+**Referenced in:**
+
+- § 4.2 Well-formedness Conditions

@@ -5,7 +5,7 @@ family: rdf
 version: "1.2"
 status: W3C Candidate Recommendation
 spec_date: 2026-09-24
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # RDF 1.2 Semantics
@@ -1202,7 +1202,7 @@ The empty graph is simply entailed by
 any graph, and does not simply entail any graph except itself.
 
 The empty graph is true in all simple interpretations, so is entailed by any graph.
-If G contains a triple <a b c>, then any simple interpretation I with IEXT(I(b))={ } makes G false;
+If G contains a triple \<a b c>, then any simple interpretation I with IEXT(I(b))={ } makes G false;
 so the empty graph does not entail G. QED.
 
 A graph simply entails all its subgraphs.
@@ -1225,11 +1225,11 @@ G simply entails a graph E if and only if a subgraph of G is an instance of E.
 If a subgraph E' of G is an instance of E then G entails E' which entails E,
 so G entails E. Now suppose G entails E, and consider the [Herbrand interpretation](https://en.wikipedia.org/wiki/Herbrand_interpretation) I of G defined as follows.
 IR contains the names, triple terms, and blank nodes which appear in the graph, with I(n)=n
-for each name n and IT(s,p,o)=<s,p,o>; n is in IP and <a, b> is in IEXT(n), only when the triple <a n b> is in the graph.
+for each name n and IT(s,p,o)=<s,p,o>; n is in IP and <a, b> is in IEXT(n), only when the triple \<a n b> is in the graph.
 (For IRIs which do not occur in the graph, assign them values in IR at random.)
-I satisfies every triple <s p o> in E; that is,
+I satisfies every triple \<s p o> in E; that is,
 for some mapping A from the blank nodes of E to the vocabulary of G,
-the triple <[I+A](s) I(p) [I+A](o)> occurs in G. But this is an instance of <s p o>
+the triple <[I+A](s) I(p) [I+A](o)> occurs in G. But this is an instance of \<s p o>
 under the instance mapping A; so an instance of E is a subgraph of G. QED.
 
 if E is lean and E' is a proper instance of E, then E does not simply entail E'.

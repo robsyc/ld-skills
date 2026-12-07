@@ -2,8 +2,8 @@
 title: "RML-FNML"
 source: https://w3id.org/rml/fnml/spec
 family: mapping
-spec_date: 2026-03-16
-fetched: 2026-11-23
+spec_date: 2026-12-07
+fetched: 2026-12-07
 ---
 
 # RML-FNML
@@ -13,38 +13,39 @@ fetched: 2026-11-23
 ## Contents
 
 - Abstract
-- 1 Conformance
+- 1 Overview
+  - 1.1 Document conventions
+  - 1.2 Conformance
 - 2 The Problem
-- 3 Definitions
-  - 3.1 Generic
-  - 3.2 RML
-  - 3.3 FNML
-- 4 Link to FnO: Overview
-  - 4.1 Function Example
-  - 4.2 FNML Example - shortcuts
-  - 4.3 FNML Example - no shortcuts
-- 5 FNML
-  - 5.1 Function-valued Expression Map
-  - 5.2 rml:ReturnMap
-  - 5.3 rml:FunctionExecution
-  - 5.4 rml:FunctionMap
-  - 5.5 rml:Input
-  - 5.6 rml:ParameterMap
-  - 5.7 rml:functionExecution
-  - 5.8 rml:returnMap
-    - 5.8.1 rml:return
-  - 5.9 rml:functionMap
-    - 5.9.1 rml:function
-  - 5.10 rml:input
-  - 5.11 rml:parameterMap
-    - 5.11.1 rml:parameter
-  - 5.12 rml:inputValueMap
-    - 5.12.1 rml:inputValue
-- 6 Advanced usage
-  - 6.1 Multivalue processing
-  - 6.2 Nested functions
-  - 6.3 Conditions
-    - 6.3.1 Multivalue Conditions - example
+  - 2.1 Motivating Example
+- 3 Extension to Expression Maps
+  - 3.1 Default Term Type
+- 4 RML-FNML Vocabulary Definition
+  - 4.1 Function-valued Expression Map
+    - 4.1.1 Return Map (rml:ReturnMap)
+  - 4.2 Conditional Expressions (rml:condition)
+    - 4.2.1 Evaluation Semantics
+  - 4.3 Function Execution (rml:FunctionExecution)
+    - 4.3.1 Execution Reuse
+    - 4.3.2 Dynamic Function Selection (rml:functionMap)
+  - 4.4 Inputs and Parameter Mapping (rml:Input)
+    - 4.4.1 Dynamic Parameter Mapping (rml:parameterMap)
+    - 4.4.2 Input Value Mapping (rml:inputValueMap)
+  - 4.5 Complete Mapping Example
+- 5 Functions & Built-in Set
+  - 5.1 Function Declarations in FnO
+  - 5.2 Built-in set of functions
+- 5.3 rml-fn:isNull
+- 5.4 rml-fn:isNotNull
+- 5.5 rml-fn:equals
+- 5.6 rml-fn:notEquals
+- 5.7 rml-fn:IF
+- 6 Advanced Usage & Patterns
+  - 6.1 Function Execution Reuse
+  - 6.2 Nested Functions
+  - 6.3 Multi-value Processing
+  - 6.4 Multi-value Conditions
+  - 6.5 Joining Using Data Transformations
 - A References
   - A.1 Normative references
   - A.2 Informative references
@@ -55,692 +56,599 @@ Permalink
 
 **Referenced in:**
 
-- § 3.1 Generic (2) (3) (4) (5)
-- § 3.3 FNML (2) (3) (4) (5) (6)
-- § 4. Link to FnO: Overview (2)
-- § 5.1 Function-valued Expression Map (2)
-- § 5.9 rml:functionMap
+- § 3. Extension to Expression Maps
+- § 3.1 Default Term Type
+- § 4.1 Function-valued Expression Map
+- § 4.1.1 Return Map (rml:ReturnMap)
+- § 6.5 Joining Using Data Transformations
 
 Permalink
 
 **Referenced in:**
 
-- § 3.1 Generic (2) (3)
-- § 3.3 FNML (2) (3) (4)
-- § 4. Link to FnO: Overview
+- Not referenced in this document.
 
 Permalink
 
 **Referenced in:**
 
-- § 3.1 Generic (2)
-- § 3.3 FNML
-- § 5.1 Function-valued Expression Map (2)
+- Not referenced in this document.
 
 Permalink
 
 **Referenced in:**
 
-- § 3.3 FNML (2)
-- § 4. Link to FnO: Overview (2)
-- § 5.1 Function-valued Expression Map
-- § 5.10 rml:input
+- Not referenced in this document.
 
 Permalink
 
 **Referenced in:**
 
-- § 2. The Problem
+- § 4.3 Function Execution (rml:FunctionExecution) (2)
 
 Permalink
 
 **Referenced in:**
 
-- § 3.3 FNML (2) (3)
-- § 4. Link to FnO: Overview
+- § 4.3 Function Execution (rml:FunctionExecution) (2)
 
 Permalink
 
 **Referenced in:**
 
-- § 3.3 FNML (2) (3) (4) (5) (6) (7) (8)
-- § 4. Link to FnO: Overview
-- § 5.1 Function-valued Expression Map
-- § 5.12 rml:inputValueMap
-
-Permalink
-
-**Referenced in:**
-
-- § 3.2 RML (2)
-- § 3.3 FNML
-- § 5.1 Function-valued Expression Map
-- § 6.2 Nested functions
-
-Permalink
-
-**Referenced in:**
-
-- § 3.3 FNML (2) (3)
-- § 5.8.1 rml:return
-- § 5.9.1 rml:function
-- § 5.11.1 rml:parameter
-- § 5.12.1 rml:inputValue
-
-Permalink
-
-**Referenced in:**
-
-- § 3.3 FNML
-- § 4. Link to FnO: Overview (2)
-- § 4.2 FNML Example - shortcuts
-- § 5.1 Function-valued Expression Map (2) (3) (4)
-- § 5.7 rml:functionExecution
-- § 5.8 rml:returnMap
-
-Permalink
-
-**Referenced in:**
-
-- § 3.3 FNML
-- § 4. Link to FnO: Overview
-- § 5.2 rml:ReturnMap
-- § 5.8 rml:returnMap
-
-Permalink
-
-**Referenced in:**
-
-- § 3.3 FNML
-- § 4. Link to FnO: Overview (2)
-- § 5.3 rml:FunctionExecution
-- § 5.7 rml:functionExecution
-- § 5.9 rml:functionMap
-
-Permalink
-
-**Referenced in:**
-
-- § 3.3 FNML
-- § 4. Link to FnO: Overview
-- § 5.4 rml:FunctionMap
-
-Permalink
-
-**Referenced in:**
-
-- § 3.3 FNML
-- § 4. Link to FnO: Overview
-- § 5.5 rml:Input
-- § 5.10 rml:input
-- § 5.11 rml:parameterMap
-- § 5.12 rml:inputValueMap
-
-Permalink
-
-**Referenced in:**
-
-- § 3.3 FNML
-- § 4. Link to FnO: Overview
-- § 5.6 rml:ParameterMap
-- § 5.11 rml:parameterMap
+- § 4.4 Inputs and Parameter Mapping (rml:Input)
 
 ## Abstract
 
-RML+FnO is an approach to provide for data transformations when generating knowledge graphs
-from (semi-)structured data using the [RDF Mapping Language (RML)](https://rml.io/specs/rml/).
+RML-FNML is an extension of the RDF Mapping Language (RML) to specify data transformations when generating RDF datasets from heterogeneous data sources.
 
-In RML+FnO, data transformations are defined declaratively,
-supporting the [Function Ontology (FnO)](https://w3id.org/function/spec/).
+Data transformations are specified through declarative function executions: implementation-independent function invocations that link declarative function descriptions defined using the [Function Ontology (FnO)](https://w3id.org/function/spec/) with data extracted from logical iterations.
 
-This approach is not case-specific:
-data transformations are independent of their implementation and thus interoperable,
-while the functions are decoupled and reusable.
-This allows developers to improve the generation framework
-independent from the contributors that focus on generating the knowledge graphs.
+Additionally, RML-FNML provides mechanisms to conditionally evaluate expressions through conditions, and to share and reuse function executions across mapping rules.
 
-## 1. Conformance
+This document describes RML-FNML through definitions and examples.
+
+The version of this document is DRAFT.
+
+## 1. Overview
+
+*This section is non-normative.*
+
+### 1.1 Document conventions
+
+We assume readers have basic familiarity with RDF and RML concepts as defined in [RML-Core](https://w3id.org/rml/core/spec).
+
+In this document, examples assume the following namespace prefix bindings unless otherwise stated:
+
+| Prefix     | Namespace                                            | Description                        |
+| ---------- | ---------------------------------------------------- | ---------------------------------- |
+| `rml:`     | `http://w3id.org/rml/`                               | RML Core vocabulary                |
+| `fno:`     | `https://w3id.org/function/ontology#`                | Function Ontology vocabulary       |
+| `rml-fn:`  | `http://w3id.org/rml/fn/`                            | Standard RML functions namespace   |
+| `grel:`    | `http://users.ugent.be/~bjdmeest/function/grel.ttl#` | Example function vocabulary (GREL) |
+| `xsd:`     | `http://www.w3.org/2001/XMLSchema#`                  | XML Schema Datatypes               |
+| `rdfs:`    | `http://www.w3.org/2000/01/rdf-schema#`              | RDF Schema vocabulary              |
+| `dcterms:` | `http://purl.org/dc/terms/`                          | Dublin Core Metadata Terms         |
+| `ex:`      | `http://example.com/`                                | Example domain resources           |
+
+The examples throughout this specification are formatted using color-coded containers to distinguish between input data, mappings, and resulting RDF graphs:
+
+This box contains example input data from a data source.
+
+This box contains an example RML mapping document written in Turtle syntax [turtle].
+
+This box contains the resulting RDF dataset generated by executing the mapping.
+
+### 1.2 Conformance
 
 As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.
 
-The key words *MAY* and *MUST* in this document
+The key words *MAY*, *MUST*, and *SHOULD* in this document
 are to be interpreted as described in [BCP 14](https://www.rfc-editor.org/info/bcp14) [RFC2119] [RFC8174]
 when, and only when, they appear in all
 capitals, as shown here.
 
 ## 2. The Problem
 
-Mapping languages allow us to define how knowledge graphs are generated from (semi-)structured data,
-but only if the original data values can be used as-is.
-Complex data transformations in mapping languages typically are
-either implemented as custom solutions,
-or are done by systems separate from the mapping process.
-The former data transformations remain case-specific, often coupled with the mapping,
-whereas the latter is not reusable across systems.
+*This section is non-normative.*
 
-For example, we have a data source where all names are lowercase,
-but we want the resulting knowledge to have uppercase values.
-The following RML Mapping contains the descriptions to generate a knowledge graph from a data source,
-but no data transformations.
+Mapping languages allow us to define how knowledge graphs are generated from (semi-)structured data, but standard mappings assume that the original data values can be used as-is.
+Complex data transformations in mapping languages typically are either implemented as custom procedural functions within proprietary mapping engines, or are performed by external pre-processing pipelines prior to mapping.
+
+The former approach produces tightly-coupled, non-interoperable mappings that cannot be executed across different tools, whereas the latter introduces brittle, multi-stage pipelines that complicate data governance and maintenance.
+
+### 2.1 Motivating Example
+
+Consider an input data source containing person records where names are stored in lowercase, but the target ontology requires uppercase titles.
+
+```
+[
+  {
+    "id": "1",
+    "name": "alice smith"
+  },
+  {
+    "id": "2",
+    "name": "bob jones"
+  }
+]
+```
+
+The following standard [RML-Core] mapping generates triples from this data source, but cannot perform data transformations:
 > **Example:**
 >
 > Example 1: RML Mapping without data transformations
 >
 > ```
-> @prefix rml: <http://w3id.org/rml/> .
-> @prefix ex: <http://example.com/> .
->
 > <#Person_Mapping>
->     rml:logicalSource <#LogicalSource> ; # Specify the data source
->     rml:subjectMap <#SubjectMap> ;       # Specify the subject
->     rml:predicateObjectMap [             # Specify the predicate-object-map
->         rml:predicate ex:title ;         # Specify the predicate
->         rml:objectMap [                  # Specify the object-map
->             rml:reference "name"         # Specify the reference within the data source
+>     rml:logicalSource <#LogicalSource> ;
+>     rml:subjectMap [
+>         rml:template "http://example.com/person/{id}"
+>     ] ;
+>     rml:predicateObjectMap [
+>         rml:predicate ex:title ;
+>         rml:objectMap [
+>             rml:reference "name"
 >         ]
 >     ] .
 > ```
 
-## 3. Definitions
+Without transformation support, executing this mapping produces knowledge graph values identical to the raw source data:
 
-### 3.1 Generic
+```
+<http://example.com/person/1> ex:title "alice smith" .
+<http://example.com/person/2> ex:title "bob jones" .
+```
 
-[RML]-independent defintions:
+However, the desired target knowledge graph requires transforming each name into uppercase before generating the RDF literal:
 
-- A *Function*: an implementation-independent declaration of a function,
-  specified using multiple parameters and multiple returns.
-  For example, a Function can be declared as follows: `function int sum(int a, int b) throws StackOverFlowException`, namely,
-  the Function `sum` has two input parameters, `int a` and `int b`, and returns an `int` or throws a `StackOverFlowException`.
-- A *Parameter*: an input parameter of a Function.
-- A *Return*: an output return of a Function.
-- An *Execution*: an invocation of a Function.
-  Concrete values are bound to the input Parameters,
-  and concrete values are bound to the Returns after execution.
-  For example, `sum(2, 4) = 6` is an execution,
-  where `2` is bound to the `a` Parameter, `4` is bound to the `b` Parameter, and `6` is bound as Return value.
+```
+<http://example.com/person/1> ex:title "ALICE SMITH" .
+<http://example.com/person/2> ex:title "BOB JONES" .
+```
 
-### 3.2 RML
+RML-FNML addresses this gap by defining a standard, declarative mechanism to execute functions during the mapping evaluation process.
 
-Definitions taken from [RML] or [R2RML: RDB to RDF Mapping Language](https://www.w3.org/TR/r2rml/):
+## 3. Extension to Expression Maps
 
-- An *RML mapping*: defined in [RML] at <http://w3id.org/rml/core/spec/>.
-- A *Triples Map*: defined in [RML] at <http://w3id.org/rml/core/spec/>.
-- A *Term Map*: defined in [RML] at <http://w3id.org/rml/core/spec/>.
-- a *Expression Map*: defined in [RML] at <http://w3id.org/rml/core/spec/>.
-- A *constant expression shortcut property*: defined in [RML] at <http://w3id.org/rml/core/spec/>.
+RML-FNML extends the [RML-Core](https://w3id.org/rml/core/spec) [Expression Map](https://w3id.org/rml/core/spec#dfn-expression-map) definition by adding new properties.
 
-Within this specification, the Expression Map definition is extended by adding new possible properties and thus also a new type of Expression Map.
-The change is included below with changes highlighted in bold.
+An [expression map](https://w3id.org/rml/core/spec#dfn-expression-map) *MUST* have one of the following properties:
 
----
+- 0 or 1 `rml:constant`, or
+- 0 or 1 `rml:reference`, or
+- 0 or 1 `rml:template`, or
+- 0 or 1 `rml:functionExecution`, or
+- another property defined by a subclass of `rml:ExpressionMap`.
 
-An Expression Map can have the following properties:
+An expression map that specifies `rml:functionExecution` is termed a Function-valued Expression Map. A Function-valued Expression Map *MUST* have zero or one `rml:returnMap` property (or `rml:return` shortcut property).
 
-- 0 or 1 rml:constant
-- 0 or 1 rml:reference
-- 0 or 1 rml:template
-- **0 or 1 rml:functionExecution**
+Additionally, an [expression map](https://w3id.org/rml/core/spec#dfn-expression-map) *MUST* have zero or one `rml:condition` property.
 
----
+An [RML processor](https://w3id.org/rml/core/spec#dfn-rml-processor) conforming to RML-FNML *MUST* support the `rml:functionExecution` and `rml:condition` properties on an [expression map](https://w3id.org/rml/core/spec#dfn-expression-map).
 
-### 3.3 FNML
+### 3.1 Default Term Type
 
-- A *Function-valued Expression Map*: an Expression Map, where the generated term is one specific returned output (of an Execution).
-  * This allows to reuse the same execution in different locations of the Triples Map, and potentially use different outputs of the same execution.
-  * It links to a Function Execution and a Return Map.
-- A *Return Map*: a Term Map that *MUST* generate a named node. That named node specifies the Return of the referenced Function.
-  * This can also be specified using a constant expression shortcut property.
-  * This can also be omitted, if so, the first return value as specified in the Function is used.
-- A *Function Execution*: a construct that provides a way to bind concrete values to Parameters of a Function.
-  The Function is specified using an Function Map and the Parameters are specified using Inputs.
-  * As such, an Function Execution can be seen as a way to describe Executions.
-- An *Function Map*: a Term Map that *MUST* generate a named node. That named node specifies the referenced Function.
-  * This can also be specified using a constant expression shortcut property.
-- An *Input*: a construct to pairwise connect a value (via a Term Map) to a Parameter Map.
-  * This Term Map generates the input value that should be bound to the Parameter of the referenced Function.
-  * This Term Map refers to values from the Triples Maps iteration.
-    Note that these Term Maps are handled just like regular Term Maps within a Triples Map: [The references of all Term Maps of a Triples Map (Subject Map, Predicate Maps, Object Maps, Graph Maps) must be references to records that exist in the Triples Map's logical source](http://w3id.org/rml/core/spec/).
-- A *Parameter Map*: a Term Map that *MUST* generate a named node. That named node specifies the referenced Parameter.
-  * This can also be specified using a constant expression shortcut property.
+RML-FNML extends the [RML-Core](https://w3id.org/rml/core/spec) default term type rules. If a [term map](https://w3id.org/rml/core/spec#dfn-term-map) does not specify an `rml:termType` property, its default [term type](https://w3id.org/rml/core/spec#dfn-term-type) is:
 
+- `rml:Literal`, if it is an [object map](https://w3id.org/rml/core/spec#dfn-object-map) and it is a Function-valued Expression Map.
+- As specified in [RML-Core](https://w3id.org/rml/core/spec), otherwise (i.e. `rml:IRI` when used as subject map, predicate map, or graph map).
+
+## 4. RML-FNML Vocabulary Definition
+
+This section defines the classes, properties, and constraints of RML-FNML.
+
+![FNML diagram](https://kg-construct.github.io/rml-fnml/spec/docs/resources/diagram.png)
+
+*Figure 1 Visual overview of how FNML introduced terms align with RML-Core and FnO*
+> **Note:**
+>
+> > **Note:**
+> >
+> > Editor's note: Diagram update
+>
+> This diagram needs to be updated to integrate `rml:condition` and Function-valued Expression Map. It also needs to reflect ongoing discussions regarding whether `rml:functionMap` and `rml:parameterMap` should be retained or removed.
+
+### 4.1 Function-valued Expression Map
+
+A *Function-valued Expression Map* is an `rml:ExpressionMap` that generates values by executing an [FnO] function and capturing one of its declared return values.
+
+A Function-valued Expression Map *MUST* have:
+
+- exactly one `rml:functionExecution` property,
+- zero or one `rml:returnMap` property (or `rml:return` shortcut property).
+
+| Property                | Domain              | Range                   |
+| ----------------------- | ------------------- | ----------------------- |
+| `rml:functionExecution` | `rml:ExpressionMap` | `rml:FunctionExecution` |
+| `rml:returnMap`         | `rml:ExpressionMap` | `rml:ReturnMap`         |
+| `rml:return`            | `rml:ExpressionMap` | `fno:Output`            |
+
+#### 4.1.1 Return Map (`rml:ReturnMap`)
+
+A *Return Map* (`rml:ReturnMap`) is a [Term Map](https://w3id.org/rml/core/spec#dfn-term-map) that *MUST* generate an IRI specifying the [output](https://w3id.org/function/spec/#dfn-output) of the referenced [function](https://w3id.org/function/spec/#dfn-function-declaration).
+The property `rml:return` is the [constant shortcut property](https://w3id.org/rml/core/spec#dfn-constant-shortcut-properties) of `rml:returnMap`.
+> **Note:**
+>
+> > **Note:**
+> >
+> > Note: Return Map Reference Target
+>
+> A Return Map (or its `rml:return` shortcut) refers to the `fno:Output` instance (such as `grel:stringOut`), rather than the `fno:predicate` property IRI (such as `grel:stringOutput`).
+
+If `rml:returnMap` and `rml:return` are omitted, the first return value declared in the `fno:returns` list of the referenced [function](https://w3id.org/function/spec/#dfn-function-declaration) is used by default.
 > **Note:**
 >
 > > **Note:**
 > >
 > > Note
 >
-> It is currently assumed that a Function-valued Expression Map always returns an RDF term [rdf-concepts].
-> How a list of RDF terms is handled, is out of scope of this spec, but discussed at [Collections and Containers in RML](https://w3id.org/kg-construct/collections-containers).
+> It is currently assumed that a Function-valued Expression Map always returns a single RDF term [RDF 1.1 Concepts and Abstract Syntax](https://www.w3.org/TR/rdf11-concepts/). Handling collections or containers of RDF terms is out of scope of this specification, but is specified in [RML-CC: Collections and Containers in RML](https://w3id.org/rml/cc/spec).
 
-## 4. Link to FnO: Overview
+### 4.2 Conditional Expressions (`rml:condition`)
 
-Instead of integrating a specific set of functions in [RML],
-we combine [RML] with declarative function descriptions in [FnO].
-
-Within [FnO], Functions and Executions are described.
-Within FNML, we refer to Executions that link to specific Functions.
-
-Triples Maps generate output triples from input data.
-We use an intermediate Function-valued Expression Map to use a specific output (via a Return Map) of a Function Execution.
-That Function Execution specifies which [FnO] function to use (via a Function Map)
-and uses Inputs to link input data (via regular [RML] Term Maps)
-to Parameters (via Parameter Maps).
+An `rml:ExpressionMap` *MAY* specify an *rml:condition* property to conditionally govern whether RDF terms are generated during mapping evaluation.
 > **Note:**
 >
 > > **Note:**
 > >
-> > Note
+> > Editor's note: Alternative: Conditioned Expression Map
 >
-> If an execution returns multiple returning outputs (eg, a result and a status code),
-> by referring to the same execution,
-> you can use both outputs in different locations of the same mapping.
-> If you leave out the intermediate Function-valued Expression Map, you don't allow for reuse,
-> which means that you cannot specify the difference between
-> 'using 2 outputs from one execution' vs 'use a different output from 2 different executions'.
+> As an alternative to adding `rml:condition` directly to `rml:ExpressionMap`, an explicit subclass of expression map (e.g., `rml:ConditionedExpressionMap`) could be defined to represent expression maps that specify conditional evaluation.
 
-### 4.1 Function Example
+| Property        | Domain              | Range               |
+| --------------- | ------------------- | ------------------- |
+| `rml:condition` | `rml:ExpressionMap` | `rml:ExpressionMap` |
 
-We use Example 1,
-where we want to perform an uppercase operation to a set of fields.
+- The value of `rml:condition` *MUST* be an `rml:ExpressionMap`.
+- The evaluated condition *MUST* return an `xsd:boolean` value.
 
-The FnO description of the function [toUppercase](https://openrefine.org/docs/manual/grelfunctions#touppercases) is as follows:
+#### 4.2.1 Evaluation Semantics
+
+During the evaluation of an expression map for a logical iteration:
+
+1. The condition expression map is evaluated first.
+2. If the condition evaluates to `true` (`"true"^^xsd:boolean`), the expression map proceeds with its normal evaluation and term generation.
+3. If the condition evaluates to `false` (`"false"^^xsd:boolean`), evaluates to `null`, or produces an error, the expression map generates no value for that iteration, and term generation is omitted.
+
+The `rml:condition` property is functionally equivalent to wrapping the expression map in a ternary conditional function execution (`rml-fn:IF`).
+
+An expression map specifying `rml:condition`:
+
+```
+[
+    rml:condition [
+        rml:functionExecution <#ConditionExecution> ;
+        rml:return rml-fn:boolOut
+    ] ;
+    rml:constant "[Default Title]"
+]
+```
+
+is equivalent to:
+
+```
+[
+    rml:functionExecution [
+        rml:function rml-fn:IF ;
+        rml:input [
+            rml:parameter rml-fn:boolParam ;
+            rml:inputValueMap [
+                rml:functionExecution <#ConditionExecution> ;
+                rml:return rml-fn:boolOut
+            ]
+        ] , [
+            rml:parameter rml-fn:expressionParam ;
+            rml:inputValue "[Default Title]"
+        ]
+    ]
+]
+```
+
+### 4.3 Function Execution (`rml:FunctionExecution`)
+
+A *Function Execution* (`rml:FunctionExecution`) is a construct that represents an invocation of an [FnO] [function](https://w3id.org/function/spec/#dfn-function-declaration).
+It binds concrete values to the function's [parameters](https://w3id.org/function/spec/#dfn-parameter) via Inputs, and specifies the target function to execute via a Function Map.
+
+- An `rml:FunctionExecution` *MUST* have exactly one Function Map specified via the `rml:functionMap` property, or via the `rml:function` shortcut property.
+- An `rml:FunctionExecution` *MAY* have zero or more Input properties specified via the `rml:input` property.
+
+| Property          | Domain                  | Range             |
+| ----------------- | ----------------------- | ----------------- |
+| `rml:functionMap` | `rml:FunctionExecution` | `rml:FunctionMap` |
+| `rml:function`    | `rml:FunctionExecution` | `fno:Function`    |
+| `rml:input`       | `rml:FunctionExecution` | `rml:Input`       |
+
+A *Function Map* (`rml:FunctionMap`) is a [Term Map](https://w3id.org/rml/core/spec#dfn-term-map) that *MUST* generate an IRI. That IRI specifies the referenced [FnO] [function](https://w3id.org/function/spec/#dfn-function-declaration).
+The property `rml:function` is the [constant shortcut property](https://w3id.org/rml/core/spec#dfn-constant-shortcut-properties) of `rml:functionMap`.
+
+#### 4.3.1 Execution Reuse
+
+An `rml:FunctionExecution` can be identified by an IRI or a blank node:
+
+- **Named Execution (IRI)**: When an `rml:FunctionExecution` is identified by an IRI, it represents a shared function execution. Multiple expression maps (or multiple triples maps) can reference the same execution IRI, allowing the results of an execution to be reused across different locations for a given logical iteration.
+- **Anonymous Execution (Blank Node)**: When identified by a blank node, the execution is specific to its enclosing expression map and is not shared across other expression maps.
+
+See §6.1 Function Execution Reuse for an example illustrating how a shared execution is used across multiple expression maps.
+> **Note:**
+>
+> > **Note:**
+> >
+> > Editor's note
+>
+> **TODO:** Clarify processor execution reuse semantics (e.g., whether conforming processors *MUST* evaluate an execution once per iteration or whether it serves as an optimization hint).
+
+#### 4.3.2 Dynamic Function Selection (`rml:functionMap`)
+
+When the target function is constant, the shortcut property `rml:function` is used. Alternatively, an explicit `rml:functionMap` allows the target function IRI to be determined dynamically per logical iteration from data values in the logical source (e.g., dynamically selecting a parsing, hashing, or conversion function based on a data field).
+> **Note:**
+>
+> > **Note:**
+> >
+> > Editor's note: Issue #84: Dynamic Function Selection
+>
+> We invite user feedback on [Issue #84](https://github.com/kg-construct/rml-fnml/issues/84) to share concrete use cases for dynamic function selection and help determine requirement levels (such as *SHOULD*, *MUST*, or optional provision).
+
+### 4.4 Inputs and Parameter Mapping (`rml:Input`)
+
+An *Input* (`rml:Input`) is a construct that provides a pairwise connection between a [FnO] [parameter](https://w3id.org/function/spec/#dfn-parameter) and an input value generated from the logical iteration.
+
+- An `rml:Input` *MUST* have exactly one Parameter Map specified via the `rml:parameterMap` property, or via the `rml:parameter` shortcut property.
+- An `rml:Input` *MUST* have exactly one input value map specified via the `rml:inputValueMap` property, or via the `rml:inputValue` shortcut property.
+
+| Property            | Domain      | Range              |
+| ------------------- | ----------- | ------------------ |
+| `rml:parameterMap`  | `rml:Input` | `rml:ParameterMap` |
+| `rml:parameter`     | `rml:Input` | `fno:Parameter`    |
+| `rml:inputValueMap` | `rml:Input` | `rml:TermMap`      |
+| `rml:inputValue`    | `rml:Input` | `rdfs:Resource`    |
+
+A *Parameter Map* (`rml:ParameterMap`) is a [Term Map](https://w3id.org/rml/core/spec#dfn-term-map) that *MUST* generate an IRI. That IRI specifies the referenced [FnO] [parameter](https://w3id.org/function/spec/#dfn-parameter).
+The property `rml:parameter` is the [constant shortcut property](https://w3id.org/rml/core/spec#dfn-constant-shortcut-properties) of `rml:parameterMap`.
+> **Note:**
+>
+> > **Note:**
+> >
+> > Note: Parameter Map Reference Target
+>
+> A Parameter Map (or its `rml:parameter` shortcut) refers to the `fno:Parameter` instance (such as `grel:valueParam`), rather than the `fno:predicate` property IRI (such as `grel:valueParameter`).
+
+#### 4.4.1 Dynamic Parameter Mapping (`rml:parameterMap`)
+
+When the target parameter is constant, the shortcut property `rml:parameter` is used. Alternatively, an explicit `rml:ParameterMap` allows the target parameter IRI to be determined dynamically per logical iteration from data values in the logical source (e.g., when binding parameters dynamically for key-value structures or dynamic attributes).
+> **Note:**
+>
+> > **Note:**
+> >
+> > Editor's note: Issue #84: Dynamic Parameter Mapping
+>
+> We invite user feedback on [Issue #84](https://github.com/kg-construct/rml-fnml/issues/84) to share concrete use cases for dynamic parameter mapping and help determine requirement levels.
+
+#### 4.4.2 Input Value Mapping (`rml:inputValueMap`)
+
+The property `rml:inputValueMap` links an `rml:Input` to a [Term Map](https://w3id.org/rml/core/spec#dfn-term-map) that generates the value to be bound to the referenced [parameter](https://w3id.org/function/spec/#dfn-parameter).
+This [Term Map](https://w3id.org/rml/core/spec#dfn-term-map) refers to values from the iteration of the enclosing triples map's logical source, handled just like any regular [Term Map](https://w3id.org/rml/core/spec#dfn-term-map) (e.g. using `rml:reference`, `rml:template`, or nested `rml:functionExecution`).
+The property `rml:inputValue` is the [constant shortcut property](https://w3id.org/rml/core/spec#dfn-constant-shortcut-properties) of `rml:inputValueMap`.
+
+### 4.5 Complete Mapping Example
+
+The following example shows an object map that executes `grel:toUppercase` on the `name` reference, capturing the `grel:stringOut` return, and using `rml:condition` to only generate terms when `name` is not null:
 > **Example:**
 >
-> Example 2: toUppercase FnO description
+> Example 2: Function-valued Expression Map with Condition
 >
 > ```
-> @prefix dcterms: <http://purl.org/dc/terms/> .
-> @prefix fno:     <https://w3id.org/function/ontology#> .
-> @prefix grel:    <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
-> @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-> @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-> @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+> <#Person_Mapping>
+>     rml:logicalSource <#LogicalSource> ;
+>     rml:subjectMap [
+>         rml:template "http://example.com/person/{id}"
+>     ] ;
+>     rml:predicateObjectMap [
+>         rml:predicate ex:title ;
+>         rml:objectMap [
+>             # Function-valued Expression Map
+>             rml:functionExecution <#UppercaseExecution> ;
+>             rml:return grel:stringOut ;
+>             # Condition shortcut: only generate when name is not null
+>             rml:condition [
+>                 rml:functionExecution [
+>                     rml:function rml-fn:isNotNull ;
+>                     rml:input [
+>                         rml:parameter rml-fn:param ;
+>                         rml:inputValueMap [ rml:reference "name" ]
+>                     ]
+>                 ] ;
+>                 rml:return rml-fn:boolOut
+>             ]
+>         ]
+>     ] .
 >
+> <#UppercaseExecution> a rml:FunctionExecution ;
+>     rml:function grel:toUppercase ;
+>     rml:input [
+>         a rml:Input ;
+>         rml:parameter grel:valueParam ;
+>         rml:inputValueMap [ rml:reference "name" ]
+>     ] .
+> ```
+
+## 5. Functions & Built-in Set
+
+This section describes how functions are declared in [Function Ontology (FnO)](https://w3id.org/function/spec/) and outlines the candidate built-in functions.
+
+### 5.1 Function Declarations in FnO
+
+Functions in RML-FNML are declared independently of any programming language or execution runtime using the Function Ontology [Function Ontology (FnO)](https://w3id.org/function/spec/).
+
+A complete [FnO] declaration defines the function identifier, its metadata, its expected input parameters, and its declared outputs:
+> **Example:**
+>
+> Example 3: FnO Function Declaration for toUppercase
+>
+> ```
+> # Function Declaration
 > grel:toUpperCase
 >     a                   fno:Function ;
 >     fno:name            "to Uppercase" ;
 >     rdfs:label          "to Uppercase" ;
->     dcterms:description "Returns the input with all letters in upper case." ;
+>     dcterms:description "Returns the input string with all letters converted to upper case." ;
 >     fno:expects         ( grel:valueParam ) ;
 >     fno:returns         ( grel:stringOut ) .
 >
+> # Parameter Declaration
 > grel:valueParam
 >     a             fno:Parameter ;
 >     fno:name      "input value" ;
 >     rdfs:label    "input value" ;
->     fno:predicate grel:valueParameter ;
 >     fno:type      xsd:string ;
 >     fno:required  "true"^^xsd:boolean .
 >
+> # Output Declaration
 > grel:stringOut
 >     a             fno:Output ;
 >     fno:name      "output string" ;
 >     rdfs:label    "output string" ;
->     fno:predicate grel:stringOutput ;
 >     fno:type      xsd:string .
 > ```
 
-The execution of such a function converts a string to its uppercase sibling,
-so `test` becomes `TEST` and `This is an input STRING.` becomes `THIS IS AN INPUT STRING.`.
-The latter would be described as follows using an FnO Execution description:
-> **Example:**
->
-> Example 3: toUppercase FnO execution description
->
-> ```
-> @prefix fno:     <https://w3id.org/function/ontology#> .
-> @prefix grel:    <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
-> @prefix :        <http://example.com/> .
->
-> :exe a fno:Execution ;
->     fno:executes grel:toUppercase ;
->     grel:valueParameter "This is an input STRING." ;
->     grel:stringOutput "THIS IS AN INPUT STRING." .
-> ```
+- `fno:Function`: Declares the function entity. Its `fno:expects` property points to an RDF list of `fno:Parameter` entities; its `fno:returns` property points to an RDF list of `fno:Output` entities.
+- `fno:Parameter`: Declares an input parameter entity. Conforming Parameter Maps reference this IRI.
+- `fno:Output`: Declares a returned output entity. Conforming Return Maps reference this IRI.
 
-### 4.2 FNML Example - shortcuts
+### 5.2 Built-in set of functions
 
-To connect this function with the RML mapping document, we make use of FNML, see below for an example, which makes maximal use of shortcuts.
-
-```
-predicateObjectMap subjectMap predicate objectMap execution return function input parameter valueMap template triples map predicate-object map function-valued expression map Function Execution grel:stringOut grel:toUpperCase Input grel:valueParam term map {lastname}
-```
-
-*Figure 1 Visual overview of connections FNML*
-> **Example:**
->
-> Example 4: using toUppercase in an RML mapping
->
-> ```
-> @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
-> @prefix rml: <http://w3id.org/rml/> .
-> @prefix ex: <http://example.com/> .
->
-> <#Person_Mapping>
->     rml:logicalSource <#LogicalSource> ;
->     rml:subjectMap <#SubjectMap> ;
->     rml:predicateObjectMap <#NameMapping> .
->
-> <#NameMapping>
->     rml:predicate ex:title ;
->     rml:objectMap [                          # A function-valued expression map
->         rml:functionExecution <#Execution> ; # Link to a Function Execution
->         rml:return grel:stringOut            # Specify which return of the referenced function to use, if omitted, the first specified return is used
->     ] .
->
-> <#Execution> a rml:FunctionExecution ;       # A new class
->     rml:function grel:toUppercase ;          # Specify which FnO function
->     rml:input [                              # Specify the inputs
->         a rml:Input ;                        # A new class
->         rml:parameter grel:valueParam ;      # Specify this specific parameter
->         rml:inputValueMap [                  # Link to the term map that creates the input value
->             rml:reference "name"             # Specify the reference within the data source
->         ]
->     ] .
-> ```
-
-The `name`-value is not referenced directly,
-instead, its value is used as `grel:valueParam`-parameter
-for the `grel:toUppercase`-function.
-After execution, the `grel:stringOut` result of that function is returned to generate the object
-within the `<#NameMapping>`.
-We make use of an intermediate Function-valued Expression Map so that we can reuse the returning output of an execution in multiple TermMaps.
-
-### 4.3 FNML Example - no shortcuts
-
-The same example, but written without shortcuts, is as follows:
-> **Example:**
->
-> Example 5: using toUppercase in an RML mapping without shortcuts
->
-> ```
-> @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
-> @prefix rml: <http://w3id.org/rml/> .
-> @prefix ex: <http://example.com/> .
->
-> <#Person_Mapping>
->     rml:logicalSource <#LogicalSource> ;       # Specify the data source
->     rml:subjectMap <#SubjectMap> ;             # Specify the subject
->     rml:predicateObjectMap <#NameMapping> .    # Specify the predicate-object-map
->
-> <#NameMapping>
->     rml:predicate ex:title ;                   # Specify the predicate
->     rml:objectMap [                            # Specify the object-map: a function-valued expression map
->         rml:functionExecution <#Execution> ;   # Link to a Function Execution
->         rml:returnMap [
->             a rml:ReturnMap ;
->             rml:constant grel:stringOut        # Specify which return of the referenced function to use
->         ]
->     ] .
->
-> <#Execution> a rml:FunctionExecution ;         # A new class
->     rml:functionMap [
->         a rml:FunctionMap ;
->         rml:constant grel:toUppercase          # Specify which FnO function
->     ] ;
->     rml:input                                  # Specify the inputs
->         [
->             a rml:Input ;                      # A new class
->             rml:parameterMap [
->                 a rml:ParameterMap ;
->                 rml:constant grel:valueParam ; # Specify this specific parameter
->             ] ;
->             rml:inputValueMap [                # Link to the term map that creates the input value
->                 a rml:TermMap ;
->                 rml:reference "name"           # Specify the reference within the data source
->             ]
->         ] .
-> ```
-
-## 5. FNML
-
-We use terms defined in the FNML ontology to link [RML] with [FNO].
-
-The ontology namespace is <http://w3id.org/rml/>,
-the preferred prefix is `rml:`.
-See below for how FNML introduced terms align with RML Core.
-
-![FNML diagram](https://kg-construct.github.io/rml-fnml/spec/docs/resources/diagram.png)
-
-*Figure 2 Visual overview of how FNML introduced terms align with RML Core*
-
-### 5.1 Function-valued Expression Map
-
-A Function-valued Expression Map is an Expression Map that is represented by a resource that has exactly one `rml:functionExecution`.
-The value of the `rml:functionExecution` property must be a valid Execution.
-
-As a consequence, the default [RML] processing **is extended**,
-specifically concerning the [default term type depending on whether the Term Map is an Object Map or not](https://w3id.org/rml/core/spec),
-namely, the Function-valued Expression Maps default [term type](http://w3id.org/rml/core/spec) is `rml:Literal`.
-The change is included below with changes highlighted in bold.
-
----
-
-If the Term Map does not have a `rml:termType` property, then its [term type](http://w3id.org/rml/core/spec) is:
-
-- `rml:Literal`, if it is an [Object Map](http://w3id.org/rml/core/) and at least one of the following conditions is true:
-  * It is a [reference-valued Term Map](http://w3id.org/rml/core/spec), **or a Function-valued Expression Map**
-  * It has a `rml:languageMap` and/or `rml:language` property (and thus a [Language Map](http://w3id.org/rml/core/spec) and/or a [specified language tag](http://w3id.org/rml/core)).
-  * It has a `rml:datatype` property (and thus a [specified datatype](http://w3id.org/rml/core/spec)).
-- `rml:IRI`, otherwise.
-
----
-
-A Function-valued Expression Map *MUST* have exactly one `rml:functionExecution` relation.
-Further, it *MAY* have following relations specified:
-
-- `rml:termType`: for processing, see paragraph above
-- `rml:language` OR `rml:languageMap` OR `rml:datatype`: for processing, see [RML Language Tags](http://w3id.org/rml/core/spec/) and [RML Typed Literals](http://w3id.org/rml/core/spec/)
-- `rml:return`: this relationship *MUST* refer to exactly one of the Returns as specified by the Function. This signifies which result of the execution to use. The default value is the first Return value as specified by the Function.
-
-> **Issue:**
->
-> > **Issue:**
-> >
-> > Issue
->
-> A [proper term map definition in RML is pending](https://github.com/kg-construct/rml-core/issues/12).
-> For now, we refer to the R2RML spec, but it is assumed these references will be updated based on the evolution of RML.
-> This also means that all changes to existing definitions such as `term type` etc. are complementary to this specification.
-
-### 5.2 rml:ReturnMap
-
-See Return map.
-
-### 5.3 rml:FunctionExecution
-
-See Function Execution.
-
-### 5.4 rml:FunctionMap
-
-See Function map.
-
-### 5.5 rml:Input
-
-See Input.
-
-### 5.6 rml:ParameterMap
-
-See Parameter map.
-
-### 5.7 rml:functionExecution
-
-Links function-valued expression map with Function Execution.
-
-Domain: rml:ExpressionMap
-
-Range: rml:FunctionExecution
-
-### 5.8 rml:returnMap
-
-Links function-valued expression map with Return map.
-
-Domain: rml:ExpressionMap
-
-Range: rml:ReturnMap
-
-#### 5.8.1 rml:return
-
-constant expression shortcut property of rml:returnMap.
-
-### 5.9 rml:functionMap
-
-Links a Function Execution with Function.
-
-Domain: rml:FunctionExecution
-
-Range: rml:FunctionMap
-
-#### 5.9.1 rml:function
-
-constant expression shortcut property of rml:functionMap.
-
-### 5.10 rml:input
-
-Links Execution with Inputs
-
-### 5.11 rml:parameterMap
-
-Links Input with Parameter map.
-
-Domain: rml:Input
-
-Range: rml:ParameterMap
-
-#### 5.11.1 rml:parameter
-
-constant expression shortcut property of rml:parameterMap
-
-### 5.12 rml:inputValueMap
-
-Links Input with a term map.
-
-Domain: rml:Input
-
-Range: rml:TermMap
-
-#### 5.12.1 rml:inputValue
-
-constant expression shortcut property of rml:inputValueMap
-> **Advisement:**
->
-> Best Practice 1: Joining using data transformations
->
-> When you specifically want to have join conditions, you should use functions within [rml:joinCondition](https://www.w3.org/TR/r2rml/#foreign-key),
-> see, e.g. test case [RMLFNOTC0019](https://github.com/RMLio/rml-fno-test-cases/tree/master/RMLFNOTC0019-CSV).
-
-## 6. Advanced usage
-
-### 6.1 Multivalue processing
-
-Aligned with the other RML specifications,
-multivalue expression evaluation results are processed in sequence.
-So, if a multivalue expression evaluation contains the multivalue `"a"`, `"b"`, and `"c"`,
-the function is applied to each individual value in that order.
-
-### 6.2 Nested functions
-
-As the values of a function are represented using Expression Maps,
-it is possible to nest functions: you generate a term in a first function, and that term is used as an parameter value in a second function.
-> **Issue:**
->
-> > **Issue:**
-> >
-> > Issue
->
-> For an old example, see [RMLFNOTC0018](https://github.com/RMLio/rml-fno-test-cases/tree/master/RMLFNOTC0018-CSV).
-> **Issue:**
->
-> > **Issue:**
-> >
-> > [Issue 3](https://github.com/kg-construct/rml-fnml/issues/3): Feature: how to nest a joincondition inside a function?
->
-> For now, it is unclear how to handle a nested function where that nested Triples Map contains a join condition.
-> **Example:**
->
-> Example 6: usage of nested function
->
-> ```
-> @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
-> @prefix rml: <http://w3id.org/rml/> .
-> @prefix ex: <http://example.com/> .
->
-> <#Person_Mapping>
->     rml:logicalSource <#LogicalSource> ;
->     rml:subjectMap <#SubjectMap> ;
->     rml:predicateObjectMap <#NameMapping> .
->
-> <#NameMapping>
->     rml:predicate ex:title ;
->     rml:objectMap [
->         rml:functionExecution <#Execution> ;
->         rml:return grel:stringOut
->     ] ;
->     .
->
-> <#Execution> a rml:FunctionExecution ;
->     rml:function grel:toUppercase ;
->     rml:input
->         [
->             a rml:Input ;
->             rml:parameter grel:valueParam ;
->             rml:inputValueMap [
->                 rml:functionExecution <#Execution2> ; # Link to another function-valued expression map to nest functions
->                 rml:return grel:stringOut
->             ]
->         ] .
->
-> <#Execution2> a rml:FunctionExecution ;               # First, replace spaces with dashes from the `name` reference
->     rml:function grel:string_replace ;
->     rml:input
->         [
->             a rml:Input ;
->             rml:parameter grel:valueParam ;
->             rml:inputValueMap [
->                 rml:reference "name"
->             ]
->         ] ,
->         [
->             a rml:Input ;
->             rml:parameter grel:param_find ;
->             rml:inputValue " "
->         ] ,
->         [
->             a rml:Input ;
->             rml:parameter grel:param_replace  ;
->             rml:inputValue "-"
->         ] .
-> ```
-
-### 6.3 Conditions
-
-Conditions are a shortcut to make RML mappings more intuitive, but rely on existing FNML functionality.
-It is a shortcut that is applied using the `rml:condition`: an additional ExpressionMap predicate.
-To be able to use this shortcut, conforming mapping engines *MUST* support following functions:
-
-- isNull
-- isNotNull
-- equals: see the [SPARQL specification for definition](https://www.w3.org/TR/sparql11-query/#OperatorMapping)
-- notEquals: see the [SPARQL specification for definition](https://www.w3.org/TR/sparql11-query/#OperatorMapping)
-- IF
-
+To support conditional expressions (`rml:condition`), conforming RML processors *MUST* support the following functions:
 > **Note:**
 >
 > > **Note:**
 > >
-> > Note: Condition function definitions
+> > Editor's note: Functions for condition
 >
-> isNotNull and IF are defined below, rest is an excercise for the reader.
-> The actual FnO definitions are TODO.
+> We previously mentioned that these functions were mandatory for conditions:
+>
+> - `fns:isNull`
+> - `fns:isNotNull`
+> - `fns:equals`
+> - `fns:notEquals`
+> - `fns:IF`
+>
+> | Prefix | Namespace                 |
+> | ------ | ------------------------- |
+> | `fns:` | `http://example.com/fns#` |
+
+## `rml-fn:isNull`
+
+Returns true if the input is null or empty; otherwise false.
+
+Parameters: `rml-fn:param` (`xsd:anyAtomicType`)
+Return: `rml-fn:boolOut` (`xsd:boolean`)
+
+## `rml-fn:isNotNull`
+
+Returns true if the input is not null and not empty; otherwise false.
+
+Parameters: `rml-fn:param` (`xsd:anyAtomicType`)
+Return: `rml-fn:boolOut` (`xsd:boolean`)
+
+## `rml-fn:equals`
+
+Returns true if the two inputs are equal according to SPARQL operator semantics; otherwise false.
+
+Parameters:
+
+- `rml-fn:param` (`xsd:anyAtomicType`)
+- `rml-fn:compared` (`xsd:anyAtomicType`)
+
+Return: `rml-fn:boolOut` (`xsd:boolean`)
+
+## `rml-fn:notEquals`
+
+Returns true if the two inputs are not equal; otherwise false.
+
+Parameters:
+
+- `rml-fn:param` (`xsd:anyAtomicType`)
+- `rml-fn:compared` (`xsd:anyAtomicType`)
+
+Return: `rml-fn:boolOut` (`xsd:boolean`)
+
+## `rml-fn:IF`
+
+Returns `thenValue` if `boolParam` evaluates to true; otherwise returns `elseValue`.
+
+Parameters:
+
+- `rml-fn:boolParam` (`xsd:boolean`)
+- `rml-fn:thenValue`
+- `rml-fn:elseValue`
+
+Return: `rml-fn:resultOut`
+
+## 6. Advanced Usage & Patterns
+
+This section illustrates advanced usage patterns combining function executions with execution reuse, nested expressions, multi-valued iterations, and join conditions.
+
+### 6.1 Function Execution Reuse
+
+When a function produces multiple outputs, or when an expensive transformation must be shared across different mapping rules, identifying the `rml:FunctionExecution` with an IRI enables execution reuse across different locations in an RML mapping.
+> **Note:**
+>
+> > **Note:**
+> >
+> > Editor's note
+>
+> **TODO:** Clarify processor execution reuse semantics (e.g., whether conforming processors *MUST* evaluate an execution once per iteration or whether it serves as an optimization hint).
+
+The following example uses a shared execution `<#AddressExecution>` that parses a combined address field into separate street and city components, using the results across two distinct predicate-object maps:
 > **Example:**
 >
-> Example 7: usage of condition
+> Example 4: Reusing a Function Execution across multiple outputs
 >
 > ```
-> @prefix fns: <http://example.com/fns#> .
-> @prefix rml: <http://w3id.org/rml/> .
-> @prefix ex: <http://example.com/> .
+> <#Person_Mapping>
+>     rml:logicalSource <#LogicalSource> ;
+>     rml:subjectMap [
+>         rml:template "http://example.com/person/{id}"
+>     ] ;
+>     # First output: street
+>     rml:predicateObjectMap [
+>         rml:predicate ex:street ;
+>         rml:objectMap [
+>             rml:functionExecution <#AddressExecution> ;
+>             rml:return ex:streetOut
+>         ]
+>     ] ;
+>     # Second output: city
+>     rml:predicateObjectMap [
+>         rml:predicate ex:city ;
+>         rml:objectMap [
+>             rml:functionExecution <#AddressExecution> ;
+>             rml:return ex:cityOut
+>         ]
+>     ] .
 >
+> # Shared execution identified by an IRI
+> <#AddressExecution> a rml:FunctionExecution ;
+>     rml:function ex:parseAddress ;
+>     rml:input [
+>         a rml:Input ;
+>         rml:parameter ex:addressParam ;
+>         rml:inputValueMap [
+>             rml:reference "fullAddress"
+>         ]
+>     ] .
+> ```
+
+Because `<#AddressExecution>` is named with an IRI, the `ex:parseAddress` function is executed only once per record iteration. Both `ex:streetOut` and `ex:cityOut` are retrieved from that single invocation, preventing redundant parsing and ensuring consistency.
+
+### 6.2 Nested Functions
+
+As parameter input values are represented using [Term Maps](https://w3id.org/rml/core/spec#dfn-term-map), functions can be arbitrarily nested: the output of one function execution serves as the input parameter to another function execution.
+> **Example:**
+>
+> Example 5: Nested Function Executions
+>
+> ```
 > <#Person_Mapping>
 >     rml:logicalSource <#LogicalSource> ;
 >     rml:subjectMap <#SubjectMap> ;
@@ -748,144 +656,137 @@ To be able to use this shortcut, conforming mapping engines *MUST* support follo
 >
 > <#NameMapping>
 >     rml:predicate ex:title ;
->     # A condition can be defined in any expression map
 >     rml:objectMap [
->         # new predicate that links to a function-valued expression map,
->         # that function MUST return a boolean
->         rml:condition [
->             rml:functionExecution [
->                 # isNotNull(parameter: X) / definition: X != NULL ? TRUE : FALSE ;
->                 rml:function fns:isNotNull ;
->                 rml:input [
->                     # The parameter that is checked for NULL
->                     rml:parameter fns:parameter ;
->                     rml:inputValueMap [
->                         rml:reference "name"
->                     ]
->                 ]
->             ] ;
->             rml:return fns:boolOut # if fno:boolOut is the first specified return, this triple can be ommitted.
->         ] ;
->         # The actual expression used if the condition returns TRUE
->         rml:constant "[a filled in title]"
+>         # Outer function: toUppercase
+>         rml:functionExecution <#UppercaseExecution> ;
+>         rml:return grel:stringOut
+>     ] .
+>
+> <#UppercaseExecution> a rml:FunctionExecution ;
+>     rml:function grel:toUppercase ;
+>     rml:input [
+>         a rml:Input ;
+>         rml:parameter grel:valueParam ;
+>         # Inner function: replace spaces with dashes
+>         rml:inputValueMap [
+>             rml:functionExecution <#ReplaceExecution> ;
+>             rml:return grel:stringOut
+>         ]
+>     ] .
+>
+> <#ReplaceExecution> a rml:FunctionExecution ;
+>     rml:function grel:string_replace ;
+>     rml:input [
+>         a rml:Input ;
+>         rml:parameter grel:valueParam ;
+>         rml:inputValueMap [ rml:reference "name" ]
+>     ] , [
+>         a rml:Input ;
+>         rml:parameter grel:param_find ;
+>         rml:inputValue " "
+>     ] , [
+>         a rml:Input ;
+>         rml:parameter grel:param_replace ;
+>         rml:inputValue "-"
 >     ] .
 > ```
->
-> This is actually a shortcut to the following
->
-> ```
-> @prefix fns: <http://example.com/fns#> .
-> @prefix rml: <http://w3id.org/rml/> .
-> @prefix ex: <http://example.com/> .
->
-> <#Person_Mapping>
->     rml:logicalSource <#LogicalSource> ;
->     rml:subjectMap <#SubjectMap> ;
->     rml:predicateObjectMap <#NameMappingExtended> .
->
-> <#NameMappingExtended>
->     rml:predicate ex:title ;
->     rml:objectMap [
->         rml:functionExecution [
->             # IF(bool: X, expression: Y)
->             # Function definition: X === TRUE ? Y : NULL
->             rml:function fns:IF ;
->             rml:input [
->                 # = original condition function
->                 rml:parameter fns:boolParameter ;
->                 rml:inputValueMap [
->                     rml:functionExecution [
->                         rml:function fns:isNotNull ;
->                         rml:input [
->                             rml:parameter fns:parameter ;
->                             rml:inputValueMap [
->                                 rml:reference "name"
->                             ]
->                         ]
->                     ]
->                 ]
->             ] , [
->                 # = original expression
->                 rml:parameter fns:expressionParameter ;
->                 rml:inputValueMap [
->                     rml:constant "[a filled in title]"
->                 ]
->             ]
->         ] ;
->     ] .
-> # Any custom function can be used,
-> # or nested functions (eg AND/OR),
-> # depending on what the engines support
-> ```
 
-#### 6.3.1 Multivalue Conditions - example
+### 6.3 Multi-value Processing
 
-Let's take following example data
+Aligned with the other RML specifications, when an input expression yields multiple values for a single logical iteration, the function execution is evaluated for each value in sequence:
+
+If an input expression yields `"a"`, `"b"`, and `"c"`, the function execution is evaluated against each individual item in that order, producing corresponding outputs for each item.
+
+### 6.4 Multi-value Conditions
+
+Conditions can also evaluate over multi-valued expression results. Consider the following input record:
 
 ```
 [
-    {
-        "conditionValue": [1, 0, 5],
-        "values": ["a", "b", "c"]
-    }
+  {
+    "id": "item1",
+    "scores": [10, 0, 25]
+  }
 ]
 ```
 
-If we execute following RML mapping
+The mapping applies an `rml:condition` checking that each score is not equal to `0`:
 > **Example:**
 >
-> Example 8: usage of conditions in multivalues
+> Example 6: Conditional Filtering on Multi-values
 >
 > ```
-> @prefix fns: <http://example.com/fns#> .
-> @prefix rml: <http://w3id.org/rml/> .
-> @prefix ex: <http://example.com/> .
->
-> <#Person_Mapping>
+> <#Score_Mapping>
 >     rml:logicalSource <#LogicalSource> ;
->     rml:subjectMap <#SubjectMap> ;
->     rml:predicateObjectMap <#NameMapping> .
->
-> # Suggestion: add rml:condition predicate to expression map,
-> # and conforming mapping engines MUST support following functions:
-> # - isNull, isNotNull, equals, noEquals, IF
-> # (isNotNull and IF are defined below, rest is an excercise for the reader)
-> <#NameMapping>
->     rml:predicate ex:id ;
->     # A condition can be defined in any expression map
->     rml:objectMap [
->         # new predicate that links to a function-valued expression map,
->         # that function MUST return a boolean
->         rml:condition [
->             rml:functionExecution [
->                 # notEquals(parameter: X, compared: Y) / definition: X != Y ? TRUE : FALSE ;
->                 rml:function fns:notEquals ;
->                 rml:input [
->                     # The parameter that is checked
->                     rml:parameter fns:parameter ;
->                     rml:inputValueMap [
->                         rml:reference "conditionValue"
+>     rml:subjectMap [ rml:template "http://example.com/item/{id}" ] ;
+>     rml:predicateObjectMap [
+>         rml:predicate ex:validScore ;
+>         rml:objectMap [
+>             rml:reference "scores" ;
+>             rml:condition [
+>                 rml:functionExecution [
+>                     rml:function rml-fn:notEquals ;
+>                     rml:input [
+>                         rml:parameter rml-fn:param ;
+>                         rml:inputValueMap [ rml:reference "scores" ]
+>                     ] , [
+>                         rml:parameter rml-fn:compared ;
+>                         rml:inputValue "0"
 >                     ]
->                 ] , [
->                     # The parameter that is compared to
->                     rml:parameter fns:compared ;
->                     rml:input "0"
->                 ]
->             ] ;
->             rml:return fns:boolOut # if fno:boolOut is the first specified return, this triple can be ommitted.
->         ] ;
->         # The actual expression used if the condition returns TRUE,
->         # In this case a UUID generator function is used.
->         rml:objectMap <#ANestedFunctionThatReturnsAUUIDv4> ;
+>                 ] ;
+>                 rml:return rml-fn:boolOut
+>             ]
+>         ]
 >     ] .
 > ```
 
-This will result in two triples, because in `conditionValue` you have two valid condition executions
+Because only two values (`10` and `25`) satisfy the condition `score != 0`, only two triples are emitted for that iteration:
 
 ```
-<subject> ex:id "df2c61cc-6fad-435d-aa95-10761840478b" .
-<subject> ex:id "44d01ee9-448f-4804-acc8-3272939494b0" .
+<http://example.com/item/item1> ex:validScore "10" .
+<http://example.com/item/item1> ex:validScore "25" .
 ```
+
+### 6.5 Joining Using Data Transformations
+
+When performing joins across heterogeneous data sources where foreign keys do not share identical literal representations (e.g. inconsistent case, differing encodings, or extraneous prefixes), function executions can be applied within [join conditions](https://w3id.org/rml/core/spec#dfn-join-condition).
+
+Because a child map (`rml:childMap`) and parent map (`rml:parentMap`) are defined in [RML-Core] as [expression maps](https://w3id.org/rml/core/spec#dfn-expression-map), either can be specified as a Function-valued Expression Map.
+
+The following example joins student records with their enrolled courses. In the child data source, the course identifier is stored in lowercase (e.g. `"cs101"`), whereas the parent data source stores course codes in uppercase (`"CS101"`). The join condition specifies an `rml:childMap` that executes `grel:toUppercase` on the child reference to match the parent `code`:
+> **Example:**
+>
+> Example 7: Joining with a Function-valued Child Map
+>
+> ```
+> <#Student_Mapping>
+>     rml:logicalSource <#StudentsSource> ;
+>     rml:subjectMap [ rml:template "http://example.com/student/{id}" ] ;
+>     rml:predicateObjectMap [
+>         rml:predicate ex:enrolledIn ;
+>         rml:objectMap [
+>             rml:parentTriplesMap <#Course_Mapping> ;
+>             rml:joinCondition [
+>                 # Child map transforms lowercase 'course_code' to uppercase to match parent 'code'
+>                 rml:childMap [
+>                     rml:functionExecution [
+>                         rml:function grel:toUppercase ;
+>                         rml:input [
+>                             rml:parameter grel:valueParam ;
+>                             rml:inputValueMap [ rml:reference "course_code" ]
+>                         ]
+>                     ] ;
+>                     rml:return grel:stringOut
+>                 ] ;
+>                 rml:parent "code"
+>             ]
+>         ]
+>     ] .
+>
+> <#Course_Mapping>
+>     rml:logicalSource <#CoursesSource> ;
+>     rml:subjectMap [ rml:template "http://example.com/course/{code}" ] .
+> ```
 
 ## A. References
 
@@ -895,28 +796,28 @@ This will result in two triples, because in `conditionValue` you have two valid 
 
 [Function Ontology (FnO)](https://w3id.org/function/spec/). IDLab - imec - Ghent University. 10 November 2021. Unofficial Draft. URL: <https://w3id.org/function/spec/>
 
-[R2RML]
-
-[R2RML: RDB to RDF Mapping Language](https://www.w3.org/TR/r2rml/). Souripriya Das; Seema Sundara; Richard Cyganiak. W3C. 27 September 2012. W3C Recommendation. URL: <https://www.w3.org/TR/r2rml/>
-
 [RFC2119]
 
-[Key words for use in RFCs to Indicate Requirement Levels](https://www.rfc-editor.org/rfc/rfc2119). S. Bradner. IETF. March 1997. Best Current Practice. URL: <https://www.rfc-editor.org/rfc/rfc2119>
+[Key words for use in RFCs to Indicate Requirement Levels](https://www.rfc-editor.org/info/rfc2119/). S. Bradner. IETF. March 1997. Best Current Practice. URL: <https://www.rfc-editor.org/info/rfc2119/>
 
 [RFC8174]
 
-[Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words](https://www.rfc-editor.org/rfc/rfc8174). B. Leiba. IETF. May 2017. Best Current Practice. URL: <https://www.rfc-editor.org/rfc/rfc8174>
+[Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words](https://www.rfc-editor.org/info/rfc8174/). B. Leiba. IETF. May 2017. Best Current Practice. URL: <https://www.rfc-editor.org/info/rfc8174/>
 
-[RML]
+[RML-Core]
 
-[RDF Mapping Language (RML)](https://rml.io/specs/rml/). IDLab - imec - Ghent University. 08 October 2020. Unofficial Draft. URL: <https://rml.io/specs/rml/>
+[RML-Core](https://w3id.org/rml/core/spec). W3C. 16 March 2026. Draft Community Group Report. URL: <https://w3id.org/rml/core/spec>
 
 ### A.2 Informative references
 
-[CollectionsContainers]
+[rdf11-concepts]
 
-[Collections and Containers in RML](https://w3id.org/kg-construct/collections-containers). Knowledge Graph Construction W3C Community Group. 16 August 2022. Unofficial Draft. URL: <https://w3id.org/kg-construct/collections-containers>
+[RDF 1.1 Concepts and Abstract Syntax](https://www.w3.org/TR/rdf11-concepts/). Richard Cyganiak; David Wood; Markus Lanthaler. W3C. 25 February 2014. W3C Recommendation. URL: <https://www.w3.org/TR/rdf11-concepts/>
 
-[rdf-concepts]
+[RML-CC]
 
-[Resource Description Framework (RDF): Concepts and Abstract Syntax](https://www.w3.org/TR/rdf-concepts/). Graham Klyne; Jeremy Carroll. W3C. 10 February 2004. W3C Recommendation. URL: <https://www.w3.org/TR/rdf-concepts/>
+[RML-CC: Collections and Containers in RML](https://w3id.org/rml/cc/spec). Knowledge Graph Construction W3C Community Group. 25 February 2025. Draft Community Group Report. URL: <https://w3id.org/rml/cc/spec>
+
+[turtle]
+
+[RDF 1.1 Turtle](https://www.w3.org/TR/turtle/). Eric Prud'hommeaux; Gavin Carothers. W3C. 25 February 2014. W3C Recommendation. URL: <https://www.w3.org/TR/turtle/>

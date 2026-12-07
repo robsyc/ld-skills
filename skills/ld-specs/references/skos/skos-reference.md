@@ -4,7 +4,7 @@ source: https://www.w3.org/TR/skos-reference/
 family: skos
 status: W3C Recommendation
 spec_date: 2009-08-18
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # SKOS Simple Knowledge Organization System Reference
@@ -773,9 +773,9 @@ base directives:
 
 Therefore, the example given below
 
-| Example 1                           |
-| ----------------------------------- |
-| <MyConcept> rdf:type skos:Concept . |
+| Example 1                            |
+| ------------------------------------ |
+| \<MyConcept> rdf:type skos:Concept . |
 
 is equivalent to the following Turtle document
 
@@ -919,9 +919,9 @@ more examples of identifying and describing SKOS concepts.
 The graph below states that `<MyConcept>` is a SKOS
 concept (i.e., an instance of `skos:Concept`).
 
-| Example 2 (consistent)              |
-| ----------------------------------- |
-| <MyConcept> rdf:type skos:Concept . |
+| Example 2 (consistent)               |
+| ------------------------------------ |
+| \<MyConcept> rdf:type skos:Concept . |
 
 ### 3.5. Notes
 
@@ -937,9 +937,9 @@ OWL.
 In the example graph below, `<MyConcept>` is an
 instance of `skos:Concept` **and** an instance of `owl:Class`.
 
-| Example 3 (consistent)                          |
-| ----------------------------------------------- |
-| <MyConcept> rdf:type skos:Concept , owl:Class . |
+| Example 3 (consistent)                           |
+| ------------------------------------------------ |
+| \<MyConcept> rdf:type skos:Concept , owl:Class . |
 
 This example is **consistent** with the SKOS data
 model.
@@ -952,9 +952,9 @@ In the example graph below, `<MyConcept>` is
 an instance of `skos:Concept` **and** an
 instance of `owl:ObjectProperty`.
 
-| Example 4 (consistent)                                   |
-| -------------------------------------------------------- |
-| <MyConcept> rdf:type skos:Concept , owl:ObjectProperty . |
+| Example 4 (consistent)                                    |
+| --------------------------------------------------------- |
+| \<MyConcept> rdf:type skos:Concept , owl:ObjectProperty . |
 
 This example is **consistent** with the SKOS data
 model.
@@ -1007,9 +1007,9 @@ more examples of identifying and describing concept schemes.
 The graph below describes a concept scheme with two SKOS concepts, one of
 which is a top-level concept in that scheme.
 
-| Example 5 (consistent)                                                                                                                                           |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <MyScheme> rdf:type skos:ConceptScheme ; skos:hasTopConcept <MyConcept> . <MyConcept> skos:topConceptOf <MyScheme> . <AnotherConcept> skos:inScheme <MyScheme> . |
+| Example 5 (consistent)                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \<MyScheme> rdf:type skos:ConceptScheme ; skos:hasTopConcept \<MyConcept> . \<MyConcept> skos:topConceptOf \<MyScheme> . \<AnotherConcept> skos:inScheme \<MyScheme> . |
 
 ### 4.6. Notes
 
@@ -1030,9 +1030,9 @@ than one concept scheme.
 So, for example, in the graph below the SKOS concept `<MyConcept>` takes part in two different concept schemes
 — this is **consistent** with the SKOS data model.
 
-| Example 6 (consistent)                                                                                                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <MyScheme> rdf:type skos:ConceptScheme . <AnotherScheme> rdf:type skos:ConceptScheme ; owl:differentFrom <MyScheme> . <MyConcept> skos:inScheme <MyScheme> , <AnotherScheme> . |
+| Example 6 (consistent)                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| \<MyScheme> rdf:type skos:ConceptScheme . \<AnotherScheme> rdf:type skos:ConceptScheme ; owl:differentFrom \<MyScheme> . \<MyConcept> skos:inScheme \<MyScheme> , \<AnotherScheme> . |
 
 This flexibility is desirable because it allows, for example, new concept
 schemes to be described by linking two or more existing concept schemes
@@ -1058,9 +1058,9 @@ In the example graph below, `<MyScheme>` is
 both a SKOS concept scheme and an OWL ontology. This
 is **consistent** with the SKOS data model.
 
-| Example 7 (consistent)                                                                         |
-| ---------------------------------------------------------------------------------------------- |
-| <MyScheme> rdf:type skos:ConceptScheme , owl:Ontology . <MyConcept> skos:inScheme <MyScheme> . |
+| Example 7 (consistent)                                                                            |
+| ------------------------------------------------------------------------------------------------- |
+| \<MyScheme> rdf:type skos:ConceptScheme , owl:Ontology . \<MyConcept> skos:inScheme \<MyScheme> . |
 
 #### 4.6.3. Top Concepts and Semantic Relations
 
@@ -1070,9 +1070,9 @@ hierarchical relations for that scheme. However, there are no integrity
 conditions enforcing this convention. Therefore, the graph below, whilst not
 strictly adhering to the usage convention for `skos:hasTopConcept`, is nevertheless **consistent** with the SKOS data model.
 
-| Example 8 (consistent)                                                                                                              |
-| ----------------------------------------------------------------------------------------------------------------------------------- |
-| <MyScheme> skos:hasTopConcept <MyConcept> . <MyConcept> skos:broader <AnotherConcept> . <AnotherConcept> skos:inScheme <MyScheme> . |
+| Example 8 (consistent)                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------------------- |
+| \<MyScheme> skos:hasTopConcept \<MyConcept> . \<MyConcept> skos:broader \<AnotherConcept> . \<AnotherConcept> skos:inScheme \<MyScheme> . |
 
 An application may reject such data but is not required to.
 
@@ -1082,9 +1082,9 @@ A link between two SKOS concepts **does not** entail
 containment within the same concept scheme. This is illustrated in the
 example below.
 
-| Example 9 (non-entailment)                                                                              |
-| ------------------------------------------------------------------------------------------------------- |
-| <A> skos:narrower <B> . <A> skos:inScheme <MyScheme> . *does not entail* <B> skos:inScheme <MyScheme> . |
+| Example 9 (non-entailment)                                                                                    |
+| ------------------------------------------------------------------------------------------------------------- |
+| \<A> skos:narrower \<B> . \<A> skos:inScheme \<MyScheme> . *does not entail* \<B> skos:inScheme \<MyScheme> . |
 
 See also Section 8 below.
 
@@ -1162,48 +1162,48 @@ The following graph is **consistent**, and illustrates the
 provision of lexical labels in two different languages (French and
 English).
 
-| Example 10 (consistent)                                                                                                                                        |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <MyResource> skos:prefLabel "animals"@en ; skos:altLabel "fauna"@en ; skos:hiddenLabel "aminals"@en ; skos:prefLabel "animaux"@fr ; skos:altLabel "faune"@fr . |
+| Example 10 (consistent)                                                                                                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \<MyResource> skos:prefLabel "animals"@en ; skos:altLabel "fauna"@en ; skos:hiddenLabel "aminals"@en ; skos:prefLabel "animaux"@fr ; skos:altLabel "faune"@fr . |
 
 The following graph is **consistent** and illustrates the provision of lexical labels in four different variations (Japanese written with
 kanji, the hiragana script, the katakana script or with latin characters (rōmaji)).
 
 | Example 11 (consistent)                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <AnotherResource> skos:prefLabel "東"@ja-Hani ; skos:prefLabel "ひがし"@ja-Hira ; skos:altLabel "あずま"@ja-Hira ; skos:prefLabel "ヒガシ"@ja-Kana ; skos:altLabel "アズマ"@ja-Kana ; skos:prefLabel "higashi"@ja-Latn ; skos:altLabel "azuma"@ja-Latn . |
+| \<AnotherResource> skos:prefLabel "東"@ja-Hani ; skos:prefLabel "ひがし"@ja-Hira ; skos:altLabel "あずま"@ja-Hira ; skos:prefLabel "ヒガシ"@ja-Kana ; skos:altLabel "アズマ"@ja-Kana ; skos:prefLabel "higashi"@ja-Latn ; skos:altLabel "azuma"@ja-Latn . |
 
 The following graph is **not consistent** with the SKOS data
 model, because two different preferred lexical labels have been given with the
 same language tag.
 
-| Example 12 (not consistent)                                       |
-| ----------------------------------------------------------------- |
-| <Love> skos:prefLabel "love"@en ; skos:prefLabel "adoration"@en . |
+| Example 12 (not consistent)                                        |
+| ------------------------------------------------------------------ |
+| \<Love> skos:prefLabel "love"@en ; skos:prefLabel "adoration"@en . |
 
 The following graph is **not consistent** with the SKOS data
 model, because there is a clash between the preferred and alternative lexical
 labels.
 
-| Example 13 (not consistent)                                 |
-| ----------------------------------------------------------- |
-| <Love> skos:prefLabel "love"@en ; skos:altLabel "love"@en . |
+| Example 13 (not consistent)                                  |
+| ------------------------------------------------------------ |
+| \<Love> skos:prefLabel "love"@en ; skos:altLabel "love"@en . |
 
 The following graph is **not consistent** with the SKOS data
 model, because there is a clash between alternative and hidden lexical
 labels.
 
-| Example 14 (not consistent)                                   |
-| ------------------------------------------------------------- |
-| <Love> skos:altLabel "love"@en ; skos:hiddenLabel "love"@en . |
+| Example 14 (not consistent)                                    |
+| -------------------------------------------------------------- |
+| \<Love> skos:altLabel "love"@en ; skos:hiddenLabel "love"@en . |
 
 The following graph is **not consistent** with the SKOS data
 model, because there is a clash between preferred and hidden lexical
 labels.
 
-| Example 15 (not consistent)                                    |
-| -------------------------------------------------------------- |
-| <Love> skos:prefLabel "love"@en ; skos:hiddenLabel "love"@en . |
+| Example 15 (not consistent)                                     |
+| --------------------------------------------------------------- |
+| \<Love> skos:prefLabel "love"@en ; skos:hiddenLabel "love"@en . |
 
 ### 5.6. Notes
 
@@ -1219,9 +1219,9 @@ data model.
 In the example graph below, `skos:prefLabel`, `skos:altLabel` and `skos:hiddenLabel` have been used
 to label a resource of type `owl:Class` — this is **consistent** with the SKOS data model.
 
-| Example 16 (consistent)                                                                                                                                                          |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <MyClass> rdf:type owl:Class ; skos:prefLabel "animals"@en ; skos:altLabel "fauna"@en ; skos:hiddenLabel "aminals"@en ; skos:prefLabel "animaux"@fr ; skos:altLabel "faune"@fr . |
+| Example 16 (consistent)                                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \<MyClass> rdf:type owl:Class ; skos:prefLabel "animals"@en ; skos:altLabel "fauna"@en ; skos:hiddenLabel "aminals"@en ; skos:prefLabel "animaux"@fr ; skos:altLabel "faune"@fr . |
 
 #### 5.6.2. Range of SKOS Lexical Labeling Properties
 
@@ -1251,9 +1251,9 @@ data model, and there are no additional entailments which follow from the
 data model. However, note that many applications will require a preferred
 lexical label in order to generate an optimum human-readable display.
 
-| Example 17 (consistent)                             |
-| --------------------------------------------------- |
-| <Love> skos:altLabel "adoration"@en , "desire"@en . |
+| Example 17 (consistent)                              |
+| ---------------------------------------------------- |
+| \<Love> skos:altLabel "adoration"@en , "desire"@en . |
 
 #### 5.6.5. Labeling and Language Tags
 
@@ -1268,17 +1268,17 @@ kanji, the hiragana script, the katakana script or with latin characters (rōmaj
 The graph below is **consistent** with the SKOS data
 model, because "en", "en-US" and "en-GB" are different language tags.
 
-| Example 18 (consistent)                                               |
-| --------------------------------------------------------------------- |
-| <Colour> skos:prefLabel "color"@en , "color"@en-US , "colour"@en-GB . |
+| Example 18 (consistent)                                                |
+| ---------------------------------------------------------------------- |
+| \<Colour> skos:prefLabel "color"@en , "color"@en-US , "colour"@en-GB . |
 
 In the graph below, there is no clash between the lexical labeling
 properties, again because "en" and "en-GB" are different language tags, and
 therefore the graph is **consistent** with the SKOS data model.
 
-| Example 19 (consistent)                                        |
-| -------------------------------------------------------------- |
-| <Love> skos:prefLabel "love"@en ; skos:altLabel "love"@en-GB . |
+| Example 19 (consistent)                                         |
+| --------------------------------------------------------------- |
+| \<Love> skos:prefLabel "love"@en ; skos:altLabel "love"@en-GB . |
 
 Note however that, as stated above in section 5.1, these examples serve only to illustrate general features of the SKOS data model, and **do not** necessarily indicate best practice for the provision of labels with different language tags. Application- and language-specific usage conventions with respect to labels and language tags are out of scope for the SKOS Reference.
 
@@ -1320,9 +1320,9 @@ The example below illustrates a resource `<http://example.com/ns/MyConcept>` wit
 lexical form is the UNICODE string "303.4833" and whose datatype is denoted
 by the URI `<http://example.com/ns/MyNotationDatatype>`.
 
-| Example 20 (consistent)                                      |
-| ------------------------------------------------------------ |
-| <MyConcept> skos:notation "303.4833"^^<MyNotationDatatype> . |
+| Example 20 (consistent)                                        |
+| -------------------------------------------------------------- |
+| \<MyConcept> skos:notation "303.4833"^^\<MyNotationDatatype> . |
 
 ### 6.5. Notes
 
@@ -1376,9 +1376,9 @@ There are no constraints on the combined use of `skos:notation` and `skos:prefLa
 given both as the lexical form of a notation and as a the lexical form of a
 preferred label.
 
-| Example 21 (consistent)                                                           |
-| --------------------------------------------------------------------------------- |
-| <Potassium> skos:prefLabel "K"@en ; skos:notation "K"^^<ChemicalSymbolNotation> . |
+| Example 21 (consistent)                                                             |
+| ----------------------------------------------------------------------------------- |
+| \<Potassium> skos:prefLabel "K"@en ; skos:notation "K"^^\<ChemicalSymbolNotation> . |
 
 Typed literals consist of a string of characters and a datatype
 URI. By convention, `skos:notation` is only used
@@ -1449,16 +1449,16 @@ to accommodate all three design patterns.
 The graph below gives an example of the "documentation as an RDF literal"
 pattern.
 
-| Example 22 (consistent)                      |
-| -------------------------------------------- |
-| <MyResource> skos:note "this is a note"@en . |
+| Example 22 (consistent)                       |
+| --------------------------------------------- |
+| \<MyResource> skos:note "this is a note"@en . |
 
 The graph below gives an example of the "documentation as a document
 reference" pattern.
 
-| Example 23 (consistent)           |
-| --------------------------------- |
-| <MyResource> skos:note <MyNote> . |
+| Example 23 (consistent)             |
+| ----------------------------------- |
+| \<MyResource> skos:note \<MyNote> . |
 
 ### 7.5. Notes
 
@@ -1473,9 +1473,9 @@ resource** is consistent with the SKOS data model.
 In the example graph below, `skos:definition` has been
 used to provide a plain text definition for a resource of type `owl:Class` — this is consistent with the SKOS data model.
 
-| Example 24 (consistent)                                                                                                                                                                             |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <Protein> rdf:type owl:Class ; skos:definition """A physical entity consisting of a sequence of amino-acids; a protein monomer; a single polypeptide chain. An example is the EGFR protein."""@en . |
+| Example 24 (consistent)                                                                                                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \<Protein> rdf:type owl:Class ; skos:definition """A physical entity consisting of a sequence of amino-acids; a protein monomer; a single polypeptide chain. An example is the EGFR protein."""@en . |
 
 #### 7.5.2. Range of the SKOS Documentation Properties
 
@@ -1564,42 +1564,42 @@ The graph below asserts a direct hierarchical link between `<A>` and `<B>` (wher
 associative link between `<A>` and `<C>`,
 and is **consistent** with the SKOS data model.
 
-| Example 25 (consistent)                   |
-| ----------------------------------------- |
-| <A> skos:broader <B> ; skos:related <C> . |
+| Example 25 (consistent)                      |
+| -------------------------------------------- |
+| \<A> skos:broader \<B> ; skos:related \<C> . |
 
 The graph below is **not consistent** with the SKOS data
 model, because there is a clash between associative links and hierarchical
 links.
 
-| Example 26 (not consistent)               |
-| ----------------------------------------- |
-| <A> skos:broader <B> ; skos:related <B> . |
+| Example 26 (not consistent)                  |
+| -------------------------------------------- |
+| \<A> skos:broader \<B> ; skos:related \<B> . |
 
 The graph below is **not consistent** with the SKOS data
 model, again because there is a clash between associative links and
 hierarchical links.
 
-| Example 27 (not consistent)                                      |
-| ---------------------------------------------------------------- |
-| <A> skos:broader <B> ; skos:related <C> . <B> skos:broader <C> . |
+| Example 27 (not consistent)                                           |
+| --------------------------------------------------------------------- |
+| \<A> skos:broader \<B> ; skos:related \<C> . \<B> skos:broader \<C> . |
 
 In the example above, the clash is not immediately obvious. The clash
 becomes apparent when inferences are drawn, based on the class and property
 definitions above, giving the following graph.
 
-| Example 28 (not consistent)                         |
-| --------------------------------------------------- |
-| <A> skos:broaderTransitive <C> ; skos:related <C> . |
+| Example 28 (not consistent)                            |
+| ------------------------------------------------------ |
+| \<A> skos:broaderTransitive \<C> ; skos:related \<C> . |
 
 The graph below is **not consistent** with the SKOS data
 model, again because there is a clash between associative links and
 hierarchical links, which can be inferred from the class and property
 definitions given above.
 
-| Example 29 (not consistent)                                        |
-| ------------------------------------------------------------------ |
-| <A> skos:narrower <B> ; skos:related <C> . <B> skos:narrower <C> . |
+| Example 29 (not consistent)                                             |
+| ----------------------------------------------------------------------- |
+| \<A> skos:narrower \<B> ; skos:related \<C> . \<B> skos:narrower \<C> . |
 
 ### 8.6. Notes
 
@@ -1633,9 +1633,9 @@ sub-properties of `skos:semanticRelation`, the graph in example 26 above entails
 `skos:related` is a symmetric property. The example below
 illustrates an entailment which follows from this condition.
 
-| Example 30 (entailment)                                 |
-| ------------------------------------------------------- |
-| <A> skos:related <B> . *entails* <B> skos:related <A> . |
+| Example 30 (entailment)                                     |
+| ----------------------------------------------------------- |
+| \<A> skos:related \<B> . *entails* \<B> skos:related \<A> . |
 
 Note that, although `skos:related` is a symmetric property,
 this condition does **not** place any restrictions on
@@ -1647,7 +1647,7 @@ are **not** symmetric are declared as sub-properties of `skos:related`. The exam
 
 | Example 31 (entailment)                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <cause> rdf:type owl:ObjectProperty ; rdfs:subPropertyOf skos:related . <effect> rdf:type owl:ObjectProperty ; rdfs:subPropertyOf skos:related ; owl:inverseOf <cause> . <A> <cause> <B> . *entails* <A> skos:related <B> . <B> <effect> <A> ; skos:related <A> . |
+| \<cause> rdf:type owl:ObjectProperty ; rdfs:subPropertyOf skos:related . \<effect> rdf:type owl:ObjectProperty ; rdfs:subPropertyOf skos:related ; owl:inverseOf \<cause> . \<A> \<cause> \<B> . *entails* \<A> skos:related \<B> . \<B> \<effect> \<A> ; skos:related \<A> . |
 
 See also the [SKOS-PRIMER]
 for best practice recommendations on extending SKOS.
@@ -1658,9 +1658,9 @@ Note that `skos:related` is **not** a transitive
 property. Therefore, the SKOS data model does **not** support an
 entailment as illustrated in the example below.
 
-| Example 32 (non-entailment)                                                            |
-| -------------------------------------------------------------------------------------- |
-| <A> skos:related <B> . <B> skos:related <C> . *does not entail* <A> skos:related <C> . |
+| Example 32 (non-entailment)                                                                  |
+| -------------------------------------------------------------------------------------------- |
+| \<A> skos:related \<B> . \<B> skos:related \<C> . *does not entail* \<A> skos:related \<C> . |
 
 #### 8.6.5. skos:related and Reflexivity
 
@@ -1671,9 +1671,9 @@ Because `skos:related` is **not** defined as an
 irreflexive property, the graph below is **consistent** with the
 SKOS data model.
 
-| Example 33 (consistent) |
-| ----------------------- |
-| <A> skos:related <A> .  |
+| Example 33 (consistent)  |
+| ------------------------ |
+| \<A> skos:related \<A> . |
 
 However, for many applications that use knowledge organization systems,
 statements of the form X `skos:related` X are a potential problem.
@@ -1688,18 +1688,18 @@ Note that `skos:broader` is **not** a transitive
 property. Similarly, `skos:narrower` is **not** a
 transitive property. Therefore, the SKOS data model does **not** support an entailment as illustrated in the example below.
 
-| Example 34 (non-entailment)                                                            |
-| -------------------------------------------------------------------------------------- |
-| <A> skos:broader <B> . <B> skos:broader <C> . *does not entail* <A> skos:broader <C> . |
+| Example 34 (non-entailment)                                                                  |
+| -------------------------------------------------------------------------------------------- |
+| \<A> skos:broader \<B> . \<B> skos:broader \<C> . *does not entail* \<A> skos:broader \<C> . |
 
 However, `skos:broader` is a sub-property of `skos:broaderTransitive`, which **is** a transitive
 property. Similarly, `skos:narrower` is a sub-property of `skos:narrowerTransitive`, which **is** a transitive
 property. Therefore the SKOS data model **does** support the
 entailments illustrated below.
 
-| Example 35 (entailment)                                                                                                                                    |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <A> skos:broader <B> . <B> skos:broader <C> . *entails* <A> skos:broaderTransitive <B> . <B> skos:broaderTransitive <C> . <A> skos:broaderTransitive <C> . |
+| Example 35 (entailment)                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \<A> skos:broader \<B> . \<B> skos:broader \<C> . *entails* \<A> skos:broaderTransitive \<B> . \<B> skos:broaderTransitive \<C> . \<A> skos:broaderTransitive \<C> . |
 
 Note especially that, by convention, `skos:broader` and `skos:narrower` are **only** used to assert immediate
 (i.e., direct) hierarchical links between two SKOS concepts. By convention, `skos:broaderTransitive` and `skos:narrowerTransitive` are **not** used to make assertions, but are instead used only
@@ -1725,9 +1725,9 @@ state that `skos:broader` is a reflexive
 property, **neither** does it state that `skos:broader` is an irreflexive property. Thus for any graph and
 resource `<A>`, the triple:
 
-| Example 36 (consistent) |
-| ----------------------- |
-| <A> skos:broader <A> .  |
+| Example 36 (consistent)  |
+| ------------------------ |
+| \<A> skos:broader \<A> . |
 
 may or may not be present. This conservative position allows SKOS to be
 used to model both KOS where the interpretation of `skos:broader` is reflexive (e.g., a direct translation of an inferred OWL sub-class
@@ -1751,9 +1751,9 @@ In the graph below, a cycle has been stated in the hierarchical relation.
 Note that this graph is **consistent** with the SKOS data model,
 i.e., there is **no** condition requiring that `skos:broaderTransitive` be irreflexive.
 
-| Example 37 (consistent)                       |
-| --------------------------------------------- |
-| <A> skos:broader <B> . <B> skos:broader <A> . |
+| Example 37 (consistent)                           |
+| ------------------------------------------------- |
+| \<A> skos:broader \<B> . \<B> skos:broader \<A> . |
 
 However, for many applications where knowledge organization systems are
 used, a cycle in the hierarchical relation represents a potential problem.
@@ -1767,16 +1767,16 @@ specification and may vary between applications.
 In the graph below, there are two alternative paths from A to C in the
 hierarchical relation.
 
-| Example 38 (consistent)                             |
-| --------------------------------------------------- |
-| <A> skos:broader <B> , <C> . <B> skos:broader <C> . |
+| Example 38 (consistent)                                  |
+| -------------------------------------------------------- |
+| \<A> skos:broader \<B> , \<C> . \<B> skos:broader \<C> . |
 
 In the graph below, there are two alternative paths from A to D in the
 hierarchical relation.
 
-| Example 39 (consistent)                                                    |
-| -------------------------------------------------------------------------- |
-| <A> skos:broader <B> , <C> . <B> skos:broader <D> . <C> skos:broader <D> . |
+| Example 39 (consistent)                                                           |
+| --------------------------------------------------------------------------------- |
+| \<A> skos:broader \<B> , \<C> . \<B> skos:broader \<D> . \<C> skos:broader \<D> . |
 
 This is a pattern which arises naturally in poly-hierarchical knowledge
 organization systems.
@@ -1846,17 +1846,17 @@ some concepts can be placed in a meaningful order.
 
 The graph below illustrates a SKOS collection with 3 members.
 
-| Example 40 (consistent)                                                 |
-| ----------------------------------------------------------------------- |
-| <MyCollection> rdf:type skos:Collection ; skos:member <X> , <Y> , <Z> . |
+| Example 40 (consistent)                                                     |
+| --------------------------------------------------------------------------- |
+| \<MyCollection> rdf:type skos:Collection ; skos:member \<X> , \<Y> , \<Z> . |
 
 The graph below illustrates an ordered SKOS collection with 3 members.
 Note the use of the Turtle syntax `(...)`, representing an RDF
 Collection (list).
 
-| Example 41 (consistent)                                                                   |
-| ----------------------------------------------------------------------------------------- |
-| <MyOrderedCollection> rdf:type skos:OrderedCollection ; skos:memberList ( <X> <Y> <Z> ) . |
+| Example 41 (consistent)                                                                       |
+| --------------------------------------------------------------------------------------------- |
+| \<MyOrderedCollection> rdf:type skos:OrderedCollection ; skos:memberList ( \<X> \<Y> \<Z> ) . |
 
 ### 9.6. Notes
 
@@ -1866,9 +1866,9 @@ Statement S36 states the logical relationship between the `skos:memberList` and 
 relationship means that a collection can be inferred from an ordered
 collection. This is illustrated in the example below.
 
-| Example 42 (entailment)                                                                                                                                                            |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <MyOrderedCollection> rdf:type skos:OrderedCollection ; skos:memberList ( <X> <Y> <Z> ) . *entails* <MyOrderedCollection> rdf:type skos:Collection ; skos:member <X> , <Y> , <Z> . |
+| Example 42 (entailment)                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| \<MyOrderedCollection> rdf:type skos:OrderedCollection ; skos:memberList ( \<X> \<Y> \<Z> ) . *entails* \<MyOrderedCollection> rdf:type skos:Collection ; skos:member \<X> , \<Y> , \<Z> . |
 
 Note that SKOS does not provide any way to explicitly state that a
 collection is **not** ordered.
@@ -1885,7 +1885,7 @@ list with two first elements and a forked tail).
 
 | Example 43 (entailment)                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <OrderedCollectionResource> skos:memberList ( <A> <B> ) , ( <X> <Y> ) . *entails* <OrderedCollectionResource> skos:memberList [ rdf:first <A> , <X> ; rdf:rest [ rdf:first <B> ; rdf:rest rdf:nil ] , [ rdf:first <Y> ; rdf:rest rdf:nil ] ] . |
+| \<OrderedCollectionResource> skos:memberList ( \<A> \<B> ) , ( \<X> \<Y> ) . *entails* \<OrderedCollectionResource> skos:memberList [ rdf:first \<A> , \<X> ; rdf:rest [ rdf:first \<B> ; rdf:rest rdf:nil ] , [ rdf:first \<Y> ; rdf:rest rdf:nil ] ] . |
 
 However, as stated in [RDF-SEMANTICS] section 3.3.3, semantic
 extensions to RDF may place extra syntactic well-formedness
@@ -1897,9 +1897,9 @@ in order to rule out such graphs.
 
 In the example below, a collection is nested within another collection.
 
-| Example 44 (consistent)                                                                                                                                                |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <MyCollection> rdf:type skos:Collection ; skos:member <A> , <B> , <MyNestedCollection> . <MyNestedCollection> rdf:type skos:Collection ; skos:member <X> , <Y> , <Z> . |
+| Example 44 (consistent)                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| \<MyCollection> rdf:type skos:Collection ; skos:member \<A> , \<B> , \<MyNestedCollection> . \<MyNestedCollection> rdf:type skos:Collection ; skos:member \<X> , \<Y> , \<Z> . |
 
 This example is **consistent** with the SKOS data
 model, because the range of `skos:member` is the
@@ -1914,29 +1914,29 @@ graph will **not** be consistent with the SKOS data model.
 
 This is illustrated in the example below, which is **not** consistent with the SKOS data model.
 
-| Example 45 (not consistent)                            |
-| ------------------------------------------------------ |
-| <A> skos:narrower <B> . <B> rdf:type skos:Collection . |
+| Example 45 (not consistent)                               |
+| --------------------------------------------------------- |
+| \<A> skos:narrower \<B> . \<B> rdf:type skos:Collection . |
 
 Similarly, the graph below is **not** consistent with the
 SKOS data model.
 
-| Example 46 (not consistent)                           |
-| ----------------------------------------------------- |
-| <A> skos:broader <B> . <B> rdf:type skos:Collection . |
+| Example 46 (not consistent)                              |
+| -------------------------------------------------------- |
+| \<A> skos:broader \<B> . \<B> rdf:type skos:Collection . |
 
 Similarly, the graph below is **not** consistent with the
 SKOS data model.
 
-| Example 47 (not consistent)                           |
-| ----------------------------------------------------- |
-| <A> skos:related <B> . <B> rdf:type skos:Collection . |
+| Example 47 (not consistent)                              |
+| -------------------------------------------------------- |
+| \<A> skos:related \<B> . \<B> rdf:type skos:Collection . |
 
 However, the graph below is consistent with the SKOS data model.
 
-| Example 48 (consistent)                                                                                                      |
-| ---------------------------------------------------------------------------------------------------------------------------- |
-| <A> skos:narrower <B> , <C> , <D> . <ResourceCollection> rdfs:label "Resource Collection"@en ; skos:member <B> , <C> , <D> . |
+| Example 48 (consistent)                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------ |
+| \<A> skos:narrower \<B> , \<C> , \<D> . \<ResourceCollection> rdfs:label "Resource Collection"@en ; skos:member \<B> , \<C> , \<D> . |
 
 This means that, for thesauri and other knowledge organization systems
 where node labels are used within the systematic display for that
@@ -2008,38 +2008,38 @@ Note that because `skos:exactMatch` is a symmetric property, and `skos:broadMatc
 
 The graph below asserts an exact equivalence mapping link between `<A>` and `<B>`.
 
-| Example 49 (consistent)   |
-| ------------------------- |
-| <A> skos:exactMatch <B> . |
+| Example 49 (consistent)     |
+| --------------------------- |
+| \<A> skos:exactMatch \<B> . |
 
 The graph below asserts a close equivalence mapping link between `<A>` and `<B>`.
 
-| Example 50 (consistent)   |
-| ------------------------- |
-| <A> skos:closeMatch <B> . |
+| Example 50 (consistent)     |
+| --------------------------- |
+| \<A> skos:closeMatch \<B> . |
 
 The graph below asserts a hierarchical mapping link between `<A>` and `<B>` (where `<B>` is broader than `<A>`), and an
 associative mapping link between `<A>` and `<C>`.
 
-| Example 51 (consistent)                           |
-| ------------------------------------------------- |
-| <A> skos:broadMatch <B> ; skos:relatedMatch <C> . |
+| Example 51 (consistent)                              |
+| ---------------------------------------------------- |
+| \<A> skos:broadMatch \<B> ; skos:relatedMatch \<C> . |
 
 The graph below is **not consistent** with the SKOS data
 model, because there is a clash between exact and hierarchical mapping
 links.
 
-| Example 52 (not consistent)                     |
-| ----------------------------------------------- |
-| <A> skos:exactMatch <B> ; skos:broadMatch <B> . |
+| Example 52 (not consistent)                        |
+| -------------------------------------------------- |
+| \<A> skos:exactMatch \<B> ; skos:broadMatch \<B> . |
 
 The graph below is **not consistent** with the SKOS data
 model, because there is a clash between exact and associative mapping
 links.
 
-| Example 53 (not consistent)                       |
-| ------------------------------------------------- |
-| <A> skos:exactMatch <B> ; skos:relatedMatch <B> . |
+| Example 53 (not consistent)                          |
+| ---------------------------------------------------- |
+| \<A> skos:exactMatch \<B> ; skos:relatedMatch \<B> . |
 
 ### 10.6. Notes
 
@@ -2110,19 +2110,19 @@ sub-property tree, and from the domain and range of `skos:semanticRelation`.
 
 | Example 54 (entailment)                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <A> skos:broadMatch <B> . *entails* <A> skos:mappingRelation <B> . <A> skos:broader <B> . <A> skos:broaderTransitive <B> . <A> skos:semanticRelation <B> . <A> rdf:type skos:Concept . <B> rdf:type skos:Concept . |
+| \<A> skos:broadMatch \<B> . *entails* \<A> skos:mappingRelation \<B> . \<A> skos:broader \<B> . \<A> skos:broaderTransitive \<B> . \<A> skos:semanticRelation \<B> . \<A> rdf:type skos:Concept . \<B> rdf:type skos:Concept . |
 
 | Example 55 (entailment)                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <A> skos:narrowMatch <B> . *entails* <A> skos:mappingRelation <B> . <A> skos:narrower <B> . <A> skos:narrowerTransitive <B> . <A> skos:semanticRelation <B> . <A> rdf:type skos:Concept . <B> rdf:type skos:Concept . |
+| \<A> skos:narrowMatch \<B> . *entails* \<A> skos:mappingRelation \<B> . \<A> skos:narrower \<B> . \<A> skos:narrowerTransitive \<B> . \<A> skos:semanticRelation \<B> . \<A> rdf:type skos:Concept . \<B> rdf:type skos:Concept . |
 
-| Example 56 (entailment)                                                                                                                                                             |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <A> skos:relatedMatch <B> . *entails* <A> skos:mappingRelation <B> . <A> skos:related <B> . <A> skos:semanticRelation <B> . <A> rdf:type skos:Concept . <B> rdf:type skos:Concept . |
+| Example 56 (entailment)                                                                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \<A> skos:relatedMatch \<B> . *entails* \<A> skos:mappingRelation \<B> . \<A> skos:related \<B> . \<A> skos:semanticRelation \<B> . \<A> rdf:type skos:Concept . \<B> rdf:type skos:Concept . |
 
-| Example 57 (entailment)                                                                                                                                                              |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <A> skos:exactMatch <B> . *entails* <A> skos:closeMatch <B> . <A> skos:mappingRelation <B> . <A> skos:semanticRelation <B> . <A> rdf:type skos:Concept . <B> rdf:type skos:Concept . |
+| Example 57 (entailment)                                                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \<A> skos:exactMatch \<B> . *entails* \<A> skos:closeMatch \<B> . \<A> skos:mappingRelation \<B> . \<A> skos:semanticRelation \<B> . \<A> rdf:type skos:Concept . \<B> rdf:type skos:Concept . |
 
 Note also that, because different people might re-organize concepts into
 concept schemes in different ways, a graph might assert **mapping** links between concepts in the **same** concept scheme, and there are **no** formal integrity conditions
@@ -2131,9 +2131,9 @@ graph below is **consistent** with the SKOS data model. However,
 in practice it is expected that such a graph would only ever arise from the
 merge of two or more graphs from different sources.
 
-| Example 58 (consistent)                                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| <A> skos:broadMatch <B> ; skos:relatedMatch <C> . <A> skos:inScheme <MyScheme> . <B> skos:inScheme <MyScheme> . <C> skos:inScheme <MyScheme> . |
+| Example 58 (consistent)                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \<A> skos:broadMatch \<B> ; skos:relatedMatch \<C> . \<A> skos:inScheme \<MyScheme> . \<B> skos:inScheme \<MyScheme> . \<C> skos:inScheme \<MyScheme> . |
 
 #### 10.6.2. Clashes Between Hierarchical and Associative Links
 
@@ -2142,40 +2142,40 @@ mapping links, which are **not consistent** with the SKOS data
 model (because of the sub-property relationships illustrated above, and
 because of the data model for SKOS semantic relation properties defined in Section 8).
 
-| Example 59 (not consistent)                       |
-| ------------------------------------------------- |
-| <A> skos:broadMatch <B> ; skos:relatedMatch <B> . |
+| Example 59 (not consistent)                          |
+| ---------------------------------------------------- |
+| \<A> skos:broadMatch \<B> ; skos:relatedMatch \<B> . |
 
-| Example 60 (not consistent)                        |
-| -------------------------------------------------- |
-| <A> skos:narrowMatch <B> ; skos:relatedMatch <B> . |
+| Example 60 (not consistent)                           |
+| ----------------------------------------------------- |
+| \<A> skos:narrowMatch \<B> ; skos:relatedMatch \<B> . |
 
-| Example 61 (not consistent)                                                     |
-| ------------------------------------------------------------------------------- |
-| <A> skos:broadMatch <B> . <B> skos:broadMatch <C> . <A> skos:relatedMatch <C> . |
+| Example 61 (not consistent)                                                           |
+| ------------------------------------------------------------------------------------- |
+| \<A> skos:broadMatch \<B> . \<B> skos:broadMatch \<C> . \<A> skos:relatedMatch \<C> . |
 
 #### 10.6.3. Mapping Properties and Transitivity
 
 The only SKOS mapping property which is declared as transitive is `skos:exactMatch`. An example entailment is illustrated below:
 
-| Example 62 (entailment)                                                                 |
-| --------------------------------------------------------------------------------------- |
-| <A> skos:exactMatch <B> . <B> skos:exactMatch <C> . *entails* <A> skos:exactMatch <C> . |
+| Example 62 (entailment)                                                                       |
+| --------------------------------------------------------------------------------------------- |
+| \<A> skos:exactMatch \<B> . \<B> skos:exactMatch \<C> . *entails* \<A> skos:exactMatch \<C> . |
 
 All other SKOS mapping properties are not transitive. Therefore,
 entailments as illustrated in examples below are **not** supported by the SKOS data model.
 
-| Example 63 (non-entailment)                                                                     |
-| ----------------------------------------------------------------------------------------------- |
-| <A> skos:broadMatch <B> . <B> skos:broadMatch <C> . *does not entail* <A> skos:broadMatch <C> . |
-
-| Example 64 (non-entailment)                                                                           |
+| Example 63 (non-entailment)                                                                           |
 | ----------------------------------------------------------------------------------------------------- |
-| <A> skos:relatedMatch <B> . <B> skos:relatedMatch <C> . *does not entail* <A> skos:relatedMatch <C> . |
+| \<A> skos:broadMatch \<B> . \<B> skos:broadMatch \<C> . *does not entail* \<A> skos:broadMatch \<C> . |
 
-| Example 65 (non-entailment)                                                                     |
-| ----------------------------------------------------------------------------------------------- |
-| <A> skos:closeMatch <B> . <B> skos:closeMatch <C> . *does not entail* <A> skos:closeMatch <C> . |
+| Example 64 (non-entailment)                                                                                 |
+| ----------------------------------------------------------------------------------------------------------- |
+| \<A> skos:relatedMatch \<B> . \<B> skos:relatedMatch \<C> . *does not entail* \<A> skos:relatedMatch \<C> . |
+
+| Example 65 (non-entailment)                                                                           |
+| ----------------------------------------------------------------------------------------------------- |
+| \<A> skos:closeMatch \<B> . \<B> skos:closeMatch \<C> . *does not entail* \<A> skos:closeMatch \<C> . |
 
 #### 10.6.4. Mapping Properties and Reflexivity
 
@@ -2184,9 +2184,9 @@ reflexive, **neither** are they irreflexive.
 
 Because `skos:exactMatch`, `skos:broadMatch` and `skos:relatedMatch` are **not** **irreflexive**, the graph below is **consistent** with the SKOS data model.
 
-| Example 66 (consistent)                                                         |
-| ------------------------------------------------------------------------------- |
-| <A> skos:exactMatch <A> . <B> skos:broadMatch <B> . <C> skos:relatedMatch <C> . |
+| Example 66 (consistent)                                                               |
+| ------------------------------------------------------------------------------------- |
+| \<A> skos:exactMatch \<A> . \<B> skos:broadMatch \<B> . \<C> skos:relatedMatch \<C> . |
 
 However, see also Section 8 on the
 reflexivity of SKOS semantic relation properties.
@@ -2199,25 +2199,25 @@ alternative paths in a graph of hierarchical mapping links.
 In the graph below there are two cycles involving `skos:broadMatch`. This graph is **consistent** with
 the SKOS data model.
 
-| Example 67 (consistent)                                                                                                           |
-| --------------------------------------------------------------------------------------------------------------------------------- |
-| <A> skos:broadMatch <B> . <B> skos:broadMatch <A> . <X> skos:broadMatch <Y> . <Y> skos:broadMatch <Z> . <Z> skos:broadMatch <X> . |
+| Example 67 (consistent)                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------- |
+| \<A> skos:broadMatch \<B> . \<B> skos:broadMatch \<A> . \<X> skos:broadMatch \<Y> . \<Y> skos:broadMatch \<Z> . \<Z> skos:broadMatch \<X> . |
 
 In the graph below there are two alternative paths involving `skos:broadMatch`. This graph is **consistent** with
 the SKOS data model.
 
-| Example 68 (consistent)                                                       |
-| ----------------------------------------------------------------------------- |
-| <A> skos:broadMatch <B> . <B> skos:broadMatch <C> . <A> skos:broadMatch <C> . |
+| Example 68 (consistent)                                                             |
+| ----------------------------------------------------------------------------------- |
+| \<A> skos:broadMatch \<B> . \<B> skos:broadMatch \<C> . \<A> skos:broadMatch \<C> . |
 
 See however Section 8 on cycles and
 alternative paths involving `skos:broader`.
 
 #### 10.6.6. Cycles Involving skos:exactMatch and skos:closeMatch
 
-| Example 69 (entailment)                                                               |
-| ------------------------------------------------------------------------------------- |
-| <A> skos:exactMatch <B> *entails* <A> skos:exactMatch <A> . <A> skos:closeMatch <A> . |
+| Example 69 (entailment)                                                                     |
+| ------------------------------------------------------------------------------------------- |
+| \<A> skos:exactMatch \<B> *entails* \<A> skos:exactMatch \<A> . \<A> skos:closeMatch \<A> . |
 
 Due to the entailment above (which arises through a combination
 of S42, S44 and S45), applications must be able to cope with
@@ -2228,21 +2228,21 @@ cycles in `skos:exactMatch` and `skos:closeMatch`.
 There are no sub-property chain axioms in the SKOS data model involving the `skos:exactMatch` or `skos:closeMatch` properties.
 Hence the entailments illustrated below are **not** supported.
 
-| Example 70 (non-entailment)                                                                     |
-| ----------------------------------------------------------------------------------------------- |
-| <A> skos:exactMatch <B> . <B> skos:broadMatch <C> . *does not entail* <A> skos:broadMatch <C> . |
+| Example 70 (non-entailment)                                                                           |
+| ----------------------------------------------------------------------------------------------------- |
+| \<A> skos:exactMatch \<B> . \<B> skos:broadMatch \<C> . *does not entail* \<A> skos:broadMatch \<C> . |
 
-| Example 71 (non-entailment)                                                                         |
-| --------------------------------------------------------------------------------------------------- |
-| <A> skos:exactMatch <B> . <B> skos:relatedMatch <C> . *does not entail* <A> skos:relatedMatch <C> . |
+| Example 71 (non-entailment)                                                                               |
+| --------------------------------------------------------------------------------------------------------- |
+| \<A> skos:exactMatch \<B> . \<B> skos:relatedMatch \<C> . *does not entail* \<A> skos:relatedMatch \<C> . |
 
-| Example 72 (non-entailment)                                                                     |
-| ----------------------------------------------------------------------------------------------- |
-| <A> skos:closeMatch <B> . <B> skos:broadMatch <C> . *does not entail* <A> skos:broadMatch <C> . |
+| Example 72 (non-entailment)                                                                           |
+| ----------------------------------------------------------------------------------------------------- |
+| \<A> skos:closeMatch \<B> . \<B> skos:broadMatch \<C> . *does not entail* \<A> skos:broadMatch \<C> . |
 
-| Example 73 (non-entailment)                                                                         |
-| --------------------------------------------------------------------------------------------------- |
-| <A> skos:closeMatch <B> . <B> skos:relatedMatch <C> . *does not entail* <A> skos:relatedMatch <C> . |
+| Example 73 (non-entailment)                                                                               |
+| --------------------------------------------------------------------------------------------------------- |
+| \<A> skos:closeMatch \<B> . \<B> skos:relatedMatch \<C> . *does not entail* \<A> skos:relatedMatch \<C> . |
 
 #### 10.6.8. skos:closeMatch, skos:exactMatch, owl:sameAs, owl:equivalentClass, owl:equivalentProperty
 
@@ -2270,7 +2270,7 @@ follow from using `owl:sameAs` in this way.
 
 | Example 74 (entailment)                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <A> rdf:type skos:Concept ; skos:prefLabel "love"@en ; skos:inScheme <MyScheme> . <B> rdf:type skos:Concept ; skos:prefLabel "adoration"@en ; skos:inScheme <AnotherScheme> . <A> owl:sameAs <B> . *entails* <A> skos:prefLabel "love"@en ; skos:prefLabel "adoration"@en ; skos:inScheme <MyScheme> ; skos:inScheme <AnotherScheme> . <B> skos:prefLabel "love"@en ; skos:prefLabel "adoration"@en ; skos:inScheme <MyScheme> ; skos:inScheme <AnotherScheme> . |
+| \<A> rdf:type skos:Concept ; skos:prefLabel "love"@en ; skos:inScheme \<MyScheme> . \<B> rdf:type skos:Concept ; skos:prefLabel "adoration"@en ; skos:inScheme \<AnotherScheme> . \<A> owl:sameAs \<B> . *entails* \<A> skos:prefLabel "love"@en ; skos:prefLabel "adoration"@en ; skos:inScheme \<MyScheme> ; skos:inScheme \<AnotherScheme> . \<B> skos:prefLabel "love"@en ; skos:prefLabel "adoration"@en ; skos:inScheme \<MyScheme> ; skos:inScheme \<AnotherScheme> . |
 
 In this example, using `owl:sameAs` to link two SKOS concepts
 in different concept schemes does actually lead to an inconsistency with the
@@ -2739,29 +2739,29 @@ The example below describes a `skosxl:Label` named with the
 URI `<http://example.com/ns/A>`, with the literal form
 "love" in English.
 
-| Example 75 (consistent)                                    |
-| ---------------------------------------------------------- |
-| <A> rdf:type skosxl:Label ; skosxl:literalForm "love"@en . |
+| Example 75 (consistent)                                     |
+| ----------------------------------------------------------- |
+| \<A> rdf:type skosxl:Label ; skosxl:literalForm "love"@en . |
 
 The four examples below are each **not consistent** with the
 XL data model, because an `skosxl:Label` is described with two
 different literal forms.
 
-| Example 76 (not consistent)                                                              |
-| ---------------------------------------------------------------------------------------- |
-| <B> rdf:type skosxl:Label ; skosxl:literalForm "love" ; skosxl:literalForm "adoration" . |
-
-| Example 77 (not consistent)                                                               |
+| Example 76 (not consistent)                                                               |
 | ----------------------------------------------------------------------------------------- |
-| <B> rdf:type skosxl:Label ; skosxl:literalForm "love"@en ; skosxl:literalForm "love"@fr . |
+| \<B> rdf:type skosxl:Label ; skosxl:literalForm "love" ; skosxl:literalForm "adoration" . |
 
-| Example 78 (not consistent)                                                                     |
-| ----------------------------------------------------------------------------------------------- |
-| <B> rdf:type skosxl:Label ; skosxl:literalForm "love"@en-GB ; skosxl:literalForm "love"@en-US . |
+| Example 77 (not consistent)                                                                |
+| ------------------------------------------------------------------------------------------ |
+| \<B> rdf:type skosxl:Label ; skosxl:literalForm "love"@en ; skosxl:literalForm "love"@fr . |
 
-| Example 79 (not consistent)                                                                     |
-| ----------------------------------------------------------------------------------------------- |
-| <B> rdf:type skosxl:Label ; skosxl:literalForm "東"@ja-Hani ; skosxl:literalForm "ひがし"@ja-Hira . |
+| Example 78 (not consistent)                                                                      |
+| ------------------------------------------------------------------------------------------------ |
+| \<B> rdf:type skosxl:Label ; skosxl:literalForm "love"@en-GB ; skosxl:literalForm "love"@en-US . |
+
+| Example 79 (not consistent)                                                                      |
+| ------------------------------------------------------------------------------------------------ |
+| \<B> rdf:type skosxl:Label ; skosxl:literalForm "東"@ja-Hani ; skosxl:literalForm "ひがし"@ja-Hira . |
 
 #### B.2.4. Notes
 
@@ -2777,9 +2777,9 @@ there is **not** a one-to-one mapping from instances of `skosxl:Label` to the se
 many-to-one). This means that two instances of `skosxl:Label` which have the same literal form are **not necessarily** the
 same individual. So, for example, the entailment illustrated below is **not** supported by the XL data model.
 
-| Example 80 (non-entailment)                                                                                  |
-| ------------------------------------------------------------------------------------------------------------ |
-| <A> skosxl:literalForm "love"@en . <B> skosxl:literalForm "love"@en . *does not entail* <A> owl:sameAs <B> . |
+| Example 80 (non-entailment)                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------- |
+| \<A> skosxl:literalForm "love"@en . \<B> skosxl:literalForm "love"@en . *does not entail* \<A> owl:sameAs \<B> . |
 
 Second, the function is **not** surjective. In other words,
 for a given plain literal `l`, there might not be any instances of `skosxl:Label` with literal form `l`.
@@ -2789,9 +2789,9 @@ for a given plain literal `l`, there might not be any instances of `skosxl:Label
 The membership of an instance of `skosxl:Label` within a SKOS
 concept scheme can be asserted using the `skos:inScheme` property.
 
-| Example 81 (consistent)                                                               |
-| ------------------------------------------------------------------------------------- |
-| <A> rdf:type skosxl:Label ; skosxl:literalForm "love"@en ; skos:inScheme <MyScheme> . |
+| Example 81 (consistent)                                                                 |
+| --------------------------------------------------------------------------------------- |
+| \<A> rdf:type skosxl:Label ; skosxl:literalForm "love"@en ; skos:inScheme \<MyScheme> . |
 
 ### B.3. Preferred, Alternate and Hidden skosxl:Labels
 
@@ -2821,7 +2821,7 @@ and is consistent with the SKOS+XL data model.
 
 | Example 82 (consistent)                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <Love> skosxl:prefLabel <A> ; skosxl:altLabel <B> ; skosxl:hiddenLabel <C> . <A> rdf:type skosxl:Label ; skosxl:literalForm "love"@en . <B> rdf:type skosxl:Label ; skosxl:literalForm "adoration"@en . <C> rdf:type skosxl:Label ; skosxl:literalForm "luv"@en . |
+| \<Love> skosxl:prefLabel \<A> ; skosxl:altLabel \<B> ; skosxl:hiddenLabel \<C> . \<A> rdf:type skosxl:Label ; skosxl:literalForm "love"@en . \<B> rdf:type skosxl:Label ; skosxl:literalForm "adoration"@en . \<C> rdf:type skosxl:Label ; skosxl:literalForm "luv"@en . |
 
 #### B.3.4. Notes
 
@@ -2833,7 +2833,7 @@ example below.
 
 | Example 83 (entailment)                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <Love> skosxl:prefLabel <A> ; skosxl:altLabel <B> ; skosxl:hiddenLabel <C> . <A> rdf:type skosxl:Label ; skosxl:literalForm "love"@en . <B> rdf:type skosxl:Label ; skosxl:literalForm "adoration"@en . <C> rdf:type skosxl:Label ; skosxl:literalForm "luv"@en . *entails* <Love> skos:prefLabel "love"@en ; skos:altLabel "adoration"@en ; skos:hiddenLabel "luv"@en . |
+| \<Love> skosxl:prefLabel \<A> ; skosxl:altLabel \<B> ; skosxl:hiddenLabel \<C> . \<A> rdf:type skosxl:Label ; skosxl:literalForm "love"@en . \<B> rdf:type skosxl:Label ; skosxl:literalForm "adoration"@en . \<C> rdf:type skosxl:Label ; skosxl:literalForm "luv"@en . *entails* \<Love> skos:prefLabel "love"@en ; skos:altLabel "adoration"@en ; skos:hiddenLabel "luv"@en . |
 
 ##### B.3.4.2. SKOS+XL Labeling Integrity
 
@@ -2843,21 +2843,21 @@ no more than one value of `skos:prefLabel` per language. Because
 of the sub-property chain axioms defined above, the following four examples,
 whilst consistent w.r.t. the XL data model alone, are **not** consistent with the SKOS+XL data model.
 
-| Example 84 (not consistent)                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| # Two different preferred labels in the same language <Love> skosxl:prefLabel <A> ; skosxl:prefLabel <B> . <A> skosxl:literalForm "love"@en . <B> skosxl:literalForm "adoration"@en . |
+| Example 84 (not consistent)                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| # Two different preferred labels in the same language \<Love> skosxl:prefLabel \<A> ; skosxl:prefLabel \<B> . \<A> skosxl:literalForm "love"@en . \<B> skosxl:literalForm "adoration"@en . |
 
-| Example 85 (not consistent)                                                                                                                                                |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| # Clash between preferred and alternative labels <Love> skosxl:prefLabel <A> ; skosxl:altLabel <B> . <A> skosxl:literalForm "love"@en . <B> skosxl:literalForm "love"@en . |
+| Example 85 (not consistent)                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| # Clash between preferred and alternative labels \<Love> skosxl:prefLabel \<A> ; skosxl:altLabel \<B> . \<A> skosxl:literalForm "love"@en . \<B> skosxl:literalForm "love"@en . |
 
-| Example 86 (not consistent)                                                                                                                                               |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| # Clash between alternative and hidden labels <Love> skosxl:altLabel <A> ; skosxl:hiddenLabel <B> . <A> skosxl:literalForm "love"@en . <B> skosxl:literalForm "love"@en . |
+| Example 86 (not consistent)                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| # Clash between alternative and hidden labels \<Love> skosxl:altLabel \<A> ; skosxl:hiddenLabel \<B> . \<A> skosxl:literalForm "love"@en . \<B> skosxl:literalForm "love"@en . |
 
-| Example 87 (not consistent)                                                                                                                                              |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| # Clash between preferred and hidden labels <Love> skosxl:prefLabel <A> ; skosxl:hiddenLabel <B> . <A> skosxl:literalForm "love"@en . <B> skosxl:literalForm "love"@en . |
+| Example 87 (not consistent)                                                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| # Clash between preferred and hidden labels \<Love> skosxl:prefLabel \<A> ; skosxl:hiddenLabel \<B> . \<A> skosxl:literalForm "love"@en . \<B> skosxl:literalForm "love"@en . |
 
 ### B.4. Links Between skosxl:Labels
 
@@ -2882,9 +2882,9 @@ specific labeling scenarios.
 
 The example below illustrates a link between two instances of the class `skosxl:Label`.
 
-| Example 88 (consistent)                                                                                                                             |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <A> rdf:type skosxl:Label ; skosxl:literalForm "love" . <B> rdf:type skosxl:Label ; skosxl:literalForm "adoration" . <A> skosxl:labelRelation <B> . |
+| Example 88 (consistent)                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \<A> rdf:type skosxl:Label ; skosxl:literalForm "love" . \<B> rdf:type skosxl:Label ; skosxl:literalForm "adoration" . \<A> skosxl:labelRelation \<B> . |
 
 #### B.4.4. Notes
 
@@ -2900,7 +2900,7 @@ Organization".
 
 | Example 89 (consistent)                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| # First define an extension to skosxl:labelRelation ex:acronym rdfs:subPropertyOf skosxl:labelRelation . # Now use it <A> rdf:type skosxl:Label ; skosxl:literalForm "FAO"@en . <B> rdf:type skosxl:Label ; skosxl:literalForm "Food and Agriculture Organization"@en . <B> ex:acronym <A> . |
+| # First define an extension to skosxl:labelRelation ex:acronym rdfs:subPropertyOf skosxl:labelRelation . # Now use it \<A> rdf:type skosxl:Label ; skosxl:literalForm "FAO"@en . \<B> rdf:type skosxl:Label ; skosxl:literalForm "Food and Agriculture Organization"@en . \<B> ex:acronym \<A> . |
 
 Note that a sub-property of a symmetric property is not necessarily
 symmetric.
@@ -3065,9 +3065,9 @@ In the case of `skos:broader` and `skos:narrower`, the semantics of the vocabula
 have been changed — these properties are no longer declared to be
 transitive. Thus the follow entailment does not hold.
 
-| Example 90 (non-entailment)                                                            |
-| -------------------------------------------------------------------------------------- |
-| <A> skos:broader <B> . <B> skos:broader <C> . *does not entail* <A> skos:broader <C> . |
+| Example 90 (non-entailment)                                                                  |
+| -------------------------------------------------------------------------------------------- |
+| \<A> skos:broader \<B> . \<B> skos:broader \<C> . *does not entail* \<A> skos:broader \<C> . |
 
 A transitive super property of `skos:broader` — `skos:broaderTransitive` — is provided which allows for
 query across the transitive closure of `skos:broader` relations. A similar property

@@ -4,7 +4,7 @@ source: https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html
 family: ml
 version: "1.1"
 spec_date: 2026-01-29
-fetched: 2026-11-24
+fetched: 2026-12-07
 ---
 
 # Croissant Format Specification
@@ -475,7 +475,7 @@ For live datasets, the Croissant boolean property `isLiveDataset` should be set 
 
 ##### Example 1: Daily refreshes
 
-A financial dataset corresponding to stock prices is now being used for machine learning. To make analysis more modular, the dataset has been historically organized by year. The dataset was initiated in 2000 and has been constantly updated till today. Each year has a CSV file of the format "stock_data_<YEAR>.csv", where <YEAR> is the year of the data. The data for the most recent year is updated daily to account for new data. This directory of these files looks something like this:
+A financial dataset corresponding to stock prices is now being used for machine learning. To make analysis more modular, the dataset has been historically organized by year. The dataset was initiated in 2000 and has been constantly updated till today. Each year has a CSV file of the format "stock_data_\<YEAR>.csv", where \<YEAR> is the year of the data. The data for the most recent year is updated daily to account for new data. This directory of these files looks something like this:
 
 ```
 stock_data_2000.csv
@@ -491,7 +491,7 @@ Because the dataset is updated continuously, the dataset should set the isLiveDa
 
 ##### Example 2: Daily snapshots
 
-The same data from Example 1 is exported at a finer granularity to match the daily refresh of the dataset. Accordingly, the data is "snapshotted" into files of the form "stock_data_<MONTH>_<DAY>_<YEAR>.csv" to reflect the month, day, and year of the data in the file. Each file is only written once—when all data from that date is finalized at the end of day.
+The same data from Example 1 is exported at a finer granularity to match the daily refresh of the dataset. Accordingly, the data is "snapshotted" into files of the form "stock_data_\<MONTH>_\<DAY>_\<YEAR>.csv" to reflect the month, day, and year of the data in the file. Each file is only written once—when all data from that date is finalized at the end of day.
 
 ```
 stock_data_1_1_2000.csv
@@ -1853,9 +1853,8 @@ Here is an example that shows how to use the DUO term [DUO_0000042](http://purl.
 ```
 {
   "@context": {
-    "@vocab": "https://schema.org/",
-    "cr": "http://mlcommons.org/croissant/",
-    "duo": "http://purl.obolibrary.org/obo/DUO_"
+    "@vocab": "http://schema.org/",
+    "cr": "http://mlcommons.org/croissant/"
   },
   "@type": "Dataset",
   "name": "Global Health Imagery Dataset",
@@ -1864,9 +1863,9 @@ Here is an example that shows how to use the DUO term [DUO_0000042](http://purl.
   "usageInfo": [
     {
       "@type": "DefinedTerm",
+      "@id": "http://purl.obolibrary.org/obo/DUO_0000042",
       "name": "General Research Use",
-      "termCode": "DUO_0000042",
-      "url": "duo:0000042"
+      "termCode": "DUO_0000042"
     }
   ]
 }
@@ -1876,41 +1875,48 @@ Here is an example that shows how to use the DUO term [DUO_0000042](http://purl.
 
 To represent more complex restrictions, such as hierarchical permissions and modifiers, Croissant recommends using [ODRL](https://www.w3.org/TR/odrl-model/), a W3C standard that provides a rich framework for representing permissions and restrictions
 
-To use ODRL in Croissant, `sc:usageInfo` is used as a container for an `odrl:Offer`, which represents a set of permissions. `odrl:action` represents the permission, and `odrl:constraint` represents modifiers.
+To use ODRL in Croissant, `sc:usageInfo` is used as a container for an `odrl:Offer`, which represents a set of permissions. Usage permissions are expressed with `odrl:permission` and usage limitations with `odrl:prohibition`. `odrl:target` at the top of the offer identifies the dataset (here by a placeholder DOI) and applies to every rule in the offer; it can also point to a part of the dataset for finer control. `odrl:conflict` states which rule wins when a permission and a prohibition overlap: here `odrl:use` is the most generic action and commercial use is prohibited, so `odrl:prohibit` gives the prohibition precedence. Terms beyond the ODRL Core Vocabulary can be declared in an ODRL profile (`odrl:profile`), so that policies using the same vocabulary stay interoperable and reusable; see the upcoming Croissant RAI guidelines for more detail.
 
-The following example shows how to combine DUO and ODRL to represent a data use policy that allows General Research Use ([DUO_0000042](http://purl.obolibrary.org/obo/DUO_0000042)), but only for non-commercial purposes ([DUO_0000018](http://purl.obolibrary.org/obo/DUO_0000018)):
+The following example shows how to combine DUO and ODRL to represent a data use policy that allows General Research Use ([DUO_0000042](http://purl.obolibrary.org/obo/DUO_0000042)), but only for non-commercial purposes ([DUO_0000046](http://purl.obolibrary.org/obo/DUO_0000046)):
 
 ```
 {
   "@context": {
-    "@vocab": "https://schema.org/",
+    "@vocab": "http://schema.org/",
     "cr": "http://mlcommons.org/croissant/",
-    "duo": "http://purl.obolibrary.org/obo/DUO_",
-    "odrl": "http://www.w3.org/ns/odrl/2/"
+    "duo": { "@id": "http://purl.obolibrary.org/obo/DUO_", "@prefix": true },
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "dct": "http://purl.org/dc/terms/",
+    "cc": "http://creativecommons.org/ns#"
   },
   "@type": "Dataset",
   "name": "Restricted Health Data",
 
   "usageInfo": {
     "@type": ["CreativeWork", "odrl:Offer"],
+    "url": "https://example.org/policies/data-use-agreement",
     "name": "DUO Usage Policy",
-
+    "odrl:target": { "@id": "https://doi.org/10.xxxx/restricted-health-1" },
+    "odrl:conflict": { "@id": "odrl:prohibit" },
     "odrl:permission": {
       "@type": "odrl:Permission",
-      "odrl:action": {
-        "@id": "duo:0000006",
-        "name": "Health or Medical or Biomedical Use"
-      },
+      "odrl:action": { "@id": "odrl:use" },
       "odrl:constraint": [
         {
           "@type": "odrl:Constraint",
-           "name": "Non-commercial use only",
-          "odrl:operator": { "@id": "odrl:eq" },
-          "odrl:rightOperand": { "@id": "duo:0000018" }
+          "name": "General research use",
+          "odrl:leftOperand": { "@id": "odrl:purpose" },
+          "odrl:operator": { "@id": "odrl:isA" },
+          "odrl:rightOperand": { "@id": "duo:0000042" }
         }
       ]
+    },
+    "odrl:prohibition": {
+      "@type": "odrl:Prohibition",
+      "name": "Non-commercial use only",
+      "odrl:action": { "@id": "cc:CommercialUse" },
+      "dct:source": { "@id": "duo:0000046" }
     }
-
   }
 }
 ```
@@ -1924,39 +1930,46 @@ The example below shows how to use MONDO in combination with DUO and ODRL to spe
 ```
 {
   "@context": {
-    "@vocab": "https://schema.org/",
+    "@vocab": "http://schema.org/",
     "cr": "http://mlcommons.org/croissant/",
-    "duo": "http://purl.obolibrary.org/obo/DUO_",
-    "mondo": "http://purl.obolibrary.org/obo/MONDO_",
-    "odrl": "http://www.w3.org/ns/odrl/2/"
+    "duo": { "@id": "http://purl.obolibrary.org/obo/DUO_", "@prefix": true },
+    "mondo": { "@id": "http://purl.obolibrary.org/obo/MONDO_", "@prefix": true },
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "dct": "http://purl.org/dc/terms/",
+    "cc": "http://creativecommons.org/ns#"
   },
   "@type": "Dataset",
   "name": "Restricted Health Data",
-
   "usageInfo": {
     "@type": ["CreativeWork", "odrl:Offer"],
+    "url": "https://example.org/policies/data-use-agreement",
     "name": "DUO Usage Policy",
-
+    "odrl:target": { "@id": "https://doi.org/10.xxxx/restricted-health-2" },
+    "odrl:conflict": { "@id": "odrl:prohibit" },
     "odrl:permission": {
       "@type": "odrl:Permission",
-      "odrl:action": {
-        "@id": "duo:0000007",
-        "name": "Disease specific research"
-      },
+      "odrl:action": { "@id": "odrl:use" },
       "odrl:constraint": [
         {
           "@type": "odrl:Constraint",
-          "name": "Non-commercial use only",
-          "odrl:operator": { "@id": "odrl:eq" },
-          "odrl:rightOperand": { "@id": "duo:0000018" }
+          "name": "Disease specific research",
+          "odrl:leftOperand": { "@id": "odrl:purpose" },
+          "odrl:operator": { "@id": "odrl:isA" },
+          "odrl:rightOperand": { "@id": "duo:0000007" }
         },
         {
-           "@type": "odrl:Constraint",
-           "odrl:leftOperand": { "@id": "duo:0000010"},
-           "odrl:operator": { "@id": "odrl:eq" },
-           "odrl:rightOperand": { "@id": "mondo:0004975" }
+          "@type": "odrl:Constraint",
+          "odrl:leftOperand": { "@id": "duo:0000010" },
+          "odrl:operator": { "@id": "odrl:isA" },
+          "odrl:rightOperand": { "@id": "mondo:0004975" }
         }
       ]
+    },
+    "odrl:prohibition": {
+      "@type": "odrl:Prohibition",
+      "name": "Non-commercial use only",
+      "odrl:action": { "@id": "cc:CommercialUse" },
+      "dct:source": { "@id": "duo:0000046" }
     }
   }
 }

@@ -5,7 +5,7 @@ family: rdf
 version: "1.2"
 status: W3C Working Draft
 spec_date: 2026-11-11
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # RDF 1.2 Turtle
@@ -1941,7 +1941,7 @@ File extension(s):
 
 Base URI:
 
-The Turtle '@base <IRIref>' or 'BASE <IRIref>' term can change the current base URI for [relative IRI references](https://www.w3.org/TR/rdf12-concepts/#dfn-relative-iri) in the query language that are used sequentially later in the document.
+The Turtle '@base \<IRIref>' or 'BASE \<IRIref>' term can change the current base URI for [relative IRI references](https://www.w3.org/TR/rdf12-concepts/#dfn-relative-iri) in the query language that are used sequentially later in the document.
 
 Person & email address to contact for further information:
 

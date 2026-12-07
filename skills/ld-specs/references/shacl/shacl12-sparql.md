@@ -5,7 +5,7 @@ family: shacl
 version: "1.2"
 status: W3C Working Draft
 spec_date: 2026-11-19
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # SHACL 1.2 SPARQL-Related Features
@@ -211,7 +211,7 @@ These fragments of Turtle documents use the prefix bindings given above.
 
 \# This box represents an input shapes graph
 
-<s> ex:p <o> .
+\<s> ex:p \<o> .
 
 ```
 // This box represents an input shapes graph

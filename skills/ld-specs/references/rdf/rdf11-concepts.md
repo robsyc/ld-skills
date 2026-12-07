@@ -5,7 +5,7 @@ family: rdf
 version: "1.1"
 status: W3C Recommendation
 spec_date: 2014-02-25
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # RDF 1.1 Concepts and Abstract Syntax
@@ -577,7 +577,7 @@ there is a bijection *M* between the nodes, triples and graphs in *D1* and those
 
 1. *M* maps blank nodes to blank nodes;
 2. *M* is the identity map on literals and URIs;
-3. For every triple <s p o>, *M*(<s, p, o>)=
+3. For every triple \<s p o>, *M*(<s, p, o>)=
    <*M(s)*, *M(p)*, *M(o)*\>;
 4. For every graph *G*={t1, ..., tn}, *M(G)*={*M(t1)*, ..., *M(tn)*};
 5. *DG2* = *M(DG1)*; and

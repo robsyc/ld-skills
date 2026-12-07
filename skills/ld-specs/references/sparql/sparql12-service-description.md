@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/sparql12-service-description/
 family: sparql
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-11-18
-fetched: 2026-11-23
+spec_date: 2026-12-02
+fetched: 2026-12-07
 ---
 
 # SPARQL 1.2 Service Description
@@ -136,13 +136,14 @@ This specification makes use of the following namespaces:
 
 ## 3. Accessing a Service Description
 
-SPARQL services made available via the SPARQL Protocol *SHOULD* return a service description document at the service endpoint when
-dereferenced using the HTTP GET operation without any query parameter strings provided. This service description *MUST* be made
-available in an RDF serialization, *MAY* be embedded in (X)HTML by way of [RDFa Core 1.1 - Third Edition](https://www.w3.org/TR/rdfa-core/), and *SHOULD* be made available using [content negotiation](https://httpwg.org/specs/rfc9110.html#content.negotiation) if available in other RDF representations.
+A SPARQL Service that provides access to a service description does so by one of two mechanisms:
 
-If a SPARQL service cannot make a service description available at the service endpoint,
-the response to an HTTP GET request of the service endpoint *SHOULD* indicate the location where a service description
-can be retrieved via a `Link` HTTP header [RFC8288] using the [`service-desc` Link Relation Type](https://www.rfc-editor.org/info/rfc8631/#section-4.2).
+1. a service description can be returned when a SPARQL endpoint is dereferenced using the HTTP GET operation without any query parameters
+2. the response to a GET operation on the SPARQL endpoint (without any query parameters) indicates, using a Link HTTP header [RFC8288] with the [service-desc Link Relation Type](https://www.rfc-editor.org/info/rfc8631/#section-4.2),
+   the location from which a service description can be retrieved.
+
+The service description *MUST* be made available in an RDF serialization, *MAY* be embedded in (X)HTML by way of [RDFa Core 1.1 - Third Edition](https://www.w3.org/TR/rdfa-core/),
+and *SHOULD* be made available using [content negotiation](https://httpwg.org/specs/rfc9110.html#content.negotiation) if multiple representations (whether RDF or other) are available.
 
 ## 4. Service Description Vocabulary
 
@@ -609,7 +610,7 @@ Host: www.example
 Accept: text/turtle
 ```
 
-the SPARQL service responds with an HTTP message containing a `Link` header of type `service-desc`,
+the SPARQL service responds with an HTTP message containing a `Link` header with the `service-desc` relation type,
 pointing to the location of the service description at `http://www.example/sparql-service-description`:
 
 ```
@@ -636,9 +637,9 @@ capitals, as shown here.
 
 A SPARQL service conformant with this specification:
 
-1. *MUST* return RDF content to a GET request of either: the service endpoint URL,
+1. *MUST* return RDF content to a GET request of either: the SPARQL endpoint,
    or the URL provided in the `service-desc`-type `Link` header of the response to
-   a GET request of service endpoint URL
+   a GET request of the SPARQL endpoint
    (as described in section 3. Accessing a Service Description (§3)).
 
 The returned RDF content for a service with endpoint `<service-endpoint-URL>`:
@@ -780,15 +781,15 @@ TODO
 
 [SPARQL12-PROTOCOL]
 
-[SPARQL 1.2 Protocol](https://www.w3.org/TR/sparql12-protocol/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 16 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-protocol/>
+[SPARQL 1.2 Protocol](https://www.w3.org/TR/sparql12-protocol/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 20 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-protocol/>
 
 [SPARQL12-QUERY]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 16 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 [SPARQL12-UPDATE]
 
-[SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 15 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
+[SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 25 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
 
 [WEBARCH]
 
@@ -806,7 +807,7 @@ TODO
 
 [SPARQL12-GRAPH-STORE-PROTOCOL]
 
-[SPARQL 1.2 Graph Store Protocol](https://www.w3.org/TR/sparql12-graph-store-protocol/). Andy Seaborne; Thomas Pellissier Tanon. W3C. 24 September 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-graph-store-protocol/>
+[SPARQL 1.2 Graph Store Protocol](https://www.w3.org/TR/sparql12-graph-store-protocol/). Andy Seaborne; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-graph-store-protocol/>
 
 [SPARQL12-NEW]
 
@@ -814,15 +815,15 @@ TODO
 
 [SPARQL12-RESULTS-CSV-TSV]
 
-[SPARQL 1.2 Query Results CSV and TSV Formats](https://www.w3.org/TR/sparql12-results-csv-tsv/). Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 16 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-csv-tsv/>
+[SPARQL 1.2 Query Results CSV and TSV Formats](https://www.w3.org/TR/sparql12-results-csv-tsv/). Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-csv-tsv/>
 
 [SPARQL12-RESULTS-JSON]
 
-[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 13 August 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
+[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
 
 [SPARQL12-RESULTS-XML]
 
-[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 27 December 2024. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
+[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
 
 [VOID]
 
@@ -832,13 +833,16 @@ Permalink
 
 **Referenced in:**
 
-- Not referenced in this document.
+- § 1.1 Terminology
+- § 3. Accessing a Service Description
+- § 6.1 Conformance
 
 Permalink
 
 **Referenced in:**
 
-- Not referenced in this document.
+- § 3. Accessing a Service Description (2)
+- § 6.1 Conformance
 
 Permalink
 

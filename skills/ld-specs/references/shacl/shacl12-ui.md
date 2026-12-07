@@ -3,7 +3,7 @@ title: "SHACL 1.2 User Interfaces"
 source: https://w3c.github.io/data-shapes/shacl12-ui/
 family: shacl
 version: "1.2"
-fetched: 2026-11-30
+fetched: 2026-12-07
 ---
 
 # SHACL 1.2 User Interfaces
@@ -70,9 +70,10 @@ fetched: 2026-11-30
     - 11.3.1 Fetching values from named graphs
   - 11.4 Grouping, Ordering, and Layout Hints
   - 11.5 Hiding Shapes and Property Groups
-  - 11.6 Role-Based Shapes
-  - 11.7 Default Namespace and Local Name Generation
-  - 11.8 Form Messages and Error Handling
+  - 11.6 Read-only Shapes and Property Groups
+  - 11.7 Role-Based Shapes
+  - 11.8 Default Namespace and Local Name Generation
+  - 11.9 Form Messages and Error Handling
 - 12 Search Query
   - 12.1 shui:searchQuery
   - 12.2 Validation of Search Query Results
@@ -1777,6 +1778,55 @@ Because hidden shapes are still validated, a form can fail validation because of
 user cannot see. Renderers are recommended to report such validation results somewhere
 visible, for example at the level of the form.
 
+#### Read-only Shapes and Property Groups
+
+*This section is normative, except for the part explicitly marked as non-normative below.*
+
+The property `shui:readOnly` indicates that the values of a shape or
+property group are not editable by the user. They can be displayed and are subject to validation. A shape or property group can have at most one value for `shui:readOnly`. The value is a node expression that must have either `true` or `false` as its only output node.
+
+Let `expr` be the value of `shui:readOnly` in a shape or
+property group, and let the focus node be the focus node of the node UI component that is being rendered. If `evalExpr(expr, data graph, focus node, {})` produces `true` as its only output node, the shape or property group is called *read-only*.
+A property shape that has no value for `shui:readOnly` is also read-only if its value for `sh:group` is a read-only property group. Likewise, a property
+group that has no value for `shui:readOnly` is also read-only if its value for `shui:parentGroup` is a read-only property group. A value for `shui:readOnly` on the property shape or property group itself takes precedence over
+the one of its (parent) property group.
+
+A renderer MUST NOT allow the user to add, edit or remove the values of a read-only shape.
+This applies to a property UI component if any of the property shapes it is generated from
+is read-only, or has a value for `sh:node` that is a read-only node shape.
+
+*The remainder of this section is non-normative.*
+
+A typical use of `shui:readOnly` is a value that is informational to the user and that
+must conform to the shapes, such as an internal identifier managed by the application. Another
+use case is role-based editing, where certain users are permitted to edit a value while others are not.
+As a node expression is unaware of the current user, this is determined by the application, for example,
+by using different shapes graphs for different user roles.
+
+Because read-only shapes are still validated, a form can fail validation because of a value
+the user cannot add or change. Renderers are recommended to report such validation results clearly, so that the user knows the problem cannot be fixed from the form.
+> **Example:**
+>
+> ex:PersonShape
+> a sh:NodeShape ;
+> sh:property [
+> sh:path ex:name ;
+> sh:minCount 1 ;
+> ] ;
+> sh:property [
+> sh:path ex:employeeId ;
+> sh:minCount 1 ;
+> sh:datatype xsd:string ; shui:readOnly true ; ] .
+>
+> In this example, values of `ex:employeeId` are rendered in both view and edit mode,
+> but the renderer doesn’t offer an editor for them. Users can’t add, change or delete these values.
+> The constraints still apply: `sh:minCount 1` and `sh:datatype xsd:string` are validated as usual, and validation results for this property are shown to the user. This differs
+> from `shui:hidden`, where the values aren’t rendered at all.
+
+`shui:readOnly` only restricts what the renderer lets people edit. It does not restrict the data graph.
+Values can still be changed through other means, such as an API or a direct graph update, which is why validation
+still applies.
+
 #### Role-Based Shapes
 
 The section should explain that a single shapes graph may contain shapes used for different purposes, and implementations may need to
@@ -2474,7 +2524,7 @@ Also displays the language if the HTML has a `lang` attribute on its root DOM el
 
 - `20` if the value is an IRI or a literal that has a case-insensitive recognized image file extension ending such as `.png`, `.jpg`, `.jpeg`, `.gif`, or `.svg`.
 
-**Rendering:** The image at the given URL, using `<img>` in HTML.
+**Rendering:** The image at the given URL, using `\<img>` in HTML.
 
 ##### shui:IRIViewer
 

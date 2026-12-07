@@ -5,7 +5,7 @@ family: jsonld
 version: "1.1"
 status: W3C Recommendation
 spec_date: 2020-07-16
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # JSON-LD 1.1
@@ -11059,7 +11059,7 @@ This section describes the Linked Data Dataset figure in § 8. Data Model (§8).
 The image consists of three dashed boxes, each describing a different [linked data graph](https://www.w3.org/TR/rdf11-concepts/#dfn-rdf-graph). Each box consists of shapes linked with arrows describing
 the linked data relationships.
 
-The first box is titled "default graph: <no name>" describes two
+The first box is titled "default graph: \<no name>" describes two
 resources: `http://example.com/people/alice` and `http://example.com/people/bob` (denoting "Alice" and "Bob" respectively), which are
 connected by an arrow labeled `schema:knows` which describes
 the knows relationship between the two resources. Additionally, the "Alice" resource is related

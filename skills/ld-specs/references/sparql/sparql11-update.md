@@ -5,7 +5,7 @@ family: sparql
 version: "1.1"
 status: W3C Recommendation
 spec_date: 2013-03-21
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # SPARQL 1.1 Update
@@ -512,7 +512,7 @@ If an operation tries to insert into a graph that does not exist, then that grap
 INSERT ... { GRAPH <g> {} } ...
 ```
 
-does not create <g>. If a user intends to create a graph regardless of the data to be inserted, then the graph management operations (`CREATE`/`LOAD`) may be used prior to any insertion operations.
+does not create \<g>. If a user intends to create a graph regardless of the data to be inserted, then the graph management operations (`CREATE`/`LOAD`) may be used prior to any insertion operations.
 
 Blank nodes that appear in an `INSERT` clause operate similarly to blank nodes in the template of a `CONSTRUCT` query, i.e., they are re-instantiated for any solution of the `WHERE` clause; refer to [Templates with Blank Nodes](https://www.w3.org/TR/sparql11-query/#templatesWithBNodes) in SPARQL Query 1.1 and to the formal semantics of DELETE/INSERT (§4.3.3) below for details. Blank nodes in the `WHERE` clause match data in the same way as for any SPARQL Query.
 
@@ -1694,7 +1694,7 @@ File extension(s):
 
 Base IRI:
 
-The SPARQL 'BASE <IRIref>' term can change the current base IRI for relative
+The SPARQL 'BASE \<IRIref>' term can change the current base IRI for relative
 IRIrefs in the query language that are used sequentially later in the document.
 
 Macintosh file type code(s):

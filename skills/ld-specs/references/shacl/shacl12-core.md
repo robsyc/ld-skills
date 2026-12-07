@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/shacl12-core/
 family: shacl
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-11-26
-fetched: 2026-11-30
+spec_date: 2026-12-04
+fetched: 2026-12-07
 ---
 
 # SHACL 1.2 Core
@@ -302,7 +302,7 @@ Only the Turtle documents may highlight certain parts. *The SHACL-C specificatio
 
 \# This box represents an input shapes graph
 
-<s> ex:p <o> .
+\<s> ex:p \<o> .
 
 ```
 // This box represents an input shapes graph
@@ -3015,7 +3015,7 @@ The result of a validation process is an RDF graph with exactly one SHACL instan
 > >
 > > Note
 >
-> See the [Validation Report](https://www.w3.org/TR/shacl12-profiling/#cls-validationreport) section of SHACL 1.2 Profiling for further details of expanded results of validation that contain a instance of `sh:ValidationReport` and details of the inputs to validation and validation system details.
+> See [SHACL 1.2 Profiling](https://www.w3.org/TR/shacl12-profiling/)'s [§ 2.7 Persisting validation results with context](https://www.w3.org/TR/shacl12-profiling/#persisting-validation) for how to link `sh:ValidationReport`s to processing inputs and processor details for validation provenance.
 
 ###### 6.9.1.1 Conforms (sh:conforms)
 
@@ -3052,39 +3052,7 @@ or before or during the validation) *SHOULD* use the property `sh:shapesGraphWel
 consumer of the validation report about this fact.
 If a SHACL instance of `sh:ValidationReport` in the results graph has `true` as the value for `sh:shapesGraphWellFormed` then the processor was certain that the shapes graph that was used for the validation process is well-formed.
 
-###### 6.9.1.5 Used Data Graph (sh:usedDataGraph)
-
-A SHACL instance of `sh:ValidationReport` in the results graph *MAY* have a value for the property `sh:usedDataGraph`.
-The value is an [IRI](https://www.w3.org/TR/rdf12-concepts/#dfn-iri) that identifies the data graph that was validated by the processor to produce the report.
-The version IRI of a data graph *MAY* also be used as a value for this property.
-
-###### 6.9.1.6 Used Shapes Graph (sh:usedShapesGraph)
-
-A SHACL instance of `sh:ValidationReport` in the results graph *MAY* have a value for the property `sh:usedShapesGraph`.
-The value is an [IRI](https://www.w3.org/TR/rdf12-concepts/#dfn-iri) that identifies the shapes graph that was used by the processor during the validation process.
-The version IRI of a shapes graph *MAY* also be used as a value for this property.
-
-###### 6.9.1.7 Used Configuration (sh:usedConfiguration)
-
-A SHACL instance of `sh:ValidationReport` in the results graph *MAY* have a value for the property `sh:usedConfiguration`.
-The value is an instance of `sh:ProcessorConfiguration` describing the state and settings of the processor that produced the report.
-SHACL processors *MUST NOT* alter their validation behavior based on the contents of a `sh:ProcessorConfiguration` instance.
-
-###### 6.9.1.8 Processor Configuration (sh:ProcessorConfiguration)
-
-`sh:ProcessorConfiguration` is the class of processor configurations.
-Instances of this class describe the state and settings of a SHACL processor at the time it produced a validation report.
-The properties of `sh:ProcessorConfiguration` instances are not defined by this specification.
-> **Note:**
->
-> > **Note:**
-> >
-> > Note
->
-> Implementations are free to define whatever properties they need on instances of this class, such as processor name, processor version,
-> maximum recursion depth, or other runtime parameters.
-
-###### 6.9.1.9 Node Assignment Count (sh:nodeAssignmentCount)
+###### 6.9.1.5 Node Assignment Count (sh:nodeAssignmentCount)
 
 A validation report *MAY* contain one value for the property `sh:nodeAssignmentCount`.
 The value *MUST* be equal to the total number of shape assignments of a shape to a focus node declared or produced by a target declaration (§3.1.3).
@@ -3092,7 +3060,7 @@ The value *MUST* be equal to the total number of shape assignments of a shape to
 For example, target declarations of `sh:targetNode` (§3.1.3.1) directly specify the target nodes,
 whereas the target nodes of a `sh:targetClass` (§3.1.3.2) target declaration are the SHACL instances of the specified class.
 
-###### 6.9.1.10 Assignment (sh:assignment)
+###### 6.9.1.6 Assignment (sh:assignment)
 
 A validation report *MAY* contain values for the property `sh:assignment`.
 If it does, it *MUST* provide one value for every pair of shape and focus node declared or produced by a target declaration (§3.1.3).
@@ -3929,7 +3897,7 @@ The following example illustrates the list-based syntax, meaning that all values
 > }
 > ```
 >
-> ex:Estonia rdfs:label "Estonia", "Estland"@de . ex:GreatBritain rdfs:label "Great Britain", "<b>Great</b> Britain"^^rdf:HTML .
+> ex:Estonia rdfs:label "Estonia", "Estland"@de . ex:GreatBritain rdfs:label "Great Britain", "\<b>Great\</b> Britain"^^rdf:HTML .
 >
 > ```
 > {
@@ -9326,7 +9294,6 @@ report may expose content that is considered private (e.g., as values of `sh:val
 - [SHACL12-PROFILING] defines the following:
   * Conforms To Shapes Graph
   * SHACL 1.2 Profiling's vocabulary
-  * Validation Report
 - [SHACL12-SPARQL] defines the following:
   * constraint components based on SPARQL
 - [SPARQL12-QUERY] defines the following:
@@ -9368,7 +9335,6 @@ report may expose content that is considered private (e.g., as values of `sh:val
 - Added support for [`owl:versionIRI`](https://www.w3.org/TR/owl2-syntax/#Ontology_IRI_and_Version_IRI) in §6.1 Shapes Graph imports, and expanded the definition of well-formed shapes graphs to include import closure constraints from [owl2-syntax]; see [Issue 830](https://github.com/w3c/data-shapes/issues/830)
 - Added the severities `sh:Trace` and `sh:Debug`, see 3.1.4 Declaring the Severity of a Shape or Constraint (§3.1.4)
 - Individual constraints can now declare their own `sh:severity` (§3.1.4), `sh:message` (§3.1.5) and `sh:deactivated` (§3.1.6) using reification of the triples that hold their parameters
-- Added the properties `sh:usedDataGraph` (§6.9.1.5), `sh:usedShapesGraph` (§6.9.1.6) and `sh:usedConfiguration` (§6.9.1.7) and the class `sh:ProcessorConfiguration` (§6.9.1.8) to the validation report
 - Added the property `sh:conformsToShapesGraph` (§6.8.1) for data graphs
 - Added the property `sh:condition` (§3.1.7) for shapes that only apply to the focus nodes that conform to given shapes
 - Added the property `sh:dataGraph` (§6.6) to link shapes graphs to the data graphs they are intended to validate
@@ -9424,7 +9390,7 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [sparql12-query]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 #### A.2 Informative references
 
@@ -9442,7 +9408,7 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [shacl12-core]
 
-[SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/). Holger Knublauch; Thomas Bergwinkl; Yousouf Taghzouti; Jesse Wright. W3C. 24 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-core/>
+[SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/). Holger Knublauch; Thomas Bergwinkl; Yousouf Taghzouti; Jesse Wright. W3C. 26 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-core/>
 
 [shacl12-inference-rules]
 
@@ -9454,7 +9420,7 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [shacl12-ui]
 
-[SHACL 1.2 User Interfaces](https://www.w3.org/TR/shacl12-ui/). Edmond Chuc; Thomas Bergwinkl; Ieben Smessaert; Daniël Beeke. W3C. 20 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-ui/>
+[SHACL 1.2 User Interfaces](https://www.w3.org/TR/shacl12-ui/). Edmond Chuc; Thomas Bergwinkl; Ieben Smessaert; Daniël Beeke. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-ui/>
 
 [sparql12-rl]
 
@@ -9633,8 +9599,8 @@ Permalink
 - § 6.4 Graph for rdfs:subClassOf Triples
 - § 6.9.1 Validation Report (sh:ValidationReport)
 - § 6.9.1.3 Result (sh:result)
-- § 6.9.1.9 Node Assignment Count (sh:nodeAssignmentCount)
-- § 6.9.1.10 Assignment (sh:assignment)
+- § 6.9.1.5 Node Assignment Count (sh:nodeAssignmentCount)
+- § 6.9.1.6 Assignment (sh:assignment)
 - § 6.10.1.1 sh:class (2)
 - § 6.10.7.3 sh:or
 - § 6.10.8.3 sh:someValue
@@ -9725,8 +9691,8 @@ Permalink
 - § 6.1 Shapes Graph
 - § 6.7 Validation (2) (3) (4) (5) (6) (7) (8)
 - § 6.8 Conformance Checking (2) (3)
-- § 6.9.1.9 Node Assignment Count (sh:nodeAssignmentCount)
-- § 6.9.1.10 Assignment (sh:assignment)
+- § 6.9.1.5 Node Assignment Count (sh:nodeAssignmentCount)
+- § 6.9.1.6 Assignment (sh:assignment)
 - § 6.9.2.4 Source (sh:sourceShape)
 - § 6.9.2.8 Severity (sh:resultSeverity)
 - § 6.9.3 Validation Details (sh:ShapeAssignment)
@@ -9835,8 +9801,8 @@ Permalink
 - § 3.3 Property Shapes
 - § 6.7 Validation (2) (3) (4) (5) (6)
 - § 6.8 Conformance Checking (2) (3)
-- § 6.9.1.9 Node Assignment Count (sh:nodeAssignmentCount)
-- § 6.9.1.10 Assignment (sh:assignment)
+- § 6.9.1.5 Node Assignment Count (sh:nodeAssignmentCount)
+- § 6.9.1.6 Assignment (sh:assignment)
 - § 6.9.2.1 Focus node (sh:focusNode) (2)
 - § 6.9.3 Validation Details (sh:ShapeAssignment)
 - § 6.9.3.1 Incomplete Data (2) (3) (4)
@@ -10168,10 +10134,6 @@ Permalink
 **Referenced in:**
 
 - § 6.9.1.4 Syntax Checking of Shapes Graph (sh:shapesGraphWellFormed)
-- § 6.9.1.5 Used Data Graph (sh:usedDataGraph)
-- § 6.9.1.6 Used Shapes Graph (sh:usedShapesGraph)
-- § 6.9.1.7 Used Configuration (sh:usedConfiguration)
-- § 6.9.1.8 Processor Configuration (sh:ProcessorConfiguration)
 
 Permalink
 
@@ -10211,7 +10173,6 @@ Permalink
 - § 6.7.2 Handling of Ill-formed Shapes Graphs
 - § 6.8.1 Conforms To Shapes Graph (sh:conformsToShapesGraph) (2)
 - § 6.9.1.4 Syntax Checking of Shapes Graph (sh:shapesGraphWellFormed) (2)
-- § 6.9.1.6 Used Shapes Graph (sh:usedShapesGraph)
 - § 6.9.2.8 Severity (sh:resultSeverity)
 - § 6.9.3.1 Incomplete Data (2) (3) (4)
 - § 6.10 Core Constraint Components
@@ -10247,7 +10208,6 @@ Permalink
 - § 6.6 Linking shapes graphs to data graphs (sh:dataGraph) (2)
 - § 6.7 Validation (2) (3) (4) (5) (6) (7)
 - § 6.8.1 Conforms To Shapes Graph (sh:conformsToShapesGraph)
-- § 6.9.1.5 Used Data Graph (sh:usedDataGraph)
 - § 6.9.3.1 Incomplete Data (2) (3) (4) (5) (6) (7)
 - § 6.9.4.2 Value Nodes of Property Shapes (2) (3)
 - § 6.10.1.1 sh:class
@@ -10286,7 +10246,6 @@ Permalink
 - § 6.9.1.2 Conformance-Disallow Set (sh:conformanceDisallows)
 - § 6.9.1.3 Result (sh:result)
 - § 6.9.1.4 Syntax Checking of Shapes Graph (sh:shapesGraphWellFormed)
-- § 6.9.1.6 Used Shapes Graph (sh:usedShapesGraph)
 - § 6.10.8.2 sh:property
 - § 6.14 Summary of SHACL Core Validators
 
@@ -10680,8 +10639,6 @@ Permalink
 - § 6.5 Linking data graphs to shapes graphs (sh:shapesGraph)
 - § 6.6 Linking shapes graphs to data graphs (sh:dataGraph)
 - § 6.8.1 Conforms To Shapes Graph (sh:conformsToShapesGraph)
-- § 6.9.1.5 Used Data Graph (sh:usedDataGraph)
-- § 6.9.1.6 Used Shapes Graph (sh:usedShapesGraph)
 - § 6.9.2.5 Constraint Component (sh:sourceConstraintComponent)
 - § 6.9.2.8 Severity (sh:resultSeverity)
 - § 6.9.3.1 Incomplete Data (2) (3) (4) (5)
@@ -10908,12 +10865,6 @@ Permalink
 
 - § 6.3 Results Graph
 - § 6.9 Validation Report
-
-Permalink
-
-**Referenced in:**
-
-- § 6.9.1 Validation Report (sh:ValidationReport)
 
 Permalink
 

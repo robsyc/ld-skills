@@ -5,7 +5,7 @@ family: sparql
 version: "1.1"
 status: W3C Recommendation
 spec_date: 2013-03-21
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # SPARQL 1.1 Query Language
@@ -8003,7 +8003,7 @@ File extension(s):
 
 Base URI:
 
-The SPARQL 'BASE <IRIref>' term can change the current base URI for relative
+The SPARQL 'BASE \<IRIref>' term can change the current base URI for relative
 IRIrefs in the query language that are used sequentially later in the document.
 
 Macintosh file type code(s):

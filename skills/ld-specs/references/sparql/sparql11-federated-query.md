@@ -5,7 +5,7 @@ family: sparql
 version: "1.1"
 status: W3C Recommendation
 spec_date: 2013-03-21
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # SPARQL 1.1 Federated Query
@@ -458,11 +458,11 @@ Example: a `SERVICE` graph pattern in a series of joins:
 >
 > > **Example:**
 > >
-> > ... WHERE { { ?s :p1 ?v1 } SERVICE <srvc> {?s :p2 ?v2 } { ?s :p3 ?v2 } }
+> > ... WHERE { { ?s :p1 ?v1 } SERVICE \<srvc> {?s :p2 ?v2 } { ?s :p3 ?v2 } }
 >
 > > **Example:**
 > >
-> > Join( Service( <srvc>,
+> > Join( Service( \<srvc>,
 > > BGP( ?s :p2 ?v2 ), false ),
 > > BGP( ?s :p3 ?v2 ) )
 
@@ -471,11 +471,11 @@ Example: a `SERVICE SILENT` graph pattern in a series of joins:
 >
 > > **Example:**
 > >
-> > ... WHERE { { ?s :p1 ?v1 } SERVICE SILENT <srvc> {?s :p2 ?v2 } { ?s :p3 ?v2 } }
+> > ... WHERE { { ?s :p1 ?v1 } SERVICE SILENT \<srvc> {?s :p2 ?v2 } { ?s :p3 ?v2 } }
 >
 > > **Example:**
 > >
-> > Join( Service( <srvc>,
+> > Join( Service( \<srvc>,
 > > BGP( ?s :p2 ?v2 ), true ),
 > > BGP( ?s :p3 ?v2 ) )
 

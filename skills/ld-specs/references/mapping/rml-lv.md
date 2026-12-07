@@ -3,7 +3,7 @@ title: "RML Logical Views"
 source: https://w3id.org/rml/lv/spec
 family: mapping
 spec_date: 2026-11-06
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # RML Logical Views
@@ -474,7 +474,7 @@ Otherwise, the field's absolute name equals its declared name.
 >   ] .
 > ```
 >
-> | # | <it>                                                                                                                                                        | name.# | name  |
+> | # | \<it>                                                                                                                                                       | name.# | name  |
 > | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----- |
 > | 0 | `{   "name": "alice",   "items": [     {       "type": "sword",       "weight": 1500     },     {       "type": "shield",       "weight": 2500     }   ] }` | 0      | alice |
 > | 1 | `{   "name": "bob",   "items": [     {       "type": "flower",       "weight": 15     }   ] }`                                                              | 0      | bob   |
@@ -524,7 +524,7 @@ A field adds following keys and corresponding values to the logical view iterati
 >
 > Note some columns in the table below have been shortened for brevity.
 >
-> | # | <it>    | name.# | name  | item.# | item                                       | item.type.# | item.type | item.weight.# | item.weight |
+> | # | \<it>   | name.# | name  | item.# | item                                       | item.type.# | item.type | item.weight.# | item.weight |
 > | --- | ------- | ------ | ----- | ------ | ------------------------------------------ | ----------- | --------- | ------------- | ----------- |
 > | 0 | `{...}` | 0      | alice | 0      | `{   "type": "sword",   "weight": 1500 }`  | 0           | sword     | 0             | 1500        |
 > | 0 | `{...}` | 0      | alice | 1      | `{   "type": "shield",   "weight": 2500 }` | 0           | shield    | 0             | 2500        |
@@ -594,7 +594,7 @@ Declaring a new [reference formulation](https://w3id.org/rml/core/spec#dfn-refer
 
 Note some columns in the table below have been shortened for brevity.
 
-| # | <it>    | items                                | items.# | item        | item.# | item.type | item.type.# | item.weight | item.weight.# |
+| # | \<it>   | items                                | items.# | item        | item.# | item.type | item.type.# | item.weight | item.weight.# |
 | --- | ------- | ------------------------------------ | ------- | ----------- | ------ | --------- | ----------- | ----------- | ------------- |
 | 0 | `{...}` | type,weight\nsword,1500\nshield,2500 | 0       | sword,1500  | 0      | sword     | 0           | 1500        | 0             |
 | 0 | `{...}` | type,weight\nsword,1500\nshield,2500 | 0       | shield,2500 | 1      | shield    | 0           | 2500        | 0             |
@@ -692,7 +692,7 @@ An *inner join* (`rml:innerJoin`) is the equivalent of an inner join in SQL. If 
 >   ] .
 > ```
 >
-> | # | <it>  | name.# | name   | birthyear.# | birthyear | itemType.# | itemType | itemWeight.# | itemWeight |
+> | # | \<it> | name.# | name   | birthyear.# | birthyear | itemType.# | itemType | itemWeight.# | itemWeight |
 > | --- | ----- | ------ | ------ | ----------- | --------- | ---------- | -------- | ------------ | ---------- |
 > | 0 | (row) | 0      | alice  | 0           | 1995      | 0          | sword    | 0            | 1500       |
 > | 0 | (row) | 0      | alice  | 0           | 1995      | 1          | shield   | 1            | 2500       |
@@ -738,7 +738,7 @@ An *inner join* (`rml:innerJoin`) is the equivalent of an inner join in SQL. If 
 >   ] .
 > ```
 >
-> | # | <it>  | name.# | name  | birthyear.# | birthyear | itemType.# | itemType | itemWeight.# | itemWeight |
+> | # | \<it> | name.# | name  | birthyear.# | birthyear | itemType.# | itemType | itemWeight.# | itemWeight |
 > | --- | ----- | ------ | ----- | ----------- | --------- | ---------- | -------- | ------------ | ---------- |
 > | 0 | (row) | 0      | alice | 0           | 1995      | 0          | sword    | 0            | 1500       |
 > | 0 | (row) | 0      | alice | 0           | 1995      | 1          | shield   | 1            | 2500       |
@@ -815,12 +815,12 @@ An *inner join* (`rml:innerJoin`) is the equivalent of an inner join in SQL. If 
 >   ] .
 > ```
 >
-> | # | <<it> | name.# | name   | birthyear.# | birthyear | itemType.# | itemType | itemWeight.# | itemWeight | id.# | id  |
-> | --- | ----- | ------ | ------ | ----------- | --------- | ---------- | -------- | ------------ | ---------- | ---- | --- |
-> | 0 | (row) | 0      | alice  | 0           | 1995      | 0          | sword    | 0            | 1500       | 0    | 123 |
-> | 0 | (row) | 0      | alice  | 0           | 1995      | 1          | shield   | 1            | 2500       | 0    | 123 |
-> | 1 | (row) | 0      | bob    | 0           | 1999      | 0          | flower   | 0            | 15         | 0    | 456 |
-> | 2 | (row) | 0      | tobias | 0           | 2005      | null       | null     | null         | null       | 0    | 789 |
+> | # | <\<it> | name.# | name   | birthyear.# | birthyear | itemType.# | itemType | itemWeight.# | itemWeight | id.# | id  |
+> | --- | ------ | ------ | ------ | ----------- | --------- | ---------- | -------- | ------------ | ---------- | ---- | --- |
+> | 0 | (row)  | 0      | alice  | 0           | 1995      | 0          | sword    | 0            | 1500       | 0    | 123 |
+> | 0 | (row)  | 0      | alice  | 0           | 1995      | 1          | shield   | 1            | 2500       | 0    | 123 |
+> | 1 | (row)  | 0      | bob    | 0           | 1999      | 0          | flower   | 0            | 15         | 0    | 456 |
+> | 2 | (row)  | 0      | tobias | 0           | 2005      | null       | null     | null         | null       | 0    | 789 |
 
 ## 6. Structural Annotations
 

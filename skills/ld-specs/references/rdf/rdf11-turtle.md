@@ -5,7 +5,7 @@ family: rdf
 version: "1.1"
 status: W3C Recommendation
 spec_date: 2014-02-25
-fetched: 2026-11-23
+fetched: 2026-12-07
 ---
 
 # RDF 1.1 Turtle
@@ -1110,7 +1110,7 @@ File extension(s):
 
 Base URI:
 
-The Turtle '@base <IRIref>' or 'BASE <IRIref>' term can change the current base URI for relative IRIrefs in the query language that are used sequentially later in the document.
+The Turtle '@base \<IRIref>' or 'BASE \<IRIref>' term can change the current base URI for relative IRIrefs in the query language that are used sequentially later in the document.
 
 Macintosh file type code(s):
 
