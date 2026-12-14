@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/rdf12-semantics/
 family: rdf
 version: "1.2"
 status: W3C Candidate Recommendation
-spec_date: 2026-09-24
-fetched: 2026-12-07
+spec_date: 2026-12-10
+fetched: 2026-12-14
 ---
 
 # RDF 1.2 Semantics
@@ -139,7 +139,7 @@ All the definitions in this document apply unchanged to *[generalized RDF triple
 
 A *ground RDF graph* is an RDF graph in which no blank nodes appear.
 A *ground RDF term* is an RDF term in which no blank nodes appear.
-A *ground triple term* is a triple term term in which no blank nodes appear.
+A *ground triple term* is a triple term in which no blank nodes appear.
 A *ground RDF triple* is an RDF triple in which no blank nodes appear.
 
 An *interpretation* is a mapping from ground RDF terms into a set,
@@ -417,8 +417,8 @@ Then the semantic conditions for an RDF graph are:
 
 *Semantic condition for blank nodes.*
 
-| If E is an RDF graph then I(E) = true if [I+A](E) = true for some mapping A from the set of blank nodes in E to IR, otherwise I(E)= false. |
-| ------------------------------------------------------------------------------------------------------------------------------------------ |
+| If E is an RDF graph then I(E) = true if [I+A](E) = true for some mapping A from the set of blank nodes [appearing in](https://www.w3.org/TR/rdf12-concepts/#dfn-appear) E to IR, otherwise I(E)= false. |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 
 Mappings from blank nodes to referents are not part of the definition of a simple interpretation,
 since the truth condition refers only to *some* such mapping.
@@ -1218,18 +1218,23 @@ For blank nodes n in G which are not in H define A(n)=I(M(n)); then I+A satisfie
 Every graph is simply satisfiable.
 
 Consider the simple interpretation with universe {x} union all (abstract) triple terms which can be formed from x,
-IEXT(x)= <x,x>, IS(aaa)=x, IL(aaa) = x, IT(yyy,x,zzz) = <yyy,x,zzz>, for any term aaa and any elements of the domain of discourse yyy and zzz. This interpretation satisfies every RDF graph. QED.
+IEXT(x)= IR x IR, IS(aaa)=x, IL(aaa) = x, IT(yyy,x,zzz) = <yyy,x,zzz>, for any term aaa and any elements of the domain of discourse yyy and zzz. This interpretation satisfies every RDF graph. QED.
 
 G simply entails a graph E if and only if a subgraph of G is an instance of E.
 
 If a subgraph E' of G is an instance of E then G entails E' which entails E,
 so G entails E. Now suppose G entails E, and consider the [Herbrand interpretation](https://en.wikipedia.org/wiki/Herbrand_interpretation) I of G defined as follows.
-IR contains the names, triple terms, and blank nodes which appear in the graph, with I(n)=n
-for each name n and IT(s,p,o)=<s,p,o>; n is in IP and <a, b> is in IEXT(n), only when the triple \<a n b> is in the graph.
-(For IRIs which do not occur in the graph, assign them values in IR at random.)
-I satisfies every triple \<s p o> in E; that is,
-for some mapping A from the blank nodes of E to the vocabulary of G,
-the triple <[I+A](s) I(p) [I+A](o)> occurs in G. But this is an instance of \<s p o>
+IP is the set of all n such that some triple \<a n b> appears in G.
+IR is the smallest set that contains the names and blank nodes which appear in G
+and that contains <s,p,o> whenever s and o are in IR and p is in IP.
+I(n)=n for each name n, IT(s,p,o)=<s,p,o>, and
+IEXT(n) is the set of all <a,b> such that the triple \<a n b> is in G.
+(For IRIs which do not occur in G, assign them values in IR at random.)
+IT is injective, and the triple terms appearing in G denote themselves.
+With A(b)=b for every blank node b appearing in G, I satisfies G;
+hence I satisfies E. So there is a mapping A from the blank nodes appearing in E to IR
+such that for every triple \<s p o> in E,
+the triple <[I+A](s) I(p) [I+A](o)> is in G. But this is an instance of \<s p o>
 under the instance mapping A; so an instance of E is a subgraph of G. QED.
 
 if E is lean and E' is a proper instance of E, then E does not simply entail E'.
@@ -1510,11 +1515,11 @@ See [Security Considerations](https://www.w3.org/TR/rdf12-concepts/#security) in
 
 [RDF12-CONCEPTS]
 
-[RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/rdf12-concepts/). Andy Seaborne; Gregg Kellogg; Olaf Hartig; Pierre-Antoine Champin. W3C. 7 April 2026. W3C Candidate Recommendation. URL: <https://www.w3.org/TR/rdf12-concepts/>
+[RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/rdf12-concepts/). Gregg Kellogg; Olaf Hartig; Pierre-Antoine Champin; Andy Seaborne. W3C. 16 November 2026. CRD. URL: <https://www.w3.org/TR/rdf12-concepts/>
 
 [RDF12-TURTLE]
 
-[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/). Gregg Kellogg; Andy Seaborne; Dominik Tomaszuk. W3C. 12 August 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-turtle/>
+[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/). Gregg Kellogg; Andy Seaborne; Dominik Tomaszuk. W3C. 11 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-turtle/>
 
 [RFC2119]
 
@@ -1580,11 +1585,11 @@ See [Security Considerations](https://www.w3.org/TR/rdf12-concepts/#security) in
 
 [RDF12-N-QUADS]
 
-[RDF 1.2 N-Quads](https://www.w3.org/TR/rdf12-n-quads/). Gregg Kellogg; Dominik Tomaszuk. W3C. 23 July 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-quads/>
+[RDF 1.2 N-Quads](https://www.w3.org/TR/rdf12-n-quads/). Gregg Kellogg; Dominik Tomaszuk. W3C. 20 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-quads/>
 
 [RDF12-N-TRIPLES]
 
-[RDF 1.2 N-Triples](https://www.w3.org/TR/rdf12-n-triples/). Gregg Kellogg; Dominik Tomaszuk. W3C. 23 July 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-triples/>
+[RDF 1.2 N-Triples](https://www.w3.org/TR/rdf12-n-triples/). Gregg Kellogg; Dominik Tomaszuk. W3C. 22 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-triples/>
 
 [RDF12-NEW]
 
@@ -1592,19 +1597,19 @@ See [Security Considerations](https://www.w3.org/TR/rdf12-concepts/#security) in
 
 [RDF12-PRIMER]
 
-[RDF 1.2 Primer](https://www.w3.org/TR/rdf12-primer/). Pierre-Antoine Champin; Niklas Lindström. W3C. 16 April 2026. DNOTE. URL: <https://www.w3.org/TR/rdf12-primer/>
+[RDF 1.2 Primer](https://www.w3.org/TR/rdf12-primer/). Pierre-Antoine Champin; Niklas Lindström. W3C. 4 December 2026. DNOTE. URL: <https://www.w3.org/TR/rdf12-primer/>
 
 [RDF12-SCHEMA]
 
-[RDF 1.2 Schema](https://www.w3.org/TR/rdf12-schema/). Dominik Tomaszuk. W3C. 28 March 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-schema/>
+[RDF 1.2 Schema](https://www.w3.org/TR/rdf12-schema/). Dominik Tomaszuk. W3C. 23 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-schema/>
 
 [RDF12-TRIG]
 
-[RDF 1.2 TriG](https://www.w3.org/TR/rdf12-trig/). Gregg Kellogg; Dominik Tomaszuk. W3C. 12 June 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-trig/>
+[RDF 1.2 TriG](https://www.w3.org/TR/rdf12-trig/). Gregg Kellogg; Dominik Tomaszuk. W3C. 26 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-trig/>
 
 [RDF12-XML]
 
-[RDF 1.2 XML Syntax](https://www.w3.org/TR/rdf12-xml/). Gregg Kellogg; Jerven Bolleman. W3C. 18 June 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-xml/>
+[RDF 1.2 XML Syntax](https://www.w3.org/TR/rdf12-xml/). Gregg Kellogg; Jerven Bolleman. W3C. 25 October 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-xml/>
 
 [RIF-OVERVIEW]
 
@@ -1624,7 +1629,7 @@ See [Security Considerations](https://www.w3.org/TR/rdf12-concepts/#security) in
 
 [SPARQL12-GRAPH-STORE-PROTOCOL]
 
-[SPARQL 1.2 Graph Store Protocol](https://www.w3.org/TR/sparql12-graph-store-protocol/). Andy Seaborne; Thomas Pellissier Tanon. W3C. 19 December 2024. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-graph-store-protocol/>
+[SPARQL 1.2 Graph Store Protocol](https://www.w3.org/TR/sparql12-graph-store-protocol/). Andy Seaborne; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-graph-store-protocol/>
 
 [SPARQL12-NEW]
 
@@ -1632,31 +1637,31 @@ See [Security Considerations](https://www.w3.org/TR/rdf12-concepts/#security) in
 
 [SPARQL12-PROTOCOL]
 
-[SPARQL 1.2 Protocol](https://www.w3.org/TR/sparql12-protocol/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 23 July 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-protocol/>
+[SPARQL 1.2 Protocol](https://www.w3.org/TR/sparql12-protocol/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 20 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-protocol/>
 
 [SPARQL12-QUERY]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 20 August 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 [SPARQL12-RESULTS-CSV-TSV]
 
-[SPARQL 1.2 Query Results CSV and TSV Formats](https://www.w3.org/TR/sparql12-results-csv-tsv/). Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 23 July 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-csv-tsv/>
+[SPARQL 1.2 Query Results CSV and TSV Formats](https://www.w3.org/TR/sparql12-results-csv-tsv/). Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-csv-tsv/>
 
 [SPARQL12-RESULTS-JSON]
 
-[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 13 August 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
+[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 9 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
 
 [SPARQL12-RESULTS-XML]
 
-[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 27 December 2024. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
+[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
 
 [SPARQL12-SERVICE-DESCRIPTION]
 
-[SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/). Ruben Taelman; Gregory Williams. W3C. 23 April 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-service-description/>
+[SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/). Ruben Taelman; Gregory Williams. W3C. 2 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-service-description/>
 
 [SPARQL12-UPDATE]
 
-[SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 12 June 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
+[SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 25 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
 
 [SWBP-XSCH-DATATYPES]
 
@@ -1714,6 +1719,10 @@ Permalink exported
 **Referenced in:**
 
 - Not referenced in this document.
+
+**Possible linking syntaxes:**
+
+-
 
 Permalink
 
@@ -2175,6 +2184,7 @@ Permalink
 **Referenced in:**
 
 - § 4. Notation and Terminology (2)
+- § 5.1 Blank nodes
 - § 8.1.1 Patterns of RDF entailment (2)
 - § 9.2.1 Patterns of RDFS entailment (2)
 

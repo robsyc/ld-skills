@@ -3,7 +3,7 @@ title: "SHACL 1.2 User Interfaces"
 source: https://w3c.github.io/data-shapes/shacl12-ui/
 family: shacl
 version: "1.2"
-fetched: 2026-12-07
+fetched: 2026-12-14
 ---
 
 # SHACL 1.2 User Interfaces
@@ -133,6 +133,18 @@ fetched: 2026-12-07
 This specification describes Shapes Constraint Language (SHACL) User
 Interfaces.
 
+SHACL, the Shapes Constraint Language, is a language for describing the
+structure of RDF graphs. SHACL may be used for a variety of purposes
+such as validating, inferencing, modeling domains, generating
+ontologies to inform other agents, building user interfaces, generating
+code, and integrating data.
+
+SHACL UI defines a complementary vocabulary and rendering model for
+generating user interfaces from SHACL shapes. It introduces UI-specific
+concepts and processing rules for determining widgets, resolving labels,
+and grouping and ordering the components used to view and edit RDF
+resources.
+
 This specification is published by the [Data Shapes Working Group](https://www.w3.org/groups/wg/data-shapes).
 
 ### SHACL Specifications
@@ -198,9 +210,10 @@ describing the structure, constraints, labels, and presentation-relevant metadat
 RDF data.
 
 SHACL User Interfaces are defined by this specification as a complementary vocabulary and rendering model for
-generating forms from SHACL shapes. It introduces UI-specific concepts and processing rules for
-determining widgets, resolving labels, and grouping and ordering the form components used to manage
-RDF resources.
+generating user interfaces from SHACL shapes. It introduces UI-specific
+concepts and processing rules for determining widgets, resolving labels,
+and grouping and ordering the components used to view and edit RDF
+resources.
 
 Existing SHACL shapes and RDF data can be used to generate functional forms without additional
 SHACL UI annotations. SHACL UI annotations allow authors to provide more specific rendering

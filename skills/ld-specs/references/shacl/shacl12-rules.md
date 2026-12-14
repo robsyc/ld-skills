@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/shacl12-rules/
 family: shacl
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-12-07
-fetched: 2026-12-07
+spec_date: 2026-12-14
+fetched: 2026-12-14
 ---
 
 # SPARQL 1.2 RL
@@ -2532,12 +2532,12 @@ Notes:
 | `[71]`  | `PropertyListNotEmptyPattern`   | ::= | `( VerbPath \| Var ) ObjectListPattern ( ';' ( ( VerbPath \| Var ) ObjectListPattern )? )*`                                                                                                              |
 | `[72]`  | `ObjectListPattern`             | ::= | `ObjectPattern ( ',' ObjectPattern )*`                                                                                                                                                                   |
 | `[73]`  | `ObjectPattern`                 | ::= | `GraphNodePattern AnnotationPattern`                                                                                                                                                                     |
-| `[74]`  | `TriplesNodePattern`            | ::= | `CollectionPattern \| BlankNodePropertyListPattern`                                                                                                                                                      |
-| `[75]`  | `BlankNodePropertyListPattern`  | ::= | `'[' PropertyListNotEmptyPattern ']'`                                                                                                                                                                    |
-| `[76]`  | `CollectionPattern`             | ::= | `'(' GraphNodePattern+ ')'`                                                                                                                                                                              |
-| `[77]`  | `AnnotationPattern`             | ::= | `( Reifier \| AnnotationBlockPattern )*`                                                                                                                                                                 |
-| `[78]`  | `AnnotationBlockPattern`        | ::= | `'{\|' PropertyListNotEmptyPattern '\|}'`                                                                                                                                                                |
-| `[79]`  | `GraphNodePattern`              | ::= | `VarOrRDFTerm \| TriplesNodePattern \| ReifiedTriple`                                                                                                                                                    |
+| `[74]`  | `GraphNodePattern`              | ::= | `VarOrRDFTerm \| TriplesNodePattern \| ReifiedTriple`                                                                                                                                                    |
+| `[75]`  | `TriplesNodePattern`            | ::= | `CollectionPattern \| BlankNodePropertyListPattern`                                                                                                                                                      |
+| `[76]`  | `BlankNodePropertyListPattern`  | ::= | `'[' PropertyListNotEmptyPattern ']'`                                                                                                                                                                    |
+| `[77]`  | `CollectionPattern`             | ::= | `'(' GraphNodePattern+ ')'`                                                                                                                                                                              |
+| `[78]`  | `AnnotationPattern`             | ::= | `( Reifier \| AnnotationBlockPattern )*`                                                                                                                                                                 |
+| `[79]`  | `AnnotationBlockPattern`        | ::= | `'{\|' PropertyListNotEmptyPattern '\|}'`                                                                                                                                                                |
 | `[80]`  | `Reifier`                       | ::= | `'~' ReifierId?`                                                                                                                                                                                         |
 | `[81]`  | `ReifierId`                     | ::= | `Var \| iri \| BlankNode`                                                                                                                                                                                |
 | `[82]`  | `ReifiedTriple`                 | ::= | `'<<' ReifiedTripleSubject Verb ReifiedTripleObject Reifier? '>>'`                                                                                                                                       |
@@ -2643,13 +2643,46 @@ characters used.
 | `U+005C` | `\`   | Backslash       |
 
 ## A. Translation of SPARQL-RL to SPARQL
-> **Issue:**
->
-> > **Issue:**
-> >
-> > [Issue 1303](https://github.com/w3c/data-shapes/issues/1303): SRL: Provide an algorithm to show a translation of SRL to SPARQL Query [SPARQL-RL](https://github.com/w3c/data-shapes/issues/?q=is%3Aissue+is%3Aopen+label%3A%22SPARQL-RL%22)
->
-> Provide an algorithm to show a translation of SPARQL-RL to SPARQL Query.
+
+*This section is non-normative.*
+
+A well-formed rule can be translated into a [SPARQL `CONSTRUCT` query](https://www.w3.org/TR/sparql12-query/#construct),
+such that executing the query produces the
+triples given by `evalRule(R, G, GD)` of 6.5 Evaluation of a Rule (§6.5).
+The note [Translation of SPARQL-RL to SPARQL](https://www.w3.org/TR/sparql12-rl/ast-to-construct.html) gives the translation algorithm, with worked examples and notes on
+correctness; this appendix is an overview.
+
+The translation process calculates a [group graph pattern](https://www.w3.org/TR/sparql12-query/#GroupPatterns) by translating each rule element of the rule body.
+Every query is executed on the same RDF dataset: the default graph is
+the graph an ordinary rule body matches — the evaluation graph during rule set evaluation — and a
+named graph, *baseRef*, holds the base graph.
+
+It has to take into account the fact that a `FILTER` in a SPARQL
+group graph pattern applies to the whole group, whereas a rule element applies at its position in the rule body.
+Where the difference is observable, the translation captures the
+SPARQL-RL scope requirement by putting the pattern translated so far
+into a nested [group graph pattern](https://www.w3.org/TR/sparql12-query/#GroupPatterns) (`closeGroupPattern` in the table below).
+This is required for assignment elements and group elements: it protects their `FILTER(BOUND(...))` guards.
+For the other elements,
+the §4.2 Well-formedness Conditions make the
+direct translation correct.
+
+*Correspondence between SPARQL\-RL and SPARQL*
+
+| SPARQL-RL                                                                                                                               | SPARQL                                                                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| rule head                                                                           | the `CONSTRUCT` template, unchanged                                                                                                               |
+| rule body, `rule.evalground` *false*                                                | the group graph pattern of the `WHERE` clause                                                                                                     |
+| rule body, `rule.evalground` *true*                                                 | the group graph pattern of the `WHERE` clause, enclosed in `GRAPH *baseRef* { ... }`                                                              |
+| triple pattern element                                                 | a triple pattern in the group, unchanged                                                                                                          |
+| filter element                                                                 | `FILTER(expr)`, in place                                                                                                                          |
+| negation element, `negation.evalground` *false*                              | `FILTER NOT EXISTS { inner }`, in place                                                                                                           |
+| negation element, `negation.evalground` *true*                               | `FILTER NOT EXISTS { GRAPH baseRef { inner } }`, in place                                                                                         |
+| assignment element `SET(?v := expr)`                                       | `BIND(expr AS ?v) FILTER(BOUND(?v))`, then `closeGroupPattern`                                                                                    |
+| group element                                                                   | a sub-`SELECT` joined on the group keys, followed by guard filters, then `closeGroupPattern` |
+| [blank node](https://www.w3.org/TR/rdf12-concepts/#dfn-blank-node) in the rule body | unchanged: SPARQL matches a blank node in a pattern as a variable                                                                                 |
+| [blank node](https://www.w3.org/TR/rdf12-concepts/#dfn-blank-node) in the rule head | unchanged: `CONSTRUCT` creates a fresh blank node for each solution                                                                               |
+| expression                                                                         | unchanged                                                                                                                                         |
 
 ## B. Example Imports Algorithm
 
@@ -2946,8 +2979,10 @@ particularly whether authorization measures are needed for access to the data.
 - [SPARQL12-QUERY] defines the following:
   * Effective boolean value
   * FILTER operation of SPARQL
+  * group graph pattern
   * solution mapping
   * SPARQL Aggregation
+  * SPARQL CONSTRUCT query
   * SPARQL Count
   * SPARQL expressions
   * SPARQL graph pattern matching
@@ -3031,6 +3066,7 @@ Permalink
 **Referenced in:**
 
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5) (6) (7)
+- § A. Translation of SPARQL-RL to SPARQL
 
 Permalink
 
@@ -3070,6 +3106,7 @@ Permalink
 - § 4.3 Rule Dependency (2)
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.7.1 Determining the Dependencies (2)
+- § A. Translation of SPARQL-RL to SPARQL
 
 Permalink
 
@@ -3080,6 +3117,7 @@ Permalink
 - § 4.2.4 Well-formed Rules (2)
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.3 Evaluation of an Expression
+- § A. Translation of SPARQL-RL to SPARQL
 
 Permalink
 
@@ -3092,6 +3130,7 @@ Permalink
 - § 4.3 Rule Dependency (2) (3) (4) (5)
 - § 4.4 Stratification
 - § 6.7.1 Determining the Dependencies (2)
+- § A. Translation of SPARQL-RL to SPARQL (2)
 
 Permalink
 
@@ -3112,6 +3151,7 @@ Permalink
 - § 4.2.4 Well-formed Rules
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.3 Evaluation of an Expression
+- § A. Translation of SPARQL-RL to SPARQL (2)
 
 Permalink
 
@@ -3180,6 +3220,7 @@ Permalink
 - § 4.2.3 Use of Blank Nodes (2)
 - § 4.2.4 Well-formed Rules
 - § 4.4 Stratification
+- § A. Translation of SPARQL-RL to SPARQL (2)
 
 Permalink
 
@@ -3189,6 +3230,7 @@ Permalink
 - § 4.1 Elements of the Abstract Syntax
 - § 4.2.2 In-use Variables (2)
 - § 4.2.4 Well-formed Rules
+- § A. Translation of SPARQL-RL to SPARQL
 
 Permalink
 
@@ -3211,6 +3253,7 @@ Permalink
 - § 4.2.2 In-use Variables (2) (3) (4)
 - § 4.2.3 Use of Blank Nodes (2) (3)
 - § 4.2.4 Well-formed Rules (2) (3)
+- § A. Translation of SPARQL-RL to SPARQL (2)
 
 Permalink
 
@@ -3225,6 +3268,7 @@ Permalink
 - § 4.3 Rule Dependency
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.5 Evaluation of a Rule
+- § A. Translation of SPARQL-RL to SPARQL (2)
 
 Permalink
 
@@ -3238,6 +3282,7 @@ Permalink
 - § 4.2.4 Well-formed Rules
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.5 Evaluation of a Rule (2)
+- § A. Translation of SPARQL-RL to SPARQL (2) (3) (4) (5)
 
 Permalink
 
@@ -3324,6 +3369,7 @@ Permalink
 - § 6. Rule Set Evaluation
 - § 6.1 Evaluation Definitions
 - § 6.5 Evaluation of a Rule
+- § A. Translation of SPARQL-RL to SPARQL
 
 Permalink
 
@@ -3340,6 +3386,7 @@ Permalink
 **Referenced in:**
 
 - § 4.1 Elements of the Abstract Syntax (2) (3) (4) (5)
+- § A. Translation of SPARQL-RL to SPARQL
 
 Permalink
 
@@ -3418,6 +3465,7 @@ Permalink
 - § 4.2.4 Well-formed Rules
 - § 5. Relationship between SPARQL-RL and SPARQL
 - § 6.2 Preparation for Evaluation
+- § A. Translation of SPARQL-RL to SPARQL
 
 Permalink
 
@@ -3559,6 +3607,7 @@ Permalink
 **Referenced in:**
 
 - § 6.1 Evaluation Definitions
+- § A. Translation of SPARQL-RL to SPARQL
 
 Permalink
 
@@ -3664,6 +3713,7 @@ Permalink
 - § 4.2 Well-formedness Conditions
 - § 4.2.3 Use of Blank Nodes
 - § 6.1 Evaluation Definitions
+- § A. Translation of SPARQL-RL to SPARQL (2)
 
 Permalink
 
@@ -3795,6 +3845,12 @@ Permalink
 
 **Referenced in:**
 
+- § A. Translation of SPARQL-RL to SPARQL (2)
+
+Permalink
+
+**Referenced in:**
+
 - § 3.6 Grouping and Aggregation
 - § 4.1 Elements of the Abstract Syntax (2)
 - § 4.2.1 In-scope Variables
@@ -3808,6 +3864,12 @@ Permalink
 **Referenced in:**
 
 - § 6.4 Evaluation of an Aggregate Function
+
+Permalink
+
+**Referenced in:**
+
+- § A. Translation of SPARQL-RL to SPARQL
 
 Permalink
 

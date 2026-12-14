@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/sparql12-query/
 family: sparql
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-12-01
-fetched: 2026-12-07
+spec_date: 2026-12-11
+fetched: 2026-12-14
 ---
 
 # SPARQL 1.2 Query Language
@@ -3429,8 +3429,8 @@ SPARQL does not define a total ordering of all possible RDF terms. Implementatio
 define total ordering through §17.3.1 Operator Extensibility. Here are a few examples
 of pairs of terms for which the relative order is undefined:
 
-- "a" and "a"@en_gb (a literal with datatype `xsd:string` and a literal with a language tag)
-- "a"@en_gb and "b"@en_gb (two literals with language tags)
+- "a" and "a"@en-GB (a literal with datatype `xsd:string` and a literal with a language tag)
+- "a"@en-GB and "b"@en-GB (two literals with language tags)
 - "a" and "1"^^xsd:integer (a literal with datatype `xsd:string` and a literal with a supported
   datatype)
 - "1"^^my:integer and "2"^^my:integer (two unsupported datatypes)
@@ -5158,7 +5158,7 @@ testing for the datatype of the literal being either `rdf:langString` or `rdf:di
 | Expression                         | Result  |
 | ---------------------------------- | ------- |
 | `hasLANG("abc"@en)`                | `true`  |
-| `hasLANG("abc@"en--ltr)`           | `true`  |
+| `hasLANG("abc"@en--ltr)`           | `true`  |
 | `hasLANG("تصميم المواقع"@ar--rtl)` | `true`  |
 | `hasLANG(1)`                       | `false` |
 | `hasLANG(<http://example/>)`       | `false` |
@@ -5178,7 +5178,7 @@ testing for the datatype of the literal being `rdf:dirLangString`.
 | Expression                            | Result  |
 | ------------------------------------- | ------- |
 | `hasLANGDIR("abc"@en)`                | `false` |
-| `hasLANGDIR("abc@"en--ltr)`           | `true`  |
+| `hasLANGDIR("abc"@en--ltr)`           | `true`  |
 | `hasLANGDIR("تصميم المواقع"@ar--rtl)` | `true`  |
 | `hasLANGDIR(1)`                       | `false` |
 | `hasLANGDIR(<http://example/>)`       | `false` |
@@ -5338,7 +5338,7 @@ The argument `baseDirection` *MUST* be either `"ltr"` or `"rtl"`.
 | ---------------------------------- | --------------- |
 | `STRLANGDIR("abc", "en", "ltr")`   | `"abc"@en--ltr` |
 | `STRLANGDIR("abc", "en", "LTR")`   | *error*         |
-| `STRLANGDIR("قطة", "ar", "rtl")`   | "قطة"@ar--rlt   |
+| `STRLANGDIR("قطة", "ar", "rtl")`   | "قطة"@ar--rtl   |
 | `STRLANGDIR("abc", "en", "")`      | *error*         |
 | `STRLANGDIR("abc", "", "ltr")`     | *error*         |
 | `STRLANGDIR(123, "", "ltr")`       | *error*         |
@@ -9505,7 +9505,7 @@ TODO
 
 [SPARQL12-Query]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 [SPARQL12-Update]
 
@@ -9595,7 +9595,7 @@ TODO
 
 [SPARQL12-RESULTS-JSON]
 
-[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
+[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 9 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
 
 [SPARQL12-RESULTS-XML]
 
@@ -9603,7 +9603,7 @@ TODO
 
 [SPARQL12-SERVICE-DESCRIPTION]
 
-[SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/). Ruben Taelman; Gregory Williams. W3C. 18 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-service-description/>
+[SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/). Ruben Taelman; Gregory Williams. W3C. 2 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-service-description/>
 
 Permalink
 
