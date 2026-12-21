@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/sparql12-entailment/
 family: sparql
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-04-09
-fetched: 2026-11-23
+spec_date: 2026-12-17
+fetched: 2026-12-21
 ---
 
 # SPARQL 1.2 Entailment Regimes
@@ -24,56 +24,56 @@ fetched: 2026-11-23
   - 1.2 Effects of Different Entailment Regimes
   - 1.3 Extensions to Basic Graph Pattern Matching
   - 1.4 Parts of an Entailment Regime
-- 2 RDF Entailment Regime
-- 3 General Notes on Entailment Regimes (Informative)
-  - 3.1 Blank Nodes in the Queried Graph
-  - 3.2 Answers from Axiomatic Triples
-  - 3.3 Literals in the Subject Position
-  - 3.4 Boolean Queries
-  - 3.5 Aggregates and Blank Nodes
-- 4 RDFS Entailment Regime
-  - 4.1 Inconsistencies (Informative)
-    - 4.1.1 Effects of Unchecked Inconsistencies
-- 5 D-Entailment Regime
-  - 5.1 The D-Entailment Regime
-  - 5.2 XML Schema Datatypes and Canonical Lexical Representations
-- 6 OWL 2 RDF-Based Semantics Entailment Regime
-  - 6.1 Entailments under the OWL 2 RDF-Based Semantics (Informative)
-  - 6.2 Restriction on Solutions
-  - 6.3 Computing Query Answers under the RDF-Based Semantics (Informative)
-  - 6.4 OWL 2 Profiles and Entailment Checkers
-    - 6.4.1 OWL 2 DL
-    - 6.4.2 The OWL 2 EL Profile
-    - 6.4.3 The OWL 2 QL Profile
-    - 6.4.4 The OWL 2 RL Profile
-    - 6.4.5 Computing Query Answers for the OWL 2 RL Profile with RDF-Based Semantics (Informative)
-- 7 OWL 2 Direct Semantics Entailment Regime
-  - 7.1 Introduction
-    - 7.1.1 OWL Import Directives
-    - 7.1.2 Extended Grammar for OWL 2 Direct Semantics BGPs
-    - 7.1.3 Variable Typing
-  - 7.2 The OWL 2 Direct Semantics Entailment Regime
-  - 7.3 Restrictions on Solutions (Informative)
-    - 7.3.1 BGP Constraints for OWL 2 DL
-    - 7.3.2 Queries with Variables in Literal Positions
-  - 7.4 Higher-Order Queries (Informative)
-  - 7.5 OWL 2 Entailment Checkers and Profiles
-- 8 RIF Core Entailment
-  - 8.1 (Simple) RIF Core Entailment Regime
-  - 8.2 Custom Rulesets for Common Vocabulary Interpretations (Informative)
-  - 8.3 Finite Answer Set Conditions (Informative)
-  - 8.4 Referencing a RIF Document
-    - 8.4.1 Semantics of rif:usedWithProfile
-    - 8.4.2 Dereferencing RIF Documents (Informative)
-- 9 Entailment Regimes and Data Sets (Informative)
-- 10 Entailment Regimes and Property Paths (Informative)
-  - 10.1 Limitations of Property Paths in Combination with Entailment Regimes
-- 11 Entailment Regimes and Updates (Informative)
-- 12 Appendix: Mapping from BGPs to the extended OWL 2 Structural Specification
-  - 12.1 Parsing BGPs into Objects of the Extended OWL 2 Structural Specification
-- 13 Appendix: Proofs
-- 14 Conformance
-  - 14.1 Conformance
+- 2 Conformance
+  - 2.1 Conformance
+- 3 RDF Entailment Regime
+- 4 General Notes on Entailment Regimes (Informative)
+  - 4.1 Blank Nodes in the Queried Graph
+  - 4.2 Answers from Axiomatic Triples
+  - 4.3 Literals in the Subject Position
+  - 4.4 Boolean Queries
+  - 4.5 Aggregates and Blank Nodes
+- 5 RDFS Entailment Regime
+  - 5.1 Inconsistencies (Informative)
+    - 5.1.1 Effects of Unchecked Inconsistencies
+- 6 D-Entailment Regime
+  - 6.1 The D-Entailment Regime
+  - 6.2 XML Schema Datatypes and Canonical Lexical Representations
+- 7 OWL 2 RDF-Based Semantics Entailment Regime
+  - 7.1 Entailments under the OWL 2 RDF-Based Semantics (Informative)
+  - 7.2 Restriction on Solutions
+  - 7.3 Computing Query Answers under the RDF-Based Semantics (Informative)
+  - 7.4 OWL 2 Profiles and Entailment Checkers
+    - 7.4.1 OWL 2 DL
+    - 7.4.2 The OWL 2 EL Profile
+    - 7.4.3 The OWL 2 QL Profile
+    - 7.4.4 The OWL 2 RL Profile
+    - 7.4.5 Computing Query Answers for the OWL 2 RL Profile with RDF-Based Semantics (Informative)
+- 8 OWL 2 Direct Semantics Entailment Regime
+  - 8.1 Introduction
+    - 8.1.1 OWL Import Directives
+    - 8.1.2 Extended Grammar for OWL 2 Direct Semantics BGPs
+    - 8.1.3 Variable Typing
+  - 8.2 The OWL 2 Direct Semantics Entailment Regime
+  - 8.3 Restrictions on Solutions (Informative)
+    - 8.3.1 BGP Constraints for OWL 2 DL
+    - 8.3.2 Queries with Variables in Literal Positions
+  - 8.4 Higher-Order Queries (Informative)
+  - 8.5 OWL 2 Entailment Checkers and Profiles
+- 9 RIF Core Entailment
+  - 9.1 (Simple) RIF Core Entailment Regime
+  - 9.2 Custom Rulesets for Common Vocabulary Interpretations (Informative)
+  - 9.3 Finite Answer Set Conditions (Informative)
+  - 9.4 Referencing a RIF Document
+    - 9.4.1 Semantics of rif:usedWithProfile
+    - 9.4.2 Dereferencing RIF Documents (Informative)
+- 10 Entailment Regimes and Data Sets (Informative)
+- 11 Entailment Regimes and Property Paths (Informative)
+  - 11.1 Limitations of Property Paths in Combination with Entailment Regimes
+- 12 Entailment Regimes and Updates (Informative)
+- 13 Appendix: Mapping from BGPs to the extended OWL 2 Structural Specification
+  - 13.1 Parsing BGPs into Objects of the Extended OWL 2 Structural Specification
+- 14 Appendix: Proofs
 - 15 Privacy Considerations
 - 16 Security Considerations
 - 17 Internationalization Considerations
@@ -110,7 +110,7 @@ use of SPARQL's extension point for basic graph pattern matching. In order to sa
 specifies conditions that limit the number of entailments that contribute solutions for a basic graph pattern. For example, only a finite number of the infinitely many axiomatic triples can
 contribute solutions under the RDF Schema entailment regime. The entailment relations used in this document are common semantic web entailment relations: [RDF entailment](https://www.w3.org/TR/rdf12-semantics/#rdf_entail), [RDF Schema entailment](https://www.w3.org/TR/rdf12-semantics/#rdfs_entailment), [D-Entailment](https://www.w3.org/TR/rdf12-semantics/#D_entailment), [OWL 2 RDF-Based Semantics entailment](https://www.w3.org/TR/owl2-rdf-based-semantics/#Satisfaction.2C_Consistency_and_Entailment), [OWL 2 Direct Semantics entailment](https://www.w3.org/TR/owl2-direct-semantics/#Inference_Problems), and [RIF-Simple entailment](https://www.w3.org/TR/rif-rdf-owl/#def-simple-entails).
 
-References to RDF or RDFS entailment rules from the [RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/) specification are used in Section 1.2 (§1.2), 3.1 (§3.1), 3.2 (§3.2), and 4.1 (§4.1) in an informative way and implementations are not expected to
+References to RDF or RDFS entailment rules from the [RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/) specification are used in Section 1.2 (§1.2), 3.1 (§4.1), 3.2 (§4.2), and 4.1 (§5.1) in an informative way and implementations are not expected to
 implement these rules as they are used here.
 
 ### 1.1 Document Conventions
@@ -262,7 +262,7 @@ specified and used on the semantic web such as RDF(S) entailment or OWL Direct S
 
 SPARQL Query further defines [a set of conditions](https://www.w3.org/TR/sparql12-query/#sparqlBGPExtend) for extensions of the basic graph pattern matching. These conditions do
 not cover the case of inconsistent graphs. An inconsistent graph is one for which no interpretation exists that satisfies all conditions of the semantics that is used. The issue is discussed
-in more detail in Section 3.1 (§4.1), which also provides an example for an RDFS-inconsistent graph. Since inconsistent graphs entail any triple, special care has to
+in more detail in Section 3.1 (§5.1), which also provides an example for an RDFS-inconsistent graph. Since inconsistent graphs entail any triple, special care has to
 be taken to address the situation. The effect of a query on an inconsistent graph is covered by the particular entailment regimes and, for each regime, the relevant details can be found in
 the corresponding section for that entailment regime. The SPARQL Query conditions for using a logical entailment relation E, such as RDFS entailment, instead of subgraph matching for the case
 of a consistent active graph are repeated below for clarity. An overview of how the different entailment regimes satisfy these conditions follows.
@@ -286,7 +286,7 @@ of a consistent active graph are repeated below for clarity. An overview of how 
    and *SHOULD* provide further conditions to prevent trivial infinite answers as appropriate to the regime.
 
 This specification does not change any of the existing entailment relations, but rather defines the vocabulary from which possible answers can be taken and defines certain conditions which
-guarantee that query answers are finite for most entailment regimes herein (with the exception of RIF, where finiteness is not always guaranteed, see details below in Section 8.3 (§8.3)). The set of legal graphs, i.e., graphs that can be queried, is also unrestricted apart from the restriction to graphs that are legal under the entailment
+guarantee that query answers are finite for most entailment regimes herein (with the exception of RIF, where finiteness is not always guaranteed, see details below in Section 8.3 (§9.3)). The set of legal graphs, i.e., graphs that can be queried, is also unrestricted apart from the restriction to graphs that are legal under the entailment
 regime in question. For example, under the RDFS entailment regime, one can query all legal RDF graphs, while under OWL 2 Direct Semantics, one can query all graphs that correspond to legal
 OWL 2 DL ontologies. Further, it is defined which queries are legal and how illegal queries, illegal graphs, and inconsistencies are handled. All defined entailment regimes satisfy the above
 conditions as follows:
@@ -321,7 +321,18 @@ Each entailment regime is defined in a table describing the following items:
 - **Inconsistency**: Defines what happens if the queried graph is inconsistent under the used semantics.
 - **Query Answers**: Defines how a basic graph pattern is evaluated, i.e., what the solutions are for a given graph and basic graph pattern of a query.
 
-## 2. RDF Entailment Regime
+## 2. Conformance
+
+As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.
+
+The key words *MAY*, *MUST*, and *SHOULD* in this document
+are to be interpreted as described in [BCP 14](https://www.rfc-editor.org/info/bcp14) [RFC2119] [RFC8174]
+when, and only when, they appear in all
+capitals, as shown here.
+
+### 2.1 Conformance
+
+## 3. RDF Entailment Regime
 
 RDF entailment is closest to simple entailment in that it provides only a few additional answers.
 Because RDF entailment includes disjoint datatypes inconsistency is possible. Also there is an
@@ -348,13 +359,13 @@ necessarily finite. The next step defines which of the possible answers are actu
 triples that are entailed by the Skolemized scoping graph (C1). This limits infinite answers from blank nodes, while still preserving most users' expectations of the cardinality of the answers.
 Condition (C2) further makes sure that the query answer contains only finitely many of the axiomatic triples. The two restrictions are further explained in the next section.
 
-## 3. General Notes on Entailment Regimes (Informative)
+## 4. General Notes on Entailment Regimes (Informative)
 
 The entailment regimes defined in this document are all defined analogously to the RDF entailment regime above. This section explains, therefore, the rationale behind the definition and the
 conditions (C1) and (C2), which are to a large extent shared among all the defined entailment regimes. Possible differences or additional constraints for the following regimes are defined in
 the respective sections.
 
-### 3.1 Blank Nodes in the Queried Graph
+### 4.1 Blank Nodes in the Queried Graph
 
 The third condition for extensions of basic graph pattern matching requires that if blank node names are returned as bindings for a variable, then the same blank
 node name occurs in different solutions only if it corresponds to the same blank node in the graph. To illustrate why this is required, consider the following graphs, which are also
@@ -437,7 +448,7 @@ implementation technique. Thus, one can use materialization in which the saturat
 to implement complete RDFS reasoning [HORST05], although only mappings that instantiate the BGP into well-formed such RDF triples can constitute
 solutions. Instead of materializing inferences, techniques based on query rewriting are equally possible to implement the regime.
 
-### 3.2 Answers from Axiomatic Triples
+### 4.2 Answers from Axiomatic Triples
 
 The following example mainly illustrates the use of condition (C2). Consider the query
 
@@ -487,7 +498,7 @@ The possible answers μ2 to μ5 are considered here in greater detail. Since all
 Similar arguments as for `rdf:_2` can be used for `rdf:_n` with n > 2. Thus the query answer contains `ex:b`, `rdf:_1`, and the subjects of
 RDF axiomatic triples of the form `X rdf:type rdf:Property` with `X` in rdfV-Minus.
 
-### 3.3 Literals in the Subject Position
+### 4.3 Literals in the Subject Position
 
 Please note that solution mappings that map variables that occur in the subject position of the basic graph pattern BGP to literals will not be returned as solutions. Indeed, although
 there might be a pattern instance mapping P for the solution mapping such that P(BGP) is RDF entailed by the queried graph, but P(BGP) is not well-formed as required
@@ -510,7 +521,7 @@ in a triple that is not a valid RDF triple.
 Please note that triples with literals in the subject positions are currently not considered well-formed RDF, but this [might change in future versions of RDF](https://www.w3.org/TR/sparql12-query/#sparqlTriplePatterns). If literals were allowed in the subject position, condition (C2) would still
 guarantee finite answers.
 
-### 3.4 Boolean Queries
+### 4.4 Boolean Queries
 
 The two conditions (C1) and (C2) also have an effect on the answers to Boolean queries. For Boolean queries that contain variables, e.g.,
 
@@ -533,7 +544,7 @@ variables in the query, only (C1) is relevant in this case. Since neither the BG
 Note that even though `rdf:_n` is not in rdfV-Minus for any `n`, this means that queries such as `ASK { rdf:_n a rdf:Property }` will always be answered
 with `yes` (true) even if `rdf:_n` does not occur in the scoping graph.
 
-### 3.5 Aggregates and Blank Nodes
+### 4.5 Aggregates and Blank Nodes
 
 SPARQL 1.1 Query allows for aggregates in queries such as `COUNT`, `MIN`, etc. Aggregates apply expressions over groups of solutions, e.g., by counting the number of
 solutions. Thus, aggregation is layered on top of basic graph pattern matching and all solutions computed for the basic graph pattern of the query and the entailment regime in use are passed
@@ -592,7 +603,7 @@ this would mean that in general the entailment regimes must be modified to retur
 such modified entailment regime for RDF(S) one could get less results than with simple entailment. For example, if no blank nodes were to be returned, then the books would have just one
 author under non-simple entailment.
 
-## 4. RDFS Entailment Regime
+## 5. RDFS Entailment Regime
 
 Under RDFS entailment there are more entailments than with just RDF, which result in possibly more query answers. RDF graphs can again be inconsistent under RDFS interpretations.
 The restrictions to guarantee finite query answers are the same as for
@@ -613,7 +624,7 @@ As under RDF entailment, answers under RDFS entailment are defined in a two-stag
 such that instantiating the basic graph patterns with them results in RDF triples that are RDFS entailed by the queried graph. To obtain always a finite set of answers, analogous conditions
 (C1) and (C2) as for the RDF entailment regime are used.
 
-### 4.1 Inconsistencies (Informative)
+### 5.1 Inconsistencies (Informative)
 
 An RDFS-inconsistent graph [RDFS entails](https://www.w3.org/TR/rdf12-semantics/#rdfs_entailment) any graph, but there are limited
 possibilities to express an inconsistency in RDFS. Every inconsistency is due to a literal of type rdf:XMLLiteral, where the lexical form is a malformed XML string, e.g.,
@@ -649,7 +660,7 @@ Here we can derive an inconsistency as follows:
 
 At this point, the inconsistency can be detected since `"<"` is not a valid lexical form for an RDF XML literal and has to be interpreted as some element that is NOT in `rdfs:Literal`, but at the same time it should be of type `rdfs:Literal`. The triple derived last is characteristic for an RDFS inconsistency.
 
-#### 4.1.1 Effects of Unchecked Inconsistencies
+#### 5.1.1 Effects of Unchecked Inconsistencies
 
 Please note that the above definition of the RDFS entailment regimes does not require that systems *MUST* generate an error or
 a warning in the case of an inconsistency, but systems *MAY* generate an error or warning.
@@ -691,7 +702,7 @@ can be executed by dispatching BGP1 and BGP2 in parallel to some processing elem
 of HTTP for streaming results places some constraints on what can be done, e.g., the error or success code must be transmitted before starting streaming the results. However, discovering
 the inconsistency from the dispatched processors might be too late for the main processor to communicate the error back to the client in a conformant manner.
 
-## 5. D-Entailment Regime
+## 6. D-Entailment Regime
 
 The D-entailment regime is defined for datatyped interpretations, which give semantics to datatypes. A [datatype](https://www.w3.org/TR/rdf12-concepts/#section-Datatypes) is an
 entity characterized by a set of character strings called lexical forms and a mapping from that set to a set of values. Formally, a datatype d is defined by three items:
@@ -708,7 +719,7 @@ space), this is not always the case. A *canonical mapping* is a prescribed subse
 range of the lexical mapping (the value space). Thus a canonical mapping selects one lexical representation for each value in the value space. The *canonical representation* of a value
 in the value space of a datatype is the lexical representation associated with that value by the datatype's canonical mapping.
 
-### 5.1 The D-Entailment Regime
+### 6.1 The D-Entailment Regime
 
 It is possible to define one datatype as a refinement of another one. For example, in the [W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes](https://www.w3.org/TR/xmlschema11-2/) specification [XMLSCHEMA11-2], the datatype `long` is derived from the datatype `integer`, which is itself derived from `decimal`. The datatype `decimal` is a primitive type, i.e., it is not
 a refinement of another datatype. The canonical representation of a data value does, however, not define a datatype. For example, the two literals `"2"^^xsd:integer` and `"2"^^xsd:long` both represent the data value 2. This raises the question which literals should be returned in query answers. Let D be a datatype map containing `xsd:decimal`, `xsd:integer` and `xsd:long`. We further assume the queried graph to contains the triple
@@ -745,7 +756,7 @@ entailment regime are applied.
 | Inconsistency    | The scoping graph is graph-equivalent to the active graph even if the active graph is [D-inconsistent](https://www.w3.org/TR/owl2-rdf-based-semantics/#def-owlconsistency). If the active graph is [D-inconsistent](https://www.w3.org/TR/owl2-rdf-based-semantics/#def-owlconsistency) with respect to the datatype map D, an implementation *MAY* raise a [QueryRequestRefused](https://www.w3.org/TR/sparql12-protocol/#select-refused) fault or issue a warning and it *SHOULD* generate such a fault or warning if, in the course of processing, it determines that the data or query is not compatible with the request. In the presence of an inconsistency the conditions on solutions still guarantee that answers are finite. |
 | Query Answers    | Systems *MUST* provide a means to determine which datatype map they assume and whether they impose any limits on datatype lexical forms; such information could, for example, be listed in supporting documentation. A canonical literal *MUST* be defined for all literals that use a datatype from the datatype map. Let D be the supported datatype map, G the queried RDF graph, BGP be a basic graph pattern, V(BGP) the set of variables in BGP, B(BGP) the set of blank nodes in BGP, SG the [scoping graph](https://www.w3.org/TR/sparql12-query/#BGPsparqlBNodes) for G and BGP, sk(SG) a [Skolemization](https://www.w3.org/TR/rdf12-semantics/#skolemization) of SG with respect to a vocabulary disjoint from the vocabulary of SG and BGP. Applying sk to a term t, written sk(t), yields sk(t) if sk is defined for t and t otherwise; applying sk to a BGP, written sk(BGP), replaces each blank node b in BGP for which sk is defined with sk(b). The set Lit(SG) is the set of all literals `"lc"^^dc` such that `"l"^^dt` occurs in SG and `"lc"^^dc` is the canonical literal for `"l"^^dt`. The set dV contains the IRIs of the [RDFS vocabulary](https://www.w3.org/TR/rdf12-semantics/#dfn-rdfs-vocabulary) plus the datatype names, i.e., the IRIs, for the datatypes in D; dV-Minus is the set of IRIs in dV minus IRIs of the form `rdf:_n` with `n` in `{1, 2, ... }`. A solution mapping μ is a *possible solution for BGP from G under D-entailment* if dom(μ) = V(BGP) and there is an RDF instance mapping σ from B(BGP) to RDF-T such that dom(σ)=B(BGP) and the pattern instance mapping P=(μ, σ) is such that P(BGP) are well-formed RDF triples that are D-entailed by SG. A possible solution μ is a *solution for BGP from SG under D-entailment* if: (C1) The RDF triples sk(P(BGP)) are ground and D-entailed by sk(SG). (C2) For each variable x in V(BGP), if μ(x) is a literal with `"lc"^^dc` the canonical literal for μ(x), then `"lc"^^dc` is in Lit(SG) and μ(x) occurs in SG or in dV-Minus otherwise. The multiplicity of μ in the multiset of solutions is the maximal number of distinct RDF instance mappings σ that yield a pattern instance mapping P = (μ, σ) for which μ is a solution. |
 
-### 5.2 XML Schema Datatypes and Canonical Lexical Representations
+### 6.2 XML Schema Datatypes and Canonical Lexical Representations
 
 Most XML Schema Datatypes [XMLSCHEMA11-2] can be used with the D-Entailment regime. The canonical mapping, which is defined for all XML Schema Datatypes, is used
 as a means to achive finite answers. Infinite answers can otherwise occur if a datatype has infinitely many different lexical forms for a data value. For example, in the [decimal](https://www.w3.org/TR/xmlschema11-2/#decimal) datatype from the XML Schema Datatypes all of the following lexical forms represent the same value:
@@ -793,7 +804,7 @@ short is decimal and 100.00 is the same value as 100). The BGP evaluation yields
 
 Implementations will typically achieve the desired behavior by transforming the lexical forms of data values into a canonicalized form when loading an RDF graph.
 
-## 6. OWL 2 RDF-Based Semantics Entailment Regime
+## 7. OWL 2 RDF-Based Semantics Entailment Regime
 
 In contrast to the RDF and RDFS semantics, an RDF graph does no longer admit a unique canonical model that can be used to compute answers under the RDF-Based and Direct Semantics of OWL,
 i.e., one can no longer imagine queries to act on a unique "completed" version of the active graph. This affects the reasoning algorithms, but has only little effect on the definition of the
@@ -814,7 +825,7 @@ The OWL 2 RDF-Based Semantics entailment regime assumes that queries are answere
 The OWL 2 RDF-Based entailment regime is a straightforward extension of the RDF, RDFS, and D-entailment regimes and the same conditions (adapted to work with the a finite subset of the OWL 2
 RDF-Based vocabulary) are used to guarantee the finiteness of the result set.
 
-### 6.1 Entailments under the OWL 2 RDF-Based Semantics (Informative)
+### 7.1 Entailments under the OWL 2 RDF-Based Semantics (Informative)
 
 Before the restrictions on solutions are explained, a general note about the RDF-Based Semantics is given. The OWL 2 RDF-Based Semantics treats classes as individuals that refer to
 elements of the domain. Each such element is then associated with a subset of the domain, called the class extension. This means that semantic conditions on class extensions are only
@@ -843,11 +854,11 @@ ex:E owl:unionOf ( ex:C ex:D )
 is added to G. In the OWL 2 Direct Semantics, in contrast, classes denote sets and not domain elements, so G entails μ(BGP) under the Direct Semantics where, formally, G must first be
 extended with an ontology header to become well-formed.
 
-### 6.2 Restriction on Solutions
+### 7.2 Restriction on Solutions
 
 In this section the restrictions on solutions are explained. As the previously defined regimes, a Skolemization of the queried graph and the BGP is used to limit answers that just differ
 in blank node labels (C1). An explanation for this restriction is given in the General Notes section. Under OWL 2 RDF-Based Semantics the axiomatic triples are
-not included and owl2V-Minus could equally be replaced by owl2V. The lexical representation for data values are restricted as explained for the case of D-entailment (§5.2). Infiniteness can, however, not only arise due to different lexical representations of one and the same data value as in the case of the D-entailment regime.
+not included and owl2V-Minus could equally be replaced by owl2V. The lexical representation for data values are restricted as explained for the case of D-entailment (§6.2). Infiniteness can, however, not only arise due to different lexical representations of one and the same data value as in the case of the D-entailment regime.
 Consider, for example, an ontology containing the following axiom:
 
 ```
@@ -869,35 +880,35 @@ ex:Mary ex:hasAge "6"^^xsd:int .
 
 Then the query no longer has an empty answer but returns one answer with binding `"6"^^xsd:int` for `l`.
 
-### 6.3 Computing Query Answers under the RDF-Based Semantics (Informative)
+### 7.3 Computing Query Answers under the RDF-Based Semantics (Informative)
 
 The standard reasoning problems in OWL under the OWL 2 RDF-Based Semantics are semidecidable, which means that although the query answers are guaranteed to be finite, it cannot be
 guaranteed that the computation of the query results will finish in a finite amount of time. Guaranteed termination might be achieved by returning an incomplete solution sequence for certain
 queries.
 
-### 6.4 OWL 2 Profiles and Entailment Checkers
+### 7.4 OWL 2 Profiles and Entailment Checkers
 
 The OWL 2 Profiles specification [OWL2-PROFILES] describes several syntactic restrictions for OWL ontologies. For ontologies that fall into these fragments,
 specialized implementation techniques can be used, which often result in a better performance.
 
-#### 6.4.1 OWL 2 DL
+#### 7.4.1 OWL 2 DL
 
 OWL 2 DL describes the largest subset of RDF graphs for which the OWL 2 Direct Semantics is defined. Systems that support OWL 2 DL can also handle ontologies that satisfy the
 restrictions of the OWL 2 EL, QL, and RL profiles because these profiles are even more restrictive.
 
-#### 6.4.2 The OWL 2 EL Profile
+#### 7.4.2 The OWL 2 EL Profile
 
 OWL 2 EL is particularly useful in applications employing ontologies that contain very large numbers of properties and/or classes. The profile captures the expressive power used by many
 ontologies and is a subset of OWL 2 DL for which the basic reasoning problems can be performed in time that is polynomial with respect to the size of the ontology.
 
-#### 6.4.3 The OWL 2 QL Profile
+#### 7.4.3 The OWL 2 QL Profile
 
 OWL 2 QL is aimed at applications that use very large volumes of instance data, and where query answering is the most important reasoning task. In OWL 2 QL, conjunctive query answering
 can be implemented using conventional relational database systems. Using a suitable reasoning technique, sound and complete conjunctive query answering can be performed in LOGSPACE with
 respect to the size of the data (assertions). As in OWL 2 EL, polynomial time algorithms can be used to implement the ontology consistency and class expression subsumption reasoning
 problems.
 
-#### 6.4.4 The OWL 2 RL Profile
+#### 7.4.4 The OWL 2 RL Profile
 
 OWL 2 RL defines a syntactic subset of OWL 2 DL, which is amenable to [implementation using rule-based technologies](https://www.w3.org/TR/owl2-profiles/#Profile_Specification_3).
 
@@ -927,7 +938,7 @@ the following profile IRIs:
 The property `sd:supportedEntailmentProfile` is used to indicate that a different profile applies to a certain named graph. Together with the semantics, this indictaes which
 type of OWL entailment checker is used to answer the queries.
 
-#### 6.4.5 Computing Query Answers for the OWL 2 RL Profile with RDF-Based Semantics (Informative)
+#### 7.4.5 Computing Query Answers for the OWL 2 RL Profile with RDF-Based Semantics (Informative)
 
 For the OWL 2 RL profile, the OWL 2 RL/RDF rules can be used to compute the answers to a query. In this case, the above definition of query answers can be simplified:
 
@@ -964,14 +975,14 @@ has the answers:
 | rdfs:subClassOf     |
 | owl:equivalentClass |
 
-## 7. OWL 2 Direct Semantics Entailment Regime
+## 8. OWL 2 Direct Semantics Entailment Regime
 
 Intuitively, in the OWL 2 Direct Semantics entailment regime the queried graph must correspond to an OWL 2 DL ontology. The basic graph pattern of the query must correspond to an extended
 OWL 2 DL ontology, allowing variables in place of class names, object property names, datatype property names, individual names, or literals. Solutions are mappings of variables into IRIs,
 blank nodes, or literals for which the instantiated basic graph pattern corresponds to a set of OWL 2 DL axioms or an OWL 2 DL ontology that is compatible with the queried ontology and also
 entailed by it under the OWL 2 Direct Semantics.
 
-### 7.1 Introduction
+### 8.1 Introduction
 
 For the OWL 2 Direct Semantics entailment regime, semantic conditions are defined with respect to ontology structures (i.e., instances of the **Ontology** class as defined in
 the OWL 2 structural specification [OWL2-SYNTAX]). Given an RDF graph G, the ontology structure for G, denoted O(G), is obtained by [mapping the queried RDF graph into an OWL 2 ontology](https://www.w3.org/TR/owl2-mapping-to-rdf/#Mapping_from_RDF_Graphs_to_the_Structural_Specification) [OWL2-MAPPING-TO-RDF]. This mapping is only defined for OWL 2 DL ontologies, i.e., ontologies that satisfy certain syntactic conditions.
@@ -1021,7 +1032,7 @@ Some RDF triples that are well-formed for OWL 2 DL are mapped to OWL 2 DL axioms
 
 Such axioms are called *non-logical axioms*, whereas axioms that do carry semantics under OWL 2 Direct Semantics are called *logical axioms*.
 
-#### 7.1.1 OWL Import Directives
+#### 8.1.1 OWL Import Directives
 
 OWL provides an import directive, which allows one ontology to incorporate axioms from another ontology. Thus, if the queried RDF graph G contains a triple of the form
 
@@ -1036,7 +1047,7 @@ As said above, an import directive is a non-logical statement under the OWL 2 Di
 not has no effect on the logical consequences of the ontology. The statement does, however, influence the outcome of mapping an RDF graph into an OWL ontology. In the process of mapping a
 graph G into the ontology structure O(G) the directly and indirectly imported axioms are taken into account.
 
-#### 7.1.2 Extended Grammar for OWL 2 Direct Semantics BGPs
+#### 8.1.2 Extended Grammar for OWL 2 Direct Semantics BGPs
 
 SPARQL 1.1 Query [SPARQL12-QUERY] is only defined for basic graph patterns using a triple-based syntax. For OWL 2 Direct Semantics, an alternative syntax for
 BGPs based on the functional-style syntax or other popular OWL syntaxes seems natural, but is not part of this specification.
@@ -1056,7 +1067,7 @@ alternatively produce variables, i.e., instances of the [Var](https://www.w3.org
 
 **Literal** := **typedLiteral** | **stringLiteralNoLanguage** | **stringLiteralWithLanguage** | **Var**
 
-#### 7.1.3 Variable Typing
+#### 8.1.3 Variable Typing
 
 The Direct Semantics entailment regime requires extra triples in a basic graph pattern that give typing information for the variables. Let `x` be a variable from BGP. If BGP
 contains a triple `?x rdf:type TYPE`, where `TYPE` is one of `owl:Class`, `owl:ObjectProperty`, `owl:DatatypeProperty`, or `owl:NamedIndividual`, `?x` is declared to be of type `TYPE`. BGP satisfies the *typing constraints* of the entailment regime if no variable is
@@ -1103,7 +1114,7 @@ if `ex:p` is declared as a data property.
 Note that variable declarations are local to a basic graph pattern, i.e., a declaration in one BGP is not visible within another BGP and, within different BGPs, variables can also be
 declared to be of different types.
 
-### 7.2 The OWL 2 Direct Semantics Entailment Regime
+### 8.2 The OWL 2 Direct Semantics Entailment Regime
 
 | Name             | OWL 2 Direct Semantics                                                                                                                                                                                   |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1115,7 +1126,7 @@ declared to be of different types.
 | Inconsistency    | If the queried ontology is inconsistent under OWL 2 Direct Semantics, the system *MUST* raise an error.                                                                                                  |
 | Query Answers    | Systems *MUST* provide a means to determine which datatype map they assume and whether they impose any limits on datatype lexical forms; such information could, for example, be listed in supporting documentation. A canonical literal *MUST* be defined for all literals that use a datatype from the datatype map. Let G be a legal RDF graph for the entailment regime, BGP a legal basic graph pattern, V(BGP) the set of variables in BGP, SG the [scoping graph](https://www.w3.org/TR/sparql12-query/#BGPsparqlBNodes) for G and BGP, O(SG) the ontology for SG, sk a total mapping from anonymous individuals in O(SG) to IRIs from a vocabulary disjoint from the vocabulary of O(SG) and BGP, sk(O(SG)) the resulting [Skolemization](https://www.w3.org/TR/rdf12-semantics/#skolemization) of O(SG). Applying sk to a term t, written sk(t), yields sk(t) if sk is defined for t and t otherwise; applying sk to a BGP, written sk(BGP), replaces each blank node b in BGP for which sk is defined with sk(b). The set Lit(SG) is the set of all literals `"lc"^^dc` such that `"l"^^dt` occurs in SG and `"lc"^^dc` is the canonical literal for `"l"^^dt`. Let OE(BGP) be the ontology obtained by mapping BGP into the extension of the OWL 2 structural specification. Let Ax be a function that takes an ontology O from the extended structural specification and returns all axioms in O. Let Ax(BGP) be the axioms in OE(BGP), and AI(BGP) the set of anonymous individuals in OE(BGP). The set owl2V contains the IRIs of the [OWL 2 RDF-Based vocabulary](https://www.w3.org/TR/owl2-rdf-based-semantics/#table-vocab-owl), which is taken to include the RDF and RDFS vocabularies and the OWL 2 [datatype names](https://www.w3.org/TR/owl2-rdf-based-semantics/#Datatype_Names) and [facet names](https://www.w3.org/TR/owl2-rdf-based-semantics/#Facet_Names); owl2V-Minus is the set of IRIs in owl2V minus IRIs of the form `rdf:_n` with `n` in `{1, 2, ... }`. A solution mapping μ is a *possible solution for BGP from G under the OWL 2 Direct Semantics* if dom(μ) = V(BGP) and there is an RDF instance mapping σ from AI(BGP) to RDF-T such that dom(σ)=AI(BGP) and the pattern instance mapping P=(μ, σ) is such that P(BGP) are well-formed RDF triples that are legal for the regime (i.e., P(BGP) is a variable-free and legal basic graph pattern for O(SG)) and OWL 2 Direct Semantics entailed by O(SG). A possible solution μ is a *solution for BGP from SG under OWL 2 Direct Semantics* if: (C1) Each logical axiom ax in sk(OE(P(BGP))) is ground and entailed by sk(O(SG)) under the OWL 2 Direct Semantics. (C2) For each variable x in V(BGP), if μ(x) is a literal, then μ(x) is in Lit(SG) and μ(x) occurs in O(SG) or in owl2V-Minus otherwise. (C3) Adding all axioms in OE(P(BGP)) to O(SG) results in a valid OWL 2 DL ontology. The multiplicity of μ in the multiset of solutions is the maximal number of distinct RDF instance mappings σ that yield a pattern instance mapping P = (μ, σ) for which μ is a solution. |
 
-### 7.3 Restrictions on Solutions (Informative)
+### 8.3 Restrictions on Solutions (Informative)
 
 In this section the restrictions on solutions are explained. As the previously defined regimes, a Skolemization of the queried graph and the BGP is used to limit answers that just differ
 in blank node labels (C1). An explanation for this restriction is given in the RDF entailment regime section.
@@ -1125,9 +1136,9 @@ omitted completely since under the Direct Semantics there are no axiomatic tripl
 (see [Table 5](https://www.w3.org/TR/owl2-syntax/#Entity_Declarations_and_Typing) [OWL2-SYNTAX]),
 i.e., O(SG) automatically includes declarations for these built-in entities. As under the OWL 2 RDF-Based Semantics, (C2) prevents infinite answers that could otherwise
 come from the very powerful datatype reasoning. An example that illustrates this is given in the OWL 2 RDF-Based Semantics entailment regime section. An
-explanation for the restriction to canonical forms of literals is given in the D-entailment regime (§5.2).
+explanation for the restriction to canonical forms of literals is given in the D-entailment regime (§6.2).
 
-#### 7.3.1 BGP Constraints for OWL 2 DL
+#### 8.3.1 BGP Constraints for OWL 2 DL
 
 Condition (C3) requires that the axioms from the instantiated BGP satisfy the restrictions for OWL 2 DL ontologies, i.e., if they where added to the queried ontology, then the resulting
 ontology satisfies the restrictions of OWL 2 DL. These restrictions are in place to guarantee that the key reasoning tasks in OWL 2 with Direct Semantics are decidable. For example, for *owl:topDataProperty*, the [following requirement](https://www.w3.org/TR/owl2-syntax/#The_Restrictions_on_the_Axiom_Closure) has to be met in OWL 2 DL:
@@ -1137,9 +1148,9 @@ ontology satisfies the restrictions of OWL 2 DL. These restrictions are in place
 the axioms in O(SG) and the axioms from O(BGP) simultaneously, this condition also prevents that, for example, a non-simple property from O(SG) is used in a FunctionalObjectProperty axioms
 or within a cardinality restriction in O(BGP). This would violate the restrictions on non-simple properties.
 
-#### 7.3.2 Queries with Variables in Literal Positions
+#### 8.3.2 Queries with Variables in Literal Positions
 
-Individuals can be related to a data value although this is not explicitly stated and the actual value might not occur in any axiom of the ontology. Although the example given for the RDF-Based Semantics (§6.2) cannot be used under the Direct Semantics, other examples can cause infinite answers without condition (C2). For
+Individuals can be related to a data value although this is not explicitly stated and the actual value might not occur in any axiom of the ontology. Although the example given for the RDF-Based Semantics (§7.2) cannot be used under the Direct Semantics, other examples can cause infinite answers without condition (C2). For
 example, consider an ontology with a data property `ex:dp` containing the axiom
 
 ```
@@ -1204,7 +1215,7 @@ Since there are infinitely many data values, (C2) has the advantage that a SPARQ
 possible data values for `x` with values that occur in the ontology. Since there still might be many literals that have to be tested and no goal directed procedure is currently
 known, systems might choose to use incomplete reasoning regarding literals and only return explicitly asserted literal values (such as `DataPropertyAssertion(ex:dp ex:Mary           "6"^^xsd:int)` above) or enrich the explicitly asserted values with subproperty reasoning and sameAs individual reasoning. Systems *SHOULD* state in their accompanying documentation when incomplete reasoning is used.
 
-### 7.4 Higher-Order Queries (Informative)
+### 8.4 Higher-Order Queries (Informative)
 
 OWL's Direct Semantics is rooted in standard First-Order Logic, but it might seem as if the OWL Direct Semantics entailment regime goes beyond First-Order queries. For example, one can use
 the BGP `?x rdfs:subClassOf ?y` to query for pairs of sub and superclasses. This is, variables can bind to classes (representing sets of individuals) and not just to individuals or
@@ -1233,9 +1244,9 @@ Due to the restriction that variables can only bind to terms from a finite vocab
 First-Order semantics. For example, the subclass query above can be answered, by asking for all pairs of class names from the queried ontology, whether the instantiated (hence, variable-free)
 pattern is entailed by the queried ontology under the OWL Direct Semantics. Thus, the SPARQL queries in the entailment regime still have a First-Order semantics.
 
-### 7.5 OWL 2 Entailment Checkers and Profiles
+### 8.5 OWL 2 Entailment Checkers and Profiles
 
-The OWL 2 Direct Semantics is not defined for arbitrary RDF graphs, but only for graphs that satisfy the OWL 2 DL constraints. The OWL 2 profiles further restrict the allowed inputs. As for the RDF-Based Semantics (§6.4), [SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/) can be used to describe
+The OWL 2 Direct Semantics is not defined for arbitrary RDF graphs, but only for graphs that satisfy the OWL 2 DL constraints. The OWL 2 profiles further restrict the allowed inputs. As for the RDF-Based Semantics (§7.4), [SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/) can be used to describe
 what kind of [entailment checkers](https://www.w3.org/TR/owl2-test/#Entailment_Checker) is used in the backgroud to answer SPARQL queries. In addition to specifying the used
 semantics by relating the IRI of the endpoint via the property `sd:defaultEntailmentRegime` or `sd:entailmentRegime` to the IRI of the entailment regime, one can relate
 the endpoint IRI via the property `sd:defaultSupportedEntailmentProfile` or `sd:supportedEntailmentProfile` to one of the following profile IRIs:
@@ -1248,12 +1259,12 @@ the endpoint IRI via the property `sd:defaultSupportedEntailmentProfile` or `sd:
 The profile IRI together with the semantics then indicates what kind of [entailment checker](https://www.w3.org/TR/owl2-test/#Entailment_Checker) is used in the backgroud and
 what syntactic restrictions this tool makes.
 
-## 8. RIF Core Entailment
+## 9. RIF Core Entailment
 
 The RIF RDF Compatibility document [RIF-RDF-OWL] specifies the interoperation between RIF and the data and ontology languages RDF, RDF Schema, and OWL. Interoperation is
 defined with respect to the semantics of RIF-RDF combinations. RIF-RDF combinations (or simply, combinations) consist of a RIF document and a set of RDF graphs. For the purpose of RIF Core
 entailment, we will only be concerned with combinations involving the single RDF graph comprised of the Skolemization of the merge of the scoping graph and any graphs imported from the RIF
-document. The scoping graph considered does not include the statement that refers to the RIF document (more on this in 8.4 (§8.4)). The semantics of combinations are
+document. The scoping graph considered does not include the statement that refers to the RIF document (more on this in 8.4 (§9.4)). The semantics of combinations are
 defined in terms of pairs of RIF and RDF interpretations. Each pairing is governed by a number of conditions that maintain a correspondence between RIF semantic structures (interpretations) and
 RDF interpretations. This maintained correspondence ensures the proper interpretation of names. It also maintains a correspondence between RDF triples of the form `s p o`, RIF frames
 of the form `s[p->o]`, and their respective terms.
@@ -1270,12 +1281,12 @@ Direct and RDF-Based Semantics, etc.). In addition and as described in [RIF-OWL-
 The compatibility document defines 3 additional notions of RIF satisfiability with respect to a combination that builds on simple entailment: RIF-RDF, RIF-RDFS, and RIF-D satisfiability. We
 define answers with respect to RDF graphs that are *RIF-Simple-entailed* by the combination formed from the (Skolemized) scoping graph and a referenced *RIF-Core* [RIF-CORE] document. These additional notions of RIF satisfiability can similarly be used as the basis for more expressive RIF Core entailment regimes.
 
-### 8.1 (Simple) RIF Core Entailment Regime
+### 9.1 (Simple) RIF Core Entailment Regime
 
 | Name             | (Simple) RIF Core Entailment Regime                                                                                                                                                                      |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | IRI              | [http://www.w3.org/ns/entailment/RIF](https://www.w3.org/ns/entailment/RIF)                                                                                                                              |
-| Legal Graphs     | RDF graphs containing a triple with `rif:usedWithProfile` as predicate (see 8.4 (§8.4)) and where the imported RIF document is safe and does not include a binary Import statement with a profile other than Simple. If the RIF document imports RDF graphs, they must also use the Simple profile and these graphs are considered along with a version of the scoping graph formed without this single triple. |
+| Legal Graphs     | RDF graphs containing a triple with `rif:usedWithProfile` as predicate (see 8.4 (§9.4)) and where the imported RIF document is safe and does not include a binary Import statement with a profile other than Simple. If the RIF document imports RDF graphs, they must also use the Simple profile and these graphs are considered along with a version of the scoping graph formed without this single triple. |
 | Legal Queries    | Any legal SPARQL query.                                                                                                                                                                                  |
 | Illegal Handling | In case the query is illegal (syntax errors), the system *MUST* raise a [MalformedQuery](https://www.w3.org/TR/sparql12-protocol/#select-malformed) fault. In case the queried graph is illegal (syntax errors), the system *MUST* raise a [QueryRequestRefused](https://www.w3.org/TR/sparql12-protocol/#select-refused) fault. |
 | Entailment       | [RIF-Simple entailment](https://www.w3.org/TR/rif-rdf-owl/#def-simple-entails) [RIF-RDF-OWL] |
@@ -1317,12 +1328,12 @@ producing the single solution:
 This follows from the fact that the result of applying a pattern instance mapping comprised of the solution μ1 above and an empty mapping for blank nodes against the BGP in the
 query, i.e., sk(P(?father ex:isFatherOf ?child)), is RIF-Simple entailed by the RIF-RDF combination formed from the RIF Core document and a graph comprised of just statements (1)-(3).
 
-### 8.2 Custom Rulesets for Common Vocabulary Interpretations (Informative)
+### 9.2 Custom Rulesets for Common Vocabulary Interpretations (Informative)
 
 RDF vocabulary such as RDFS and OWL 2 RL can be interpreted within this entailment regime through the use of custom rulesets. For example, RDFS entailment can be implemented by using the *RRDFS* ruleset specified in [RIF-RDF-OWL]. Similarly, the RIF Core rules in [RIF-OWL-RL] can be used to capture an
 axiomatization of OWL 2 RL.
 
-### 8.3 Finite Answer Set Conditions (Informative)
+### 9.3 Finite Answer Set Conditions (Informative)
 
 Traditionally, one of the ways to ensure that the underlying decision problems associated with a Horn clause knowledge representation are decidable is to prevent the use of function
 symbols. RIF-Core's syntax permits built-in functions in the body of a rule. A Horn Clause query is said to be safe it it has a finite set of answers. In order to ensure that a Horn Clause
@@ -1373,7 +1384,7 @@ This should result in the following bindings as a result of the rules and the tr
 | ------------- | ----------- |
 | ex:Operation1 | ex:Episode1 |
 
-### 8.4 Referencing a RIF Document
+### 9.4 Referencing a RIF Document
 
 RIF RDF and OWL Compatibility [RIF-RDF-OWL] defines the entailments of combinations (R, G) where R (a RIF rule set) includes an import of G (an RDF graph).
 
@@ -1386,7 +1397,7 @@ defined in RIF RDF and OWL Compatibility [RIF-RDF-OWL].
 
 The semantics of `rif:usedWithProfile` is explained in the following subsection.
 
-#### 8.4.1 Semantics of `rif:usedWithProfile`
+#### 9.4.1 Semantics of `rif:usedWithProfile`
 
 A RIF-aware processor shall treat any RDF graph **G** as a RIF-RDF or RIF-OWL combination (see [RIF-RDF-OWL]) as follows:
 
@@ -1415,7 +1426,7 @@ and `Ri'` is the RIF document corresponding to an IRI Reference `Ri`.
 **Remark:** Note that the fact that **G'** is treated as being imported with all profiles `P1` ... `Pn` enforces **G'** to be treated according to the highest profiles among `P1` ... `Pn`, see also Section 5.2 of
 [RIF-RDF-OWL].
 
-#### 8.4.2 Dereferencing RIF Documents (Informative)
+#### 9.4.2 Dereferencing RIF Documents (Informative)
 
 Note that this specification does not define how an RDF store refers to or stores the RIF document `Ri'` corresponding to a IRI Reference `Ri`. Alternative methods include, but are not limited to:
 
@@ -1424,11 +1435,11 @@ Note that this specification does not define how an RDF store refers to or store
 
 We will sketch both methods in the following.
 
-##### 8.4.2.1 HTTP Dereferencing
+##### 9.4.2.1 HTTP Dereferencing
 
 This method assumes that `Ri` is an HTTP dereferenceable IRI which returns a RIF/XML document `Ri'`.
 
-##### 8.4.2.2 Encoding RIF documents within named graphs in the dataset
+##### 9.4.2.2 Encoding RIF documents within named graphs in the dataset
 
 In some scenarios, one may want to access RIF rulesets from the same RDF store where the queried RDF graphs are stored.
 
@@ -1524,7 +1535,7 @@ WHERE { GRAPH <r1> {  [ rif:varname ?N ] } }
 | `"S"` |
 | `"O"` |
 
-## 9. Entailment Regimes and Data Sets (Informative)
+## 10. Entailment Regimes and Data Sets (Informative)
 
 Many RDF data stores hold multiple RDF graphs and applications can make queries that involve information from more than one graph. This section clarifies how entailment regimes behave in the
 presence of named graphs.
@@ -1567,7 +1578,7 @@ SELECT ?inst FROM <http://example.org/a.rdf> FROM <http://example.org/b.rdf> WHE
 has the answer `{ (inst, ex:x) }`. One cannot merge triples from several sources into a named graph (they will always be merged into a fresh default graph) and such an extension
 would require changes to the conditions for extensions of basic graph pattern matching in the existing SPARQL query language specification.
 
-## 10. Entailment Regimes and Property Paths (Informative)
+## 11. Entailment Regimes and Property Paths (Informative)
 
 SPARQL 1.1 introduces [property paths](https://www.w3.org/TR/sparql12-query/#propertypaths), which allow for using path expressions in place of the predicate of a triple pattern.
 Such path expressions describe a possible route through the active graph. For an example, assume the following data in the default graph:
@@ -1676,7 +1687,7 @@ ex:a rdf:type ?x . ex:a ex:p1/ex:p3 ?c
 
 can be used. This also avoids the computation of several intermediate results.
 
-### 10.1 Limitations of Property Paths in Combination with Entailment Regimes
+### 11.1 Limitations of Property Paths in Combination with Entailment Regimes
 
 Since property paths are evaluated without entailment, the evaluation under an entailment regime can yield counter-intuitive results. Assuming the use of the RDFS entailment regime and the
 query
@@ -1696,14 +1707,14 @@ regimes with property path expressions is, however, relatively straightforward.
 Future versions of SPARQL may define further extensions to the handling of property paths together with entailment regimes that handle property paths in a specific way, which is why the
 present section is kept informative.
 
-## 11. Entailment Regimes and Updates (Informative)
+## 12. Entailment Regimes and Updates (Informative)
 
 SPARQL 1.1 also describes an update language (see [SPARQL12-UPDATE] and [SPARQL12-GRAPH-STORE-PROTOCOL]),
 which can be used to add, modify, or delete data in an RDF graph. Support for [SPARQL12-UPDATE] and [SPARQL12-GRAPH-STORE-PROTOCOL] is optional. SPARQL endpoints that use
 an entailment regime other than simple entailment may support update queries, but the exact behavior of the system for such queries is not covered by this specification. SPARQL endpoints that
 use an entailment regime other than simple entailment and that do support update queries should describe the system behavior in the system's documentation.
 
-## 12. Appendix: Mapping from BGPs to the extended OWL 2 Structural Specification
+## 13. Appendix: Mapping from BGPs to the extended OWL 2 Structural Specification
 
 This appendix specifies how a legal basic graph pattern BGP of a SPARQL query can be parsed into the extension of the OWL 2 Structural specification
 [OWL2-SYNTAX].
@@ -1736,7 +1747,7 @@ The following table defines the steps that are involved in the mapping process f
 
 A canonical definition for Step **CP 4** is given in the following section.
 
-### 12.1 Parsing BGPs into Objects of the Extended OWL 2 Structural Specification
+### 13.1 Parsing BGPs into Objects of the Extended OWL 2 Structural Specification
 
 Parsing BGPs into OWL objects as required in **CP 4** follows closely the parsing process described in [Section 3.2](https://www.w3.org/TR/owl2-mapping-to-rdf/#Populating_an_Ontology) of [OWL2-MAPPING-TO-RDF]. This document only states where the parsing
 differs from the mapping as defined by OWL 2. The main difference is that IRIs, anonymous individuals, and literals can also be variables. Thus, the notation used in the mapping specification
@@ -1766,7 +1777,7 @@ extended for the case where *:x is a variable as follows:
 Parsing then continues as described in [OWL2-MAPPING-TO-RDF] with the modification that objects can contain variables. Variables are not allowed in
 the mapping for facet restrictions in the last column of [Table 12](https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_Expressions) for `*:wi` and the `n` that denotes a non-negative integer in cardinality restrictions is not redefined, i.e., it cannot be replaced by a variable.
 
-## 13. Appendix: Proofs
+## 14. Appendix: Proofs
 
 The SPARQL Query specification [SPARQL12-QUERY] lists four conditions that entailment regimes that extend the standard simple entailment must satisfy. The different
 conditions are considered below for all entailment regimes in this document.
@@ -1819,36 +1830,27 @@ prevent trivial infinite answers as appropriate to the regime.
 
 All entailment regimes, but the RIF entailment regime, require that bindings are only taken from a vocabulary defined for the regime. Since the defined vocabularies are finite, it is
 immediate that any BGP over any AG results in finite answers. The answer set is unique up to RDF graph equivalence since the entailed answers can only vary in their blank node identifiers,
-which still preserves graph equivalence. For the RIF entailment regime finiteness and uniqueness follows from the safety conditions (§8.3).
-
-## 14. Conformance
-
-As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.
-
-The key words *MAY*, *MUST*, and *SHOULD* in this document
-are to be interpreted as described in [BCP 14](https://www.rfc-editor.org/info/bcp14) [RFC2119] [RFC8174]
-when, and only when, they appear in all
-capitals, as shown here.
-
-### 14.1 Conformance
+which still preserves graph equivalence. For the RIF entailment regime finiteness and uniqueness follows from the safety conditions (§9.3).
 
 ## 15. Privacy Considerations
 
-TODO
+Entailment regimes only augment the responses returned for queries. As the results of queries already combine multiple pieces of information from an RDF graph in ways that may be difficult for users to easily comprehend, the only impact on privacy is one of degree and not of kind. Thus the privacy considerations of SPARQL augmented with entailment regimes is the same as the privacy considerations of SPARQL querying without any augmentation. See [SPARQL12-QUERY] for more information.
 
 ## 16. Security Considerations
 
-TODO
+Entailment regimes only augment the responses returned for queries. As the results of queries already combine multiple pieces of information from an RDF graph in ways that may be difficult for users to easily comprehend, the only impact on security is one of degree and not of kind. Thus the security considerations of SPARQL augmented with entailment regimes is the same as the security considerations of SPARQL querying without any augmentation. See [SPARQL12-QUERY] for more information.
 
 ## 17. Internationalization Considerations
 
-TODO
+Entailment regimes do not change the language of interaction with SPARQL in any way. So the internationalization considerations of SPARQL augmented with entailment regimes is the same as the internationalization considerations of SPARQL querying without any augmentation. See [SPARQL12-QUERY] for more information.
 
 ## A. Change Log
 
 *This section is non-normative.*
 
-TODO
+The only major change to this document is to incorporate the changes needed to support [triple terms](https://www.w3.org/TR/rdf12-concepts/#dfn-triple-term).
+A few changes were made to fix minor errors in this document and to
+track changes in the definitions in [RDF12-SEMANTICS] but these are not substantive changes.
 
 ## B. Index
 
@@ -1971,23 +1973,23 @@ TODO
 
 [RDF12-CONCEPTS]
 
-[RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/rdf12-concepts/). Andy Seaborne; Gregg Kellogg; Olaf Hartig; Pierre-Antoine Champin. W3C. 7 April 2026. W3C Candidate Recommendation. URL: <https://www.w3.org/TR/rdf12-concepts/>
+[RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/rdf12-concepts/). Gregg Kellogg; Olaf Hartig; Pierre-Antoine Champin; Andy Seaborne. W3C. 16 November 2026. CRD. URL: <https://www.w3.org/TR/rdf12-concepts/>
 
 [RDF12-SEMANTICS]
 
-[RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/). Peter Patel-Schneider; Enrico Franconi; Dörthe Arndt. W3C. 7 April 2026. W3C Candidate Recommendation. URL: <https://www.w3.org/TR/rdf12-semantics/>
+[RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/). Peter Patel-Schneider; Dörthe Arndt; Enrico Franconi. W3C. 10 December 2026. CRD. URL: <https://www.w3.org/TR/rdf12-semantics/>
 
 [RDF12-TURTLE]
 
-[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/). Gregg Kellogg; Dominik Tomaszuk. W3C. 7 April 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-turtle/>
+[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/). Gregg Kellogg; Andy Seaborne; Dominik Tomaszuk. W3C. 11 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-turtle/>
 
 [RFC2119]
 
-[Key words for use in RFCs to Indicate Requirement Levels](https://www.rfc-editor.org/rfc/rfc2119). S. Bradner. IETF. March 1997. Best Current Practice. URL: <https://www.rfc-editor.org/rfc/rfc2119>
+[Key words for use in RFCs to Indicate Requirement Levels](https://www.rfc-editor.org/info/rfc2119/). S. Bradner. IETF. March 1997. Best Current Practice. URL: <https://www.rfc-editor.org/info/rfc2119/>
 
 [RFC8174]
 
-[Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words](https://www.rfc-editor.org/rfc/rfc8174). B. Leiba. IETF. May 2017. Best Current Practice. URL: <https://www.rfc-editor.org/rfc/rfc8174>
+[Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words](https://www.rfc-editor.org/info/rfc8174/). B. Leiba. IETF. May 2017. Best Current Practice. URL: <https://www.rfc-editor.org/info/rfc8174/>
 
 [RIF-BLD]
 
@@ -2011,11 +2013,11 @@ TODO
 
 [SPARQL12-PROTOCOL]
 
-[SPARQL 1.2 Protocol](https://www.w3.org/TR/sparql12-protocol/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 14 August 2025. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-protocol/>
+[SPARQL 1.2 Protocol](https://www.w3.org/TR/sparql12-protocol/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 20 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-protocol/>
 
 [SPARQL12-QUERY]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 23 March 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 11 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 [XMLSCHEMA11-2]
 
@@ -2037,11 +2039,11 @@ TODO
 
 [RDF12-N-QUADS]
 
-[RDF 1.2 N-Quads](https://www.w3.org/TR/rdf12-n-quads/). Gregg Kellogg; Dominik Tomaszuk. W3C. 28 March 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-quads/>
+[RDF 1.2 N-Quads](https://www.w3.org/TR/rdf12-n-quads/). Gregg Kellogg; Dominik Tomaszuk. W3C. 20 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-quads/>
 
 [RDF12-N-TRIPLES]
 
-[RDF 1.2 N-Triples](https://www.w3.org/TR/rdf12-n-triples/). Gregg Kellogg; Dominik Tomaszuk. W3C. 2 April 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-triples/>
+[RDF 1.2 N-Triples](https://www.w3.org/TR/rdf12-n-triples/). Gregg Kellogg; Dominik Tomaszuk. W3C. 16 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-triples/>
 
 [RDF12-NEW]
 
@@ -2049,19 +2051,19 @@ TODO
 
 [RDF12-PRIMER]
 
-[RDF 1.2 Primer](https://www.w3.org/TR/rdf12-primer/). Niklas Lindström; Pierre-Antoine Champin. W3C. 3 April 2025. DNOTE. URL: <https://www.w3.org/TR/rdf12-primer/>
+[RDF 1.2 Primer](https://www.w3.org/TR/rdf12-primer/). Pierre-Antoine Champin; Niklas Lindström. W3C. 4 December 2026. DNOTE. URL: <https://www.w3.org/TR/rdf12-primer/>
 
 [RDF12-SCHEMA]
 
-[RDF 1.2 Schema](https://www.w3.org/TR/rdf12-schema/). Dominik Tomaszuk. W3C. 28 March 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-schema/>
+[RDF 1.2 Schema](https://www.w3.org/TR/rdf12-schema/). Dominik Tomaszuk. W3C. 23 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-schema/>
 
 [RDF12-TRIG]
 
-[RDF 1.2 TriG](https://www.w3.org/TR/rdf12-trig/). Gregg Kellogg; Dominik Tomaszuk. W3C. 28 March 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-trig/>
+[RDF 1.2 TriG](https://www.w3.org/TR/rdf12-trig/). Gregg Kellogg; Dominik Tomaszuk. W3C. 26 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-trig/>
 
 [RDF12-XML]
 
-[RDF 1.2 XML Syntax](https://www.w3.org/TR/rdf12-xml/). Gregg Kellogg; Jerven Bolleman. W3C. 26 March 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-xml/>
+[RDF 1.2 XML Syntax](https://www.w3.org/TR/rdf12-xml/). Gregg Kellogg; Jerven Bolleman. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-xml/>
 
 [SAFETY]
 
@@ -2073,11 +2075,11 @@ TODO
 
 [SPARQL12-FEDERATED-QUERY]
 
-[SPARQL 1.2 Federated Query](https://www.w3.org/TR/sparql12-federated-query/). Ruben Taelman; Gregory Williams. W3C. 26 January 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-federated-query/>
+[SPARQL 1.2 Federated Query](https://www.w3.org/TR/sparql12-federated-query/). Ruben Taelman; Gregory Williams. W3C. 23 April 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-federated-query/>
 
 [SPARQL12-GRAPH-STORE-PROTOCOL]
 
-[SPARQL 1.2 Graph Store Protocol](https://www.w3.org/TR/sparql12-graph-store-protocol/). Andy Seaborne; Thomas Pellissier Tanon. W3C. 19 December 2024. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-graph-store-protocol/>
+[SPARQL 1.2 Graph Store Protocol](https://www.w3.org/TR/sparql12-graph-store-protocol/). Andy Seaborne; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-graph-store-protocol/>
 
 [SPARQL12-NEW]
 
@@ -2085,157 +2087,157 @@ TODO
 
 [SPARQL12-RESULTS-CSV-TSV]
 
-[SPARQL 1.2 Query Results CSV and TSV Formats](https://www.w3.org/TR/sparql12-results-csv-tsv/). Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 28 March 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-csv-tsv/>
+[SPARQL 1.2 Query Results CSV and TSV Formats](https://www.w3.org/TR/sparql12-results-csv-tsv/). Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-csv-tsv/>
 
 [SPARQL12-RESULTS-JSON]
 
-[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 28 March 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
+[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
 
 [SPARQL12-RESULTS-XML]
 
-[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 27 December 2024. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
+[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
 
 [SPARQL12-SERVICE-DESCRIPTION]
 
-[SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/). Ruben Taelman; Gregory Williams. W3C. 19 March 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-service-description/>
+[SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/). Ruben Taelman; Gregory Williams. W3C. 2 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-service-description/>
 
 [SPARQL12-UPDATE]
 
-[SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 14 August 2025. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
+[SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 25 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
 
 Permalink
 
 **Referenced in:**
 
-- § 7.2 The OWL 2 Direct Semantics Entailment Regime
-
-Permalink
-
-**Referenced in:**
-
-- § 1. Introduction
-- § 7.2 The OWL 2 Direct Semantics Entailment Regime
-
-Permalink
-
-**Referenced in:**
-
-- § 7.1.1 OWL Import Directives
-- § 12. Appendix: Mapping from BGPs to the extended OWL 2 Structural Specification
-
-Permalink
-
-**Referenced in:**
-
-- § 7.1 Introduction
-- § 12.1 Parsing BGPs into Objects of the Extended OWL 2 Structural Specification
-
-Permalink
-
-**Referenced in:**
-
-- § 12.1 Parsing BGPs into Objects of the Extended OWL 2 Structural Specification
-
-Permalink
-
-**Referenced in:**
-
-- § 12.1 Parsing BGPs into Objects of the Extended OWL 2 Structural Specification
-
-Permalink
-
-**Referenced in:**
-
-- § 6.4.4 The OWL 2 RL Profile
-
-Permalink
-
-**Referenced in:**
-
-- § 6.4.5 Computing Query Answers for the OWL 2 RL Profile with RDF-Based Semantics (Informative)
-
-Permalink
-
-**Referenced in:**
-
-- § 5. D-Entailment Regime (2)
-- § 6. OWL 2 RDF-Based Semantics Entailment Regime (2)
-
-Permalink
-
-**Referenced in:**
-
-- § 6. OWL 2 RDF-Based Semantics Entailment Regime
-- § 7.2 The OWL 2 Direct Semantics Entailment Regime
-
-Permalink
-
-**Referenced in:**
-
-- § 6. OWL 2 RDF-Based Semantics Entailment Regime
-- § 7.2 The OWL 2 Direct Semantics Entailment Regime
-
-Permalink
-
-**Referenced in:**
-
-- § 6. OWL 2 RDF-Based Semantics Entailment Regime (2)
+- § 8.2 The OWL 2 Direct Semantics Entailment Regime
 
 Permalink
 
 **Referenced in:**
 
 - § 1. Introduction
-- § 6. OWL 2 RDF-Based Semantics Entailment Regime
+- § 8.2 The OWL 2 Direct Semantics Entailment Regime
 
 Permalink
 
 **Referenced in:**
 
-- § 6. OWL 2 RDF-Based Semantics Entailment Regime
-- § 7.2 The OWL 2 Direct Semantics Entailment Regime
+- § 8.1.1 OWL Import Directives
+- § 13. Appendix: Mapping from BGPs to the extended OWL 2 Structural Specification
 
 Permalink
 
 **Referenced in:**
 
-- § 6.1 Entailments under the OWL 2 RDF-Based Semantics (Informative)
+- § 8.1 Introduction
+- § 13.1 Parsing BGPs into Objects of the Extended OWL 2 Structural Specification
 
 Permalink
 
 **Referenced in:**
 
-- § 7.1 Introduction
+- § 13.1 Parsing BGPs into Objects of the Extended OWL 2 Structural Specification
 
 Permalink
 
 **Referenced in:**
 
-- § 7.3.1 BGP Constraints for OWL 2 DL
+- § 13.1 Parsing BGPs into Objects of the Extended OWL 2 Structural Specification
 
 Permalink
 
 **Referenced in:**
 
-- § 12. Appendix: Mapping from BGPs to the extended OWL 2 Structural Specification
+- § 7.4.4 The OWL 2 RL Profile
 
 Permalink
 
 **Referenced in:**
 
-- § 7.1.2 Extended Grammar for OWL 2 Direct Semantics BGPs
+- § 7.4.5 Computing Query Answers for the OWL 2 RL Profile with RDF-Based Semantics (Informative)
 
 Permalink
 
 **Referenced in:**
 
-- § 12. Appendix: Mapping from BGPs to the extended OWL 2 Structural Specification
+- § 6. D-Entailment Regime (2)
+- § 7. OWL 2 RDF-Based Semantics Entailment Regime (2)
 
 Permalink
 
 **Referenced in:**
 
-- § 7.3 Restrictions on Solutions (Informative)
+- § 7. OWL 2 RDF-Based Semantics Entailment Regime
+- § 8.2 The OWL 2 Direct Semantics Entailment Regime
+
+Permalink
+
+**Referenced in:**
+
+- § 7. OWL 2 RDF-Based Semantics Entailment Regime
+- § 8.2 The OWL 2 Direct Semantics Entailment Regime
+
+Permalink
+
+**Referenced in:**
+
+- § 7. OWL 2 RDF-Based Semantics Entailment Regime (2)
+
+Permalink
+
+**Referenced in:**
+
+- § 1. Introduction
+- § 7. OWL 2 RDF-Based Semantics Entailment Regime
+
+Permalink
+
+**Referenced in:**
+
+- § 7. OWL 2 RDF-Based Semantics Entailment Regime
+- § 8.2 The OWL 2 Direct Semantics Entailment Regime
+
+Permalink
+
+**Referenced in:**
+
+- § 7.1 Entailments under the OWL 2 RDF-Based Semantics (Informative)
+
+Permalink
+
+**Referenced in:**
+
+- § 8.1 Introduction
+
+Permalink
+
+**Referenced in:**
+
+- § 8.3.1 BGP Constraints for OWL 2 DL
+
+Permalink
+
+**Referenced in:**
+
+- § 13. Appendix: Mapping from BGPs to the extended OWL 2 Structural Specification
+
+Permalink
+
+**Referenced in:**
+
+- § 8.1.2 Extended Grammar for OWL 2 Direct Semantics BGPs
+
+Permalink
+
+**Referenced in:**
+
+- § 13. Appendix: Mapping from BGPs to the extended OWL 2 Structural Specification
+
+Permalink
+
+**Referenced in:**
+
+- § 8.3 Restrictions on Solutions (Informative)
 
 Permalink
 
@@ -2247,7 +2249,7 @@ Permalink
 
 **Referenced in:**
 
-- § 5. D-Entailment Regime
+- § 6. D-Entailment Regime
 
 Permalink
 
@@ -2277,55 +2279,56 @@ Permalink
 
 **Referenced in:**
 
-- § 2. RDF Entailment Regime (2)
-- § 4. RDFS Entailment Regime (2)
+- § 3. RDF Entailment Regime (2)
+- § 5. RDFS Entailment Regime (2)
 
 Permalink
 
 **Referenced in:**
 
 - § 1.1.3 Preliminary Definitions
+- § A. Change Log
 
 Permalink
 
 **Referenced in:**
 
 - § 1. Introduction
-- § 5. D-Entailment Regime
+- § 6. D-Entailment Regime
 
 Permalink
 
 **Referenced in:**
 
-- § 5. D-Entailment Regime
-
-Permalink
-
-**Referenced in:**
-
-- § 1. Introduction
-- § 2. RDF Entailment Regime
-
-Permalink
-
-**Referenced in:**
-
-- § 3.2 Answers from Axiomatic Triples
+- § 6. D-Entailment Regime
 
 Permalink
 
 **Referenced in:**
 
 - § 1. Introduction
-- § 3.1 Blank Nodes in the Queried Graph
-- § 4. RDFS Entailment Regime
-- § 4.1 Inconsistencies (Informative)
+- § 3. RDF Entailment Regime
 
 Permalink
 
 **Referenced in:**
 
-- § 2. RDF Entailment Regime
+- § 4.2 Answers from Axiomatic Triples
+
+Permalink
+
+**Referenced in:**
+
+- § 1. Introduction
+- § 4.1 Blank Nodes in the Queried Graph
+- § 5. RDFS Entailment Regime
+- § 5.1 Inconsistencies (Informative)
+
+Permalink
+
+**Referenced in:**
+
+- § 3. RDF Entailment Regime
 
 Permalink
 
@@ -2343,14 +2346,14 @@ Permalink
 
 **Referenced in:**
 
-- § 3.1 Blank Nodes in the Queried Graph
+- § 4.1 Blank Nodes in the Queried Graph
 
 Permalink
 
 **Referenced in:**
 
-- § 4. RDFS Entailment Regime
-- § 5. D-Entailment Regime
+- § 5. RDFS Entailment Regime
+- § 6. D-Entailment Regime
 
 Permalink
 
@@ -2380,11 +2383,11 @@ Permalink
 
 **Referenced in:**
 
-- § 4. RDFS Entailment Regime
-- § 5. D-Entailment Regime
-- § 6. OWL 2 RDF-Based Semantics Entailment Regime
-- § 7.2 The OWL 2 Direct Semantics Entailment Regime
-- § 8.1 (Simple) RIF Core Entailment Regime
+- § 5. RDFS Entailment Regime
+- § 6. D-Entailment Regime
+- § 7. OWL 2 RDF-Based Semantics Entailment Regime
+- § 8.2 The OWL 2 Direct Semantics Entailment Regime
+- § 9.1 (Simple) RIF Core Entailment Regime
 
 Permalink
 
@@ -2396,79 +2399,79 @@ Permalink
 
 **Referenced in:**
 
-- § 8. RIF Core Entailment
+- § 9. RIF Core Entailment
 
 Permalink
 
 **Referenced in:**
 
-- § 8.1 (Simple) RIF Core Entailment Regime
+- § 9.1 (Simple) RIF Core Entailment Regime
 
 Permalink
 
 **Referenced in:**
 
-- § 8.3 Finite Answer Set Conditions (Informative)
+- § 9.3 Finite Answer Set Conditions (Informative)
 
 Permalink
 
 **Referenced in:**
 
-- § 8. RIF Core Entailment
+- § 9. RIF Core Entailment
 
 Permalink
 
 **Referenced in:**
 
-- § 8. RIF Core Entailment
+- § 9. RIF Core Entailment
 
 Permalink
 
 **Referenced in:**
 
-- § 8.1 (Simple) RIF Core Entailment Regime
+- § 9.1 (Simple) RIF Core Entailment Regime
 
 Permalink
 
 **Referenced in:**
 
 - § 1. Introduction
-- § 8.1 (Simple) RIF Core Entailment Regime
+- § 9.1 (Simple) RIF Core Entailment Regime
 
 Permalink
 
 **Referenced in:**
 
-- § 8. RIF Core Entailment
+- § 9. RIF Core Entailment
 
 Permalink
 
 **Referenced in:**
 
-- § 2. RDF Entailment Regime
-- § 4. RDFS Entailment Regime
-- § 5. D-Entailment Regime
-- § 6. OWL 2 RDF-Based Semantics Entailment Regime
-- § 7.2 The OWL 2 Direct Semantics Entailment Regime
-- § 8.1 (Simple) RIF Core Entailment Regime
+- § 3. RDF Entailment Regime
+- § 5. RDFS Entailment Regime
+- § 6. D-Entailment Regime
+- § 7. OWL 2 RDF-Based Semantics Entailment Regime
+- § 8.2 The OWL 2 Direct Semantics Entailment Regime
+- § 9.1 (Simple) RIF Core Entailment Regime
 
 Permalink
 
 **Referenced in:**
 
-- § 2. RDF Entailment Regime (2)
-- § 4. RDFS Entailment Regime (2)
-- § 5. D-Entailment Regime (2)
-- § 6. OWL 2 RDF-Based Semantics Entailment Regime (2)
-- § 7.2 The OWL 2 Direct Semantics Entailment Regime (2)
-- § 8.1 (Simple) RIF Core Entailment Regime
+- § 3. RDF Entailment Regime (2)
+- § 5. RDFS Entailment Regime (2)
+- § 6. D-Entailment Regime (2)
+- § 7. OWL 2 RDF-Based Semantics Entailment Regime (2)
+- § 8.2 The OWL 2 Direct Semantics Entailment Regime (2)
+- § 9.1 (Simple) RIF Core Entailment Regime
 
 Permalink
 
 **Referenced in:**
 
 - § 1.3 Extensions to Basic Graph Pattern Matching (2)
-- § 9. Entailment Regimes and Data Sets (Informative)
+- § 10. Entailment Regimes and Data Sets (Informative)
 
 Permalink
 
@@ -2480,62 +2483,62 @@ Permalink
 
 **Referenced in:**
 
-- § 10. Entailment Regimes and Property Paths (Informative)
+- § 11. Entailment Regimes and Property Paths (Informative)
 
 Permalink
 
 **Referenced in:**
 
-- § 10. Entailment Regimes and Property Paths (Informative)
+- § 11. Entailment Regimes and Property Paths (Informative)
 
 Permalink
 
 **Referenced in:**
 
-- § 8.4.2.2 Encoding RIF documents within named graphs in the dataset
-- § 9. Entailment Regimes and Data Sets (Informative)
+- § 9.4.2.2 Encoding RIF documents within named graphs in the dataset
+- § 10. Entailment Regimes and Data Sets (Informative)
 
 Permalink
 
 **Referenced in:**
 
 - § 1.3 Extensions to Basic Graph Pattern Matching (2) (3) (4)
-- § 4. RDFS Entailment Regime
-- § 5. D-Entailment Regime
-- § 6. OWL 2 RDF-Based Semantics Entailment Regime
-- § 7.2 The OWL 2 Direct Semantics Entailment Regime
-- § 8.1 (Simple) RIF Core Entailment Regime
-- § 13. Appendix: Proofs (2)
+- § 5. RDFS Entailment Regime
+- § 6. D-Entailment Regime
+- § 7. OWL 2 RDF-Based Semantics Entailment Regime
+- § 8.2 The OWL 2 Direct Semantics Entailment Regime
+- § 9.1 (Simple) RIF Core Entailment Regime
+- § 14. Appendix: Proofs (2)
 
 Permalink
 
 **Referenced in:**
 
-- § 10. Entailment Regimes and Property Paths (Informative)
+- § 11. Entailment Regimes and Property Paths (Informative)
 
 Permalink
 
 **Referenced in:**
 
-- § 7.1.2 Extended Grammar for OWL 2 Direct Semantics BGPs
+- § 8.1.2 Extended Grammar for OWL 2 Direct Semantics BGPs
 
 Permalink
 
 **Referenced in:**
 
-- § 3.3 Literals in the Subject Position (2)
+- § 4.3 Literals in the Subject Position (2)
 
 Permalink
 
 **Referenced in:**
 
-- § 10. Entailment Regimes and Property Paths (Informative)
+- § 11. Entailment Regimes and Property Paths (Informative)
 
 Permalink
 
 **Referenced in:**
 
-- § 7.1.2 Extended Grammar for OWL 2 Direct Semantics BGPs
+- § 8.1.2 Extended Grammar for OWL 2 Direct Semantics BGPs
 
 Permalink
 
@@ -2547,10 +2550,10 @@ Permalink
 
 **Referenced in:**
 
-- § 5.2 XML Schema Datatypes and Canonical Lexical Representations (2) (3) (4) (5) (6) (7) (8)
+- § 6.2 XML Schema Datatypes and Canonical Lexical Representations (2) (3) (4) (5) (6) (7) (8)
 
 Permalink
 
 **Referenced in:**
 
-- § 5.2 XML Schema Datatypes and Canonical Lexical Representations
+- § 6.2 XML Schema Datatypes and Canonical Lexical Representations

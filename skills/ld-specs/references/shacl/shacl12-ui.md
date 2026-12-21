@@ -3,7 +3,7 @@ title: "SHACL 1.2 User Interfaces"
 source: https://w3c.github.io/data-shapes/shacl12-ui/
 family: shacl
 version: "1.2"
-fetched: 2026-12-14
+fetched: 2026-12-21
 ---
 
 # SHACL 1.2 User Interfaces
@@ -27,13 +27,15 @@ fetched: 2026-12-14
   - 3.5 Summary and Next Steps
 - 4 Rendering Concepts
   - 4.1 SHACL Renderer
+    - 4.1.1 Focus Node and Node Shape Resolution
   - 4.2 Node UI Component
   - 4.3 Property UI Component
-  - 4.4 Global Configuration
-  - 4.5 Messages
-    - 4.5.1 Declaring Alerts
-    - 4.5.2 Message Anchoring
-    - 4.5.3 Message Severity
+  - 4.4 Combining Shapes
+  - 4.5 Global Configuration
+  - 4.6 Messages
+    - 4.6.1 Declaring Alerts
+    - 4.6.2 Message Anchoring
+    - 4.6.3 Message Severity
 - 5 Scoring System
   - 5.1 Introduction
   - 5.2 Score Conventions
@@ -109,17 +111,16 @@ fetched: 2026-12-14
     - 14.2.9 shui:LiteralViewer
     - 14.2.10 shui:ValueTableViewer
 - 15 Property Roles
-  - 15.1 Direct Role Annotation
-  - 15.2 Qualified Role Annotation
-  - 15.3 Built-in Property Roles
-    - 15.3.1 shui:LabelRole
-    - 15.3.2 shui:DepictionRole
-    - 15.3.3 shui:ClassificationRole
-    - 15.3.4 shui:DescriptionRole
-    - 15.3.5 shui:IconRole
-  - 15.4 Definitions
-    - 15.4.1 shui:PropertyRole Class
-    - 15.4.2 shui:propertyRole Property
+  - 15.1 Role Annotation
+  - 15.2 Built-in Property Roles
+    - 15.2.1 shui:LabelRole
+    - 15.2.2 shui:DepictionRole
+    - 15.2.3 shui:ClassificationRole
+    - 15.2.4 shui:DescriptionRole
+    - 15.2.5 shui:IconRole
+  - 15.3 Definitions
+    - 15.3.1 shui:PropertyRole Class
+    - 15.3.2 shui:propertyRole Property
 - 16 Registries
   - 16.1 Community Widget Registry
 - 17 Summary of Syntax Rules from this Specification
@@ -250,7 +251,7 @@ sources:
 technical terms for SHACL and RDF, the latter from
 [rdf12-concepts]
 
-The SHACL & RDF terms include: *[binding](https://www.w3.org/TR/shacl/#dfn-binding)* , *[blank node](https://www.w3.org/TR/shacl/#dfn-blank-node)* , *[conformance](https://www.w3.org/TR/shacl/#dfn-conforms)* , *[constraint](https://www.w3.org/TR/shacl/#dfn-constraint)* , *[constraint component](https://www.w3.org/TR/shacl/#dfn-constraint-component)* , *[data graph](https://www.w3.org/TR/shacl/#dfn-data-graph)* , *[datatype](https://www.w3.org/TR/shacl/#dfn-datatype)* , *[failure](https://www.w3.org/TR/shacl/#dfn-failure)* , *[focus node](https://www.w3.org/TR/shacl/#dfn-focus-node)* , *[RDF graph](https://www.w3.org/TR/shacl/#dfn-rdf-graph)* , *[ill-formed](https://www.w3.org/TR/shacl/#dfn-ill-formed)* , *[IRI](https://www.w3.org/TR/shacl/#dfn-iri)* , *[literal](https://www.w3.org/TR/shacl/#dfn-literal)* , *[local name](https://www.w3.org/TR/shacl/#dfn-local-name)* , *[member](https://www.w3.org/TR/shacl/#dfn-members)* , *[node](https://www.w3.org/TR/shacl/#dfn-node)* , *[node expression](https://w3c.github.io/data-shapes/shacl12-core/#dfn-node-expression)* , *[node shape](https://www.w3.org/TR/shacl/#dfn-node-shape)* , *[object](https://www.w3.org/TR/shacl/#dfn-object)* , *[output node](https://w3c.github.io/data-shapes/shacl12-core/#dfn-output-nodes)* , *[parameter](https://www.w3.org/TR/shacl/#dfn-parameters)* , *[pre-binding](https://www.w3.org/TR/shacl/#pre-binding)* , *[predicate](https://www.w3.org/TR/shacl/#dfn-predicate)* , *[property path](https://www.w3.org/TR/shacl/#dfn-shacl-property-path)* , *[property shape](https://www.w3.org/TR/shacl/#dfn-property-shape)* , *[RDF term](https://www.w3.org/TR/shacl/#dfn-rdf-term)* , *[SHACL instance](https://www.w3.org/TR/shacl/#dfn-shacl-instance)* , *[SHACL list](https://www.w3.org/TR/shacl/#dfn-shacl-list)* , *[SHACL subclass](https://www.w3.org/TR/shacl/#dfn-shacl-subclass)* , *[shape](https://www.w3.org/TR/shacl/#dfn-shape)* , *[shapes graph](https://www.w3.org/TR/shacl/#dfn-shapes-graph)* , *[solution](https://www.w3.org/TR/shacl/#dfn-solution)* , *[subject](https://www.w3.org/TR/shacl/#dfn-subject)* , *[target](https://www.w3.org/TR/shacl/#dfn-target)* , *[triple](https://www.w3.org/TR/shacl/#dfn-rdf-triple)* , *[validation](https://www.w3.org/TR/shacl/#dfn-validation)* , *[validation report](https://www.w3.org/TR/shacl/#dfn-validation-report)* , *[validation result](https://www.w3.org/TR/shacl/#dfn-validation-results)* , *[validator](https://www.w3.org/TR/shacl/#dfn-validators)* , *[value](https://www.w3.org/TR/shacl/#dfn-value)* , *[value node](https://www.w3.org/TR/shacl/#dfn-value-nodes)* , *§4.4 Global Configuration* .
+The SHACL & RDF terms include: *[binding](https://www.w3.org/TR/shacl/#dfn-binding)* , *[blank node](https://www.w3.org/TR/shacl/#dfn-blank-node)* , *[conformance](https://www.w3.org/TR/shacl/#dfn-conforms)* , *[constraint](https://www.w3.org/TR/shacl/#dfn-constraint)* , *[constraint component](https://www.w3.org/TR/shacl/#dfn-constraint-component)* , *[data graph](https://www.w3.org/TR/shacl/#dfn-data-graph)* , *[datatype](https://www.w3.org/TR/shacl/#dfn-datatype)* , *[deactivated](https://www.w3.org/TR/shacl/#dfn-deactivated)* , *[failure](https://www.w3.org/TR/shacl/#dfn-failure)* , *[focus node](https://www.w3.org/TR/shacl/#dfn-focus-node)* , *[RDF graph](https://www.w3.org/TR/shacl/#dfn-rdf-graph)* , *[ill-formed](https://www.w3.org/TR/shacl/#dfn-ill-formed)* , *[IRI](https://www.w3.org/TR/shacl/#dfn-iri)* , *[literal](https://www.w3.org/TR/shacl/#dfn-literal)* , *[local name](https://www.w3.org/TR/shacl/#dfn-local-name)* , *[member](https://www.w3.org/TR/shacl/#dfn-members)* , *[node](https://www.w3.org/TR/shacl/#dfn-node)* , *[node expression](https://w3c.github.io/data-shapes/shacl12-core/#dfn-node-expression)* , *[node shape](https://www.w3.org/TR/shacl/#dfn-node-shape)* , *[object](https://www.w3.org/TR/shacl/#dfn-object)* , *[output node](https://w3c.github.io/data-shapes/shacl12-core/#dfn-output-nodes)* , *[parameter](https://www.w3.org/TR/shacl/#dfn-parameters)* , *[pre-binding](https://www.w3.org/TR/shacl/#pre-binding)* , *[predicate](https://www.w3.org/TR/shacl/#dfn-predicate)* , *[property path](https://www.w3.org/TR/shacl/#dfn-shacl-property-path)* , *[property shape](https://www.w3.org/TR/shacl/#dfn-property-shape)* , *[RDF term](https://www.w3.org/TR/shacl/#dfn-rdf-term)* , *[SHACL instance](https://www.w3.org/TR/shacl/#dfn-shacl-instance)* , *[SHACL list](https://www.w3.org/TR/shacl/#dfn-shacl-list)* , *[SHACL subclass](https://www.w3.org/TR/shacl/#dfn-shacl-subclass)* , *[shape](https://www.w3.org/TR/shacl/#dfn-shape)* , *[shapes graph](https://www.w3.org/TR/shacl/#dfn-shapes-graph)* , *[solution](https://www.w3.org/TR/shacl/#dfn-solution)* , *[subject](https://www.w3.org/TR/shacl/#dfn-subject)* , *[target](https://www.w3.org/TR/shacl/#dfn-target)* , *[triple](https://www.w3.org/TR/shacl/#dfn-rdf-triple)* , *[validation](https://www.w3.org/TR/shacl/#dfn-validation)* , *[validation report](https://www.w3.org/TR/shacl/#dfn-validation-report)* , *[validation result](https://www.w3.org/TR/shacl/#dfn-validation-results)* , *[validator](https://www.w3.org/TR/shacl/#dfn-validators)* , *[value](https://www.w3.org/TR/shacl/#dfn-value)* , *[value node](https://www.w3.org/TR/shacl/#dfn-value-nodes)* , *§4.5 Global Configuration* .
 
 Language Resolution
 
@@ -490,7 +491,7 @@ targets the resource affects the result.
 
 With both the data graph and shapes graph provided to the SHACL
 Renderer, the editable form can use shape constraints for input
-validation; see the related §4.5.2 Message Anchoring section. The renderer also uses `sh:group` and `sh:order` annotations to
+validation; see the related §4.6.2 Message Anchoring section. The renderer also uses `sh:group` and `sh:order` annotations to
 control the form layout, as defined in the related §11.4 Grouping, Ordering, and Layout Hints pattern. In this example, the name-related properties
 are grouped into a **Name** section and ordered
 according to their `sh:order` values, while the birth
@@ -696,25 +697,44 @@ They may also provide:
 
 - State management for editing, viewing, and tracking data changes
 - Widget management, including widget selection strategies
-- Logic for determining the initial focus node (target) and the best suited node shape
 - An interface to interact with the data layer
 
-A SHACL Renderer operates on a data graph and a shapes graph, and may also take a focus node and a node shape. When all four inputs are provided, the renderer
-operates in **manual mode**. When the focus node or node shape is not provided,
-the renderer may operate in **automatic mode**, in which case the application determines
-appropriate values for the missing inputs.
+A SHACL Renderer operates on a data graph, a shapes graph, and optionally a focus node and a set of node shapes. It performs Focus Node and Node Shape Resolution and
+generates a Node UI Component for each resulting pair.
 
-TODO: review SHACL Renderer definition, particularly the manual and automatic mode, now that we have the scoring system defined.
-> **Issue:**
+A SHACL Renderer SHOULD let the user reach every Node UI Component, either by rendering it directly
+or by navigation. How the Node UI Components are presented is not defined by this specification.
+Support for a missing focus node, missing node shapes, or both, is OPTIONAL.
+
+##### Focus Node and Node Shape Resolution
+
+*Focus Node and Node Shape Resolution* determines a set of pairs of a focus node and a set
+of node shapes, from a data graph, a shapes graph, and optionally a focus node and a set of node shapes. Targets are as defined in the [Targets](https://w3c.github.io/data-shapes/shacl12-core/#targets) section of [SHACL-CORE]. The pairs are:
+
+- If both a focus node and a set of node shapes are given, the single pair of the two.
+- If only a set of node shapes is given, one pair for each focus node in their targets, with those given node shapes that have the focus node in their targets.
+- If only a focus node is given, the single pair of the focus node and the node shapes in the shapes graph that have the focus node in their targets and are not deactivated for it. This set of node shapes can be empty.
+- If neither is given, one pair for each focus node in the targets of a node shape in the shapes graph that is not deactivated for it, with those node shapes that have the focus node in their targets and are not deactivated for it.
 
 #### Node UI Component
 
-A *Node UI Component* is generated from a single focus node,
-typically containing one or more property UI components. It is often derived from one or more node shapes that apply to the focus node.
+A *Node UI Component* is generated from a single focus node and a set of node shapes. It contains one property UI component for each distinct property path of the property shapes of these node shapes. A SHACL Renderer MAY also generate Property UI Components for other properties of the focus node in the data graph.
 
 #### Property UI Component
 
-A *Property UI Component* is a combination of constraints across multiple property shapes that share the same focus node and property path.
+A *Property UI Component* is a combination of constraints across zero or more property shapes that share the same focus node and property path.
+A Property UI Component can contain nested Node UI Components, each with a value node as
+its focus node, for example when the value is rendered with `shui:DetailsEditor` (§14.1.6) or `shui:DetailsViewer` (§14.2.2).
+
+#### Combining Shapes
+
+A Node UI Component or Property UI Component is ill-formed if the shapes it combines,
+taken together as a single shape, violate a syntax rule of [SHACL-CORE] or of this specification. For
+example, a Property UI Component that combines property shapes with different values for `sh:maxCount`, `sh:group`, or `sh:order` is ill-formed. The
+behavior of a SHACL Renderer for an ill-formed component is undefined.
+
+A SHACL Renderer can still resolve some of these conflicts, for example by using the highest `sh:minCount`, the lowest `sh:maxCount`, the lowest `sh:order`, only the
+members that are in every `sh:in` list, or by requiring a value to match every `sh:pattern`.
 
 #### Global Configuration
 
@@ -765,7 +785,7 @@ The default severity is `sh:Info`, as an alert without a severity is most likely
 Several alerts for one property UI component can be declared with several property shapes with the same property path, as in the example Alerts declared on property shapes.
 Values of datatype `rdf:HTML` are subject to the §18 Security Considerations.
 
-The mockups in the examples of this section and of §4.5.2 Message Anchoring show one possible
+The mockups in the examples of this section and of §4.6.2 Message Anchoring show one possible
 presentation of messages, in which a dashed outline marks the anchor of each message.
 How and where a SHACL Renderer presents messages is up to the implementation.
 > **Example:**
@@ -805,7 +825,7 @@ How and where a SHACL Renderer presents messages is up to the implementation.
 
 An alert declared on a property shape is anchored to every rendered property UI component derived from that shape.
 An alert declared on a node shape is anchored to every rendered node UI component derived from that shape.
-An alert is presented whenever its anchor is rendered, unless its severity is not presented according to §4.5.3 Message Severity.
+An alert is presented whenever its anchor is rendered, unless its severity is not presented according to §4.6.3 Message Severity.
 
 A SHACL Renderer SHOULD anchor a validation result `r` with focus node `f` as follows, using the first step that applies:
 
@@ -904,8 +924,6 @@ The following examples assume a form for the focus node `ex:alice` with a proper
 
 A SHACL Renderer SHOULD present messages with severity `sh:Info`, `sh:Warning` and `sh:Violation`, and SHOULD NOT present messages with severity `sh:Trace` or `sh:Debug` unless requested by the user.
 A SHACL Renderer presents messages with a severity it does not recognise in the same way as messages with severity `sh:Info`.
-
-TODO: Describe the constraint collection/aggregation behaviour here for both Node and Property UI Component.
 
 ### Scoring System
 
@@ -1601,6 +1619,9 @@ property groups and ungrouped property shapes MUST be treated as members of a si
 ordered sequence. A property shape that specifies `sh:group` is not a member
 of that sequence; it is rendered inside the referenced property group, where its `sh:order` determines its position relative to the other members of that group.
 
+A property shape has at most one value for `sh:group`. A property shape or
+property group has at most one value for `sh:order`.
+
 A property group may specify a value for `shui:parentGroup` to indicate that it is
 nested inside another property group. A property group MUST have at most one value for `shui:parentGroup`, and that value MUST be a `sh:PropertyGroup`.
 A renderer that supports nested property groups MUST render a nested property group inside its parent property group and
@@ -1853,7 +1874,7 @@ We may need a more broader set of patterns documented for creating, updating, an
 #### Form Messages and Error Handling
 
 *This section is non-normative.* How a SHACL Renderer anchors validation results and other messages to the rendered user interface, and which severities it presents,
-is defined in §4.5 Messages.
+is defined in §4.6 Messages.
 
 The pattern should describe when and where validation runs, and how renderers may handle submission errors.
 > **Issue:**
@@ -1895,7 +1916,7 @@ appropriate for that property, even without an explicit `shui:editor` statement.
 presence of `shui:searchQuery` raises the AutoCompleteEditor (§14.1.1)'s
 score, as described in its Score rules.
 
-This specification does not define how §15 Property Roles, such as `shui:LabelRole` (§15.3.1), are resolved or auto-injected into the search query. Renderers MAY combine
+This specification does not define how §15 Property Roles, such as `shui:LabelRole` (§15.2.1), are resolved or auto-injected into the search query. Renderers MAY combine
 value filtering and label retrieval in a single query, using the additional bindings beyond the first
 described above, or retrieve them via different mechanisms.
 > **Example:**
@@ -2654,15 +2675,22 @@ be annotated with explicit roles for elements such as labels, descriptions, and 
 This section introduces Property Roles for annotating SHACL property shapes, along with several built-in property roles defined in the SHUI namespace.
 Property Roles are defined in the SHUI namespace and define the class `shui:PropertyRole` and the property `shui:propertyRole`.
 
-#### Direct Role Annotation
+#### Role Annotation
 
-Property roles can be annotated on property shapes by using the `shui:propertyRole` predicate and linking directly to a property role instance.
-SHACL renderers may use such direct annotations to drive the way specific user-interface elements are displayed.
+Property roles can be annotated on property shapes by using the `shui:propertyRole` predicate with a property role instance as its value.
+SHACL Renderers MAY use such annotations to drive the way specific user-interface elements are displayed.
 
-It is possible but not recommended to assign the same property role to multiple property shapes that apply to the same focus node using the direct role annotation form.
-When this is done, the resulting behavior is undefined.
+Several property shapes that apply to the same focus node can be annotated with the same property role.
+For roles that render all values, such as `shui:ClassificationRole` (§15.2.3), all of these property shapes contribute values,
+and the order in which their values are displayed is left to the implementation.
+For roles that render a single value, such as `shui:LabelRole` (§15.2.1), this specification does not define which of these
+property shapes takes precedence, and this is left to the implementation.
 
-The example below illustrates the common case where a property shape is directly annotated with `shui:LabelRole` (§15.3.1). This informs user-interfaces that the shape's value nodes
+Implementations can document how they make this choice. A SHACL Renderer can, for example, prefer the property shape of the node shape whose target class is closest to the type of the focus node in the
+class hierarchy, so that a shape for `ex:Dog` takes precedence over a shape for `ex:Animal`. For labels, it can also prefer the
+property shape whose `sh:path` comes first in `shui:labelPreference` of the §4.5 Global Configuration, which §10.2 Label Resolution already uses.
+
+The example below illustrates a property shape annotated with `shui:LabelRole` (§15.2.1). This informs user-interfaces that the shape's value nodes
 represent human-readable labels for resources.
 > **Example:**
 >
@@ -2671,58 +2699,12 @@ represent human-readable labels for resources.
 > shui:propertyRole shui:LabelRole ;
 > .
 >
-> This example illustrates the common case where a property shape is directly annotated with `shui:LabelRole` (§15.3.1).
+> This example illustrates a property shape annotated with `shui:LabelRole` (§15.2.1).
 > This informs user-interfaces that the shape's value nodes represent human-readable labels for resources.
-
-#### Qualified Role Annotation
-
-When multiple predicates serve the same role in the data but require a defined precedence, the qualified role annotation should be used.
-
-If multiple property shapes share the same role, they must be sorted in ascending order of their `sh:order` values, and any
-property shape using a qualified role annotation comes before a shape using a direct, unqualified role annotation. For roles that render
-a single value, such as `shui:LabelRole` (§15.3.1), this order determines precedence, and user interfaces should prefer the first shape
-that yields a value. For roles that render all values, such as `shui:ClassificationRole` (§15.3.3), all shapes contribute, and this order
-only determines the display order of their values. The order of the values within a single shape is left to the implementation.
-In both cases, this use of `sh:order` is unrelated to the presentation order defined in §11.4 Grouping, Ordering, and Layout Hints.
-> **Example:**
->
-> ex:PrefLabel a sh:PropertyShape ;
-> sh:path skos:prefLabel ;
-> shui:propertyRole [
-> shui:propertyRole shui:LabelRole ;
-> sh:order 0
-> ]
-> .
->
-> ex:Name a sh:PropertyShape ;
-> sh:path schema:name ;
-> shui:propertyRole [
-> shui:propertyRole shui:LabelRole ;
-> sh:order 1
-> ]
-> .
->
-> The following example demonstrates two property shapes with qualified role annotations ordered by `sh:order`.
-
-The qualified role annotation can also be expressed using triple annotations. SHACL Renderers that support RDF 1.2
-should support the triple annotation syntax in addition to the RDF 1.1-compatible qualified role annotation syntax.
-> **Example:**
->
-> ex:PrefLabel a sh:PropertyShape ;
-> sh:path skos:prefLabel ;
-> shui:propertyRole shui:LabelRole {| sh:order 0 |}
-> .
->
-> ex:Name a sh:PropertyShape ;
-> sh:path schema:name ;
-> shui:propertyRole shui:LabelRole {| sh:order 1 |}
-> .
->
-> This example demonstrates two property shapes with qualified role annotations ordered by `sh:order` using RDF 1.2 triple annotations.
 
 #### Built-in Property Roles
 
-The following sections define the instances of `shui:PropertyRole` in the SHUI namespace. Additional property roles may be defined in other namespaces.
+The following sections define the instances of `shui:PropertyRole` in the SHUI namespace. Additional property roles can be defined in other namespaces.
 
 ##### shui:LabelRole
 
@@ -2743,7 +2725,7 @@ with a case-insensitive recognized image file extension ending such as `.png`, `
 SHACL Renderers SHOULD render a single depiction for a resource. When multiple values are available, the selection
 of the depiction to render is left to the implementation.
 
-Depictions are typically rendered larger than icons and are not constrained to a square box. In contrast to `shui:IconRole` (§15.3.5), a depiction is expected to be specific to the individual resource rather than shared across instances.
+Depictions are typically rendered larger than icons and are not constrained to a square box. In contrast to `shui:IconRole` (§15.2.5), a depiction is expected to be specific to the individual resource rather than shared across instances.
 
 ![Example of a selected resource rendered with its depiction as a thumbnail next to its label](https://w3c.github.io/data-shapes/shacl12-ui/images/property-roles/label-and-depiction-roles.png)
 
@@ -2829,7 +2811,7 @@ Common examples include `schema:logo` and `foaf:logo`. Values SHOULD be IRIs or 
 SHACL Renderers SHOULD render a single icon for a resource.
 
 Icons are typically rendered at small sizes and are often reused across many resources. Scalable formats such as SVG are therefore
-usually a good choice. In contrast to `shui:DepictionRole` (§15.3.2), icon values are not expected to be distinct per resource.
+usually a good choice. In contrast to `shui:DepictionRole` (§15.2.2), icon values are not expected to be distinct per resource.
 
 ![Example of a list of islands, each rendered with a small icon to the left of its label](https://w3c.github.io/data-shapes/shacl12-ui/images/property-roles/icon-role.png)
 
@@ -2861,8 +2843,7 @@ defined in other namespaces subclass `shui:PropertyRole`.
 
 ##### shui:propertyRole Property
 
-The property used to annotate property shapes with roles. Its value is expected to be either an instance of `shui:PropertyRole` or a
-resource that itself declares a `shui:propertyRole` and an associated `sh:order` value.
+The property used to annotate property shapes with roles. Its value is an instance of `shui:PropertyRole`.
 
 ### Registries
 
@@ -2892,7 +2873,7 @@ for example submitted by end users, is a risk in itself.
 SHACL UI does not define access control. Not rendering a property does not protect its values; access
 has to be enforced in the data layer.
 
-`rdf:HTML` literals, rendered by the HTMLViewer (§14.2.3), the RichTextEditor (§14.1.11), and the `shui:DescriptionRole` (§15.3.4), can inject
+`rdf:HTML` literals, rendered by the HTMLViewer (§14.2.3), the RichTextEditor (§14.1.11), and the `shui:DescriptionRole` (§15.2.4), can inject
 scripts or event handlers when inserted as is. IRIs turned into links, for example by the HyperlinkViewer (§14.2.4), can use schemes such as `javascript:`.
 Common mitigations are sanitizing HTML, sandboxing, restricting IRI schemes, and a Content Security
 Policy [CSP3].
@@ -2922,7 +2903,7 @@ Some features disclose information to third parties:
 
 - A `shui:searchQuery` sends the search input, as it is typed, and the preferred language
   to the endpoint evaluating it and to any endpoint in a `SERVICE` clause.
-- The ImageViewer (§14.2.5), the `shui:DepictionRole` (§15.3.2) and `shui:IconRole` (§15.3.5), and rendered HTML may load resources from IRIs in the data graph, revealing
+- The ImageViewer (§14.2.5), the `shui:DepictionRole` (§15.2.2) and `shui:IconRole` (§15.2.5), and rendered HTML may load resources from IRIs in the data graph, revealing
   the end user's IP address and viewing time to whoever controls the IRI. Implementations can load
   such resources only after a user action, or through a proxy.
 - Identifiers of new resources derived from user input, such as a name, can expose personal information

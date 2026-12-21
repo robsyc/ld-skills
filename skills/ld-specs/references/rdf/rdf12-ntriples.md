@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/rdf12-n-triples/
 family: rdf
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-11-22
-fetched: 2026-11-23
+spec_date: 2026-12-16
+fetched: 2026-12-21
 ---
 
 # RDF 1.2 N-Triples
@@ -195,8 +195,13 @@ Note that [triple terms](https://www.w3.org/TR/rdf12-concepts/#dfn-triple-term) 
 
 ### 2.4 IRIs
 
-N-Triples does not resolve [relative IRI references](https://www.rfc-editor.org/info/rfc3986/#section-4.2). [IRIs](https://www.w3.org/TR/rdf12-concepts/#dfn-iri) in N-Triples are written as [resolved](https://www.rfc-editor.org/info/rfc3986/#section-5) IRIs,
-as required by [RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/#section-IRIs).
+[IRIs](https://www.w3.org/TR/rdf12-concepts/#dfn-iri) in N-Triples match the `IRI` production in the [IRI Grammar](https://www.w3.org/TR/rdf12-concepts/#iri-abnf) of RDF 1.2 Concepts
+after unescaping any numeric escape sequences. [Relative IRI references](https://www.rfc-editor.org/info/rfc3986/#section-4.2) are not permitted.
+
+Unlike Turtle, N-Triples does not involve [IRI reference resolution](https://www.rfc-editor.org/info/rfc3986/#section-5).
+Consequently, IRIs containing dot segments may result in different
+RDF terms when the same document is interpreted as N-Triples or Turtle.
+See [RDF Reference IRIs](https://www.w3.org/TR/rdf12-concepts/#reference-iris) in RDF 1.2 Concepts for guidance on avoiding such interoperability issues.
 
 IRIs are preceded by `<` and
 followed by `>`,
@@ -806,15 +811,16 @@ More specifically, the following changes have been made:
   * datatype IRI
   * directional language-tagged strings
   * initial text directions
+  * IRI Grammar
   * IRIs
   * language tag
   * lexical form
   * Literals
   * object type
   * predicate
-  * RDF 1.2 Concepts
   * RDF blank nodes
   * RDF graph
+  * RDF Reference IRIs
   * RDF string
   * RDF term
   * simple literal
@@ -827,8 +833,8 @@ More specifically, the following changes have been made:
   * string escape sequences
   * Version Announcement
 - [RFC3986] defines the following:
-  * relative IRI references
-  * resolved
+  * IRI reference resolution
+  * Relative IRI references
   * section 3.3
 - [RFC3987] defines the following:
   * syntactic restrictions
@@ -915,23 +921,23 @@ More specifically, the following changes have been made:
 
 [RDF12-PRIMER]
 
-[RDF 1.2 Primer](https://www.w3.org/TR/rdf12-primer/). Pierre-Antoine Champin; Niklas Lindström. W3C. 19 November 2026. DNOTE. URL: <https://www.w3.org/TR/rdf12-primer/>
+[RDF 1.2 Primer](https://www.w3.org/TR/rdf12-primer/). Pierre-Antoine Champin; Niklas Lindström. W3C. 4 December 2026. DNOTE. URL: <https://www.w3.org/TR/rdf12-primer/>
 
 [RDF12-SCHEMA]
 
-[RDF 1.2 Schema](https://www.w3.org/TR/rdf12-schema/). Dominik Tomaszuk. W3C. 12 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-schema/>
+[RDF 1.2 Schema](https://www.w3.org/TR/rdf12-schema/). Dominik Tomaszuk. W3C. 23 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-schema/>
 
 [RDF12-SEMANTICS]
 
-[RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/). Peter Patel-Schneider; Dörthe Arndt; Enrico Franconi. W3C. 24 September 2026. CRD. URL: <https://www.w3.org/TR/rdf12-semantics/>
+[RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/). Peter Patel-Schneider; Dörthe Arndt; Enrico Franconi. W3C. 10 December 2026. CRD. URL: <https://www.w3.org/TR/rdf12-semantics/>
 
 [RDF12-TRIG]
 
-[RDF 1.2 TriG](https://www.w3.org/TR/rdf12-trig/). Gregg Kellogg; Dominik Tomaszuk. W3C. 13 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-trig/>
+[RDF 1.2 TriG](https://www.w3.org/TR/rdf12-trig/). Gregg Kellogg; Dominik Tomaszuk. W3C. 26 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-trig/>
 
 [RDF12-XML]
 
-[RDF 1.2 XML Syntax](https://www.w3.org/TR/rdf12-xml/). Gregg Kellogg; Jerven Bolleman. W3C. 25 October 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-xml/>
+[RDF 1.2 XML Syntax](https://www.w3.org/TR/rdf12-xml/). Gregg Kellogg; Jerven Bolleman. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-xml/>
 
 [RFC3023]
 
@@ -971,7 +977,7 @@ More specifically, the following changes have been made:
 
 [SPARQL12-QUERY]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 11 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 [SPARQL12-RESULTS-CSV-TSV]
 
@@ -979,19 +985,19 @@ More specifically, the following changes have been made:
 
 [SPARQL12-RESULTS-JSON]
 
-[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
+[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
 
 [SPARQL12-RESULTS-XML]
 
-[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
+[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
 
 [SPARQL12-SERVICE-DESCRIPTION]
 
-[SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/). Ruben Taelman; Gregory Williams. W3C. 18 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-service-description/>
+[SPARQL 1.2 Service Description](https://www.w3.org/TR/sparql12-service-description/). Ruben Taelman; Gregory Williams. W3C. 2 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-service-description/>
 
 [SPARQL12-UPDATE]
 
-[SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
+[SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 25 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
 
 [UNICODE-SECURITY]
 
@@ -1095,6 +1101,12 @@ Permalink
 **Referenced in:**
 
 - § 2.4 IRIs
+
+Permalink
+
+**Referenced in:**
+
+- § 2.4 IRIs
 - § 6.2 RDF Term Constructors
 - § B. Security Considerations (2) (3)
 
@@ -1142,12 +1154,6 @@ Permalink
 
 **Referenced in:**
 
-- § 2.4 IRIs
-
-Permalink
-
-**Referenced in:**
-
 - § 2.6 RDF Blank Nodes (2)
 - § 6.1 Parser State
 - § 6.2 RDF Term Constructors (2)
@@ -1161,6 +1167,12 @@ Permalink
 - § 2. N-Triples Language
 - § 4. Conformance (2)
 - § 6.3 RDF Graph Construction
+
+Permalink
+
+**Referenced in:**
+
+- § 2.4 IRIs
 
 Permalink
 

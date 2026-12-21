@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/shacl12-core/
 family: shacl
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-12-04
-fetched: 2026-12-07
+spec_date: 2026-12-17
+fetched: 2026-12-21
 ---
 
 # SHACL 1.2 Core
@@ -125,8 +125,6 @@ This specification is part of the SHACL 1.2 family of specifications. See the [S
 The specifications are as follows:
 
 **Working Drafts:**
-
-[SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/)
 
 defines the Core of SHACL
 
@@ -3015,7 +3013,7 @@ The result of a validation process is an RDF graph with exactly one SHACL instan
 > >
 > > Note
 >
-> See [SHACL 1.2 Profiling](https://www.w3.org/TR/shacl12-profiling/)'s [§ 2.7 Persisting validation results with context](https://www.w3.org/TR/shacl12-profiling/#persisting-validation) for how to link `sh:ValidationReport`s to processing inputs and processor details for validation provenance.
+> See [SHACL 1.2 Profiling](https://www.w3.org/TR/shacl12-profiling/)'s [§ 2.7 Persisting processing results](https://www.w3.org/TR/shacl12-profiling/#persisting-results) for how to link `sh:ValidationReport`s to processing inputs and processor details for validation provenance.
 
 ###### 6.9.1.1 Conforms (sh:conforms)
 
@@ -9378,7 +9376,7 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [shacl12-profiling]
 
-[SHACL 1.2 Profiling](https://www.w3.org/TR/shacl12-profiling/). Nicholas Car; Alexander Nelson; Yousouf Taghzouti; Scott Henninger; Matt Goldberg. W3C. 25 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-profiling/>
+[SHACL 1.2 Profiling](https://www.w3.org/TR/shacl12-profiling/). Nicholas Car; Alexander Nelson; Yousouf Taghzouti; Scott Henninger; Matt Goldberg. W3C. 15 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-profiling/>
 
 [shacl12-sparql]
 
@@ -9390,7 +9388,7 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [sparql12-query]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 11 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 #### A.2 Informative references
 
@@ -9406,13 +9404,9 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/). Gregg Kellogg; Andy Seaborne; Dominik Tomaszuk. W3C. 11 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-turtle/>
 
-[shacl12-core]
-
-[SHACL 1.2 Core](https://www.w3.org/TR/shacl12-core/). Holger Knublauch; Thomas Bergwinkl; Yousouf Taghzouti; Jesse Wright. W3C. 26 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-core/>
-
 [shacl12-inference-rules]
 
-[SHACL 1.2 Inference Rules](https://www.w3.org/TR/shacl12-inference-rules/). Holger Knublauch; Matt Goldberg; Scott Henninger; Livio Robaldo; Simon Steyskal. W3C. 23 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-inference-rules/>
+[SHACL 1.2 Inference Rules](https://www.w3.org/TR/shacl12-inference-rules/). Holger Knublauch; Matt Goldberg; Scott Henninger; Livio Robaldo; Simon Steyskal. W3C. 15 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-inference-rules/>
 
 [shacl12-overview]
 
@@ -9420,11 +9414,11 @@ report may expose content that is considered private (e.g., as values of `sh:val
 
 [shacl12-ui]
 
-[SHACL 1.2 User Interfaces](https://www.w3.org/TR/shacl12-ui/). Edmond Chuc; Thomas Bergwinkl; Ieben Smessaert; Daniël Beeke. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-ui/>
+[SHACL 1.2 User Interfaces](https://www.w3.org/TR/shacl12-ui/). Edmond Chuc; Thomas Bergwinkl; Ieben Smessaert; Daniël Beeke. W3C. 15 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/shacl12-ui/>
 
 [sparql12-rl]
 
-[SPARQL 1.2 RL](https://www.w3.org/TR/sparql12-rl/). Robert David; David Habgood; Andy Seaborne; Simon Steyskal. W3C. 26 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-rl/>
+[SPARQL 1.2 RL](https://www.w3.org/TR/sparql12-rl/). Robert David; David Habgood; Andy Seaborne; Simon Steyskal. W3C. 14 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-rl/>
 
 Permalink
 

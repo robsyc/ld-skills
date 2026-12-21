@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/sparql12-results-json/
 family: sparql
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-12-10
-fetched: 2026-12-14
+spec_date: 2026-12-17
+fetched: 2026-12-21
 ---
 
 # SPARQL 1.2 Query Results JSON Format
@@ -49,11 +49,11 @@ fetched: 2026-12-14
 ## Abstract
 
 [SPARQL](https://w3c.github.io/sparql-concepts/spec/#) is a set of standards for the query and update of RDF data, along with ways to access such data over the web. This document describes
-the representation of SELECT and ASK query results using [JSON](https://www.rfc-editor.org/info/rfc4627/#).
+the representation of SELECT and ASK query results using [JSON](https://www.rfc-editor.org/info/rfc8259/#).
 
 ## 1. Introduction
 
-This document describes how to serialize SPARQL results (SELECT and ASK query forms) in a [JSON](https://www.rfc-editor.org/info/rfc4627/#) format. The format is designed to be a
+This document describes how to serialize SPARQL results (SELECT and ASK query forms) in a [JSON](https://www.rfc-editor.org/info/rfc8259/#) format. The format is designed to be a
 complete representation of the information in the query results. The results of a SELECT query are serilialized as an array, where each array element is one "row" of the query results; the
 results of an ASK query give the boolean value of the query result.
 
@@ -397,13 +397,13 @@ None
 
 Encoding considerations:
 
-The encoding considerations of the SPARQL Query Results JSON Format is identical to those of the "application/json" as specified in [RFC4627].
+The same as for "application/json", see [RFC8259], section 11. Documents in the SPARQL Query Results JSON Format *MUST* be encoded in UTF-8 [RFC8259].
 
 Security considerations:
 
 SPARQL query results uses URIs. See Section 7 of [RFC3986].
 SPARQL query results uses IRIs. See Section 8 of [RFC3987].
-The security considerations of the SPARQL Query Results JSON Format is identical to those of the "application/json" as specified in [RFC4627].
+The security considerations are the same as for "application/json", see [RFC8259], section 12.
 
 Interoperability considerations:
 
@@ -453,6 +453,7 @@ The SPARQL specification is a work product of the World Wide Web Consortium's SP
 - Allow triple terms to be expressed in 3.2.2 Encoding RDF terms (§3.2.2)
 - Support directional language-tagged strings in 3.2.2 Encoding RDF terms (§3.2.2)
 - Add version announcement in 1.1 Version Announcement (§1.1) and 3.1.3 "version" (§3.1.3)
+- Refer to [RFC8259] instead of [RFC4627] for JSON, and require UTF-8 in 6. Internet Media Type and File Extension (§6)
 
 ## B. Privacy Considerations
 
@@ -475,7 +476,7 @@ TODO
 - [RDF12-CONCEPTS] defines the following:
   * initial text direction
   * RDF 1.2 Concepts and Abstract Data Model
-- [RFC4627] defines the following:
+- [RFC8259] defines the following:
   * JSON
 - [SPARQL12-CONCEPTS] defines the following:
   * SPARQL
@@ -499,6 +500,10 @@ TODO
 [RFC4627]
 
 [The application/json Media Type for JavaScript Object Notation (JSON)](https://www.rfc-editor.org/info/rfc4627/). D. Crockford. IETF. July 2006. Informational. URL: <https://www.rfc-editor.org/info/rfc4627/>
+
+[RFC8259]
+
+[The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/info/rfc8259/). T. Bray, Ed. IETF. December 2017. Internet Standard. URL: <https://www.rfc-editor.org/info/rfc8259/>
 
 [SPARQL12-CONCEPTS]
 
@@ -526,7 +531,7 @@ TODO
 
 [SPARQL12-QUERY]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 11 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 [SPARQL12-RESULTS-CSV-TSV]
 
@@ -534,7 +539,7 @@ TODO
 
 [SPARQL12-RESULTS-XML]
 
-[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
+[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
 
 [SPARQL12-SERVICE-DESCRIPTION]
 

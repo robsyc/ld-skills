@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/rdf12-semantics/
 family: rdf
 version: "1.2"
 status: W3C Candidate Recommendation
-spec_date: 2026-12-10
-fetched: 2026-12-14
+spec_date: 2026-12-17
+fetched: 2026-12-21
 ---
 
 # RDF 1.2 Semantics
@@ -749,9 +749,9 @@ or even permissible, to actually draw any conclusion from an unsatisfiable graph
 In all of this language, 'D' is being used as a parameter to represent some set of datatype IRIs,
 and different D sets will yield different notions of satisfiability and entailment.
 The more datatypes are recognized, the stronger is the entailment,
-so that if D ⊂ E and S E-entails G then S must D-entail G.
+so that if D ⊂ E and S D-entails G then S must E-entail G.
 Simple entailment is { }-entailment, i.e. D-entailment when D is the empty set,
-so if S D-entails G then S simply entails G.
+so if S simply entails G then S D-entails G.
 
 #### 7.2.1 Patterns of datatype entailment
 
@@ -997,7 +997,7 @@ S *RDFS entails* E **recognizing D** when every RDFS interpretation recognizing 
 which satisfies S also satisfies E.
 
 Since every RDFS interpretation is an RDF interpretation,
-if S RDFS entails E then S also RDF entails E;
+if S RDF entails E then S also RDFS entails E;
 but RDFS entailment is stronger than RDF entailment.
 Even the empty graph has a large number of RDFS entailments which are not RDF entailments,
 for example all triples of the form
@@ -1162,16 +1162,19 @@ be of type `rdfs:Proposition`, is the following:
 
 With the generalized syntax, these rules are postulated to be complete for both RDF and RDFS entailment. Stated exactly:
 
-Let S and E be RDF graphs. Define the *generalized RDF (RDFS) closure* **of S towards E** to be the set obtained by the following procedure.
+Let S and E be RDF graphs, and let D={`rdf:langString`, `rdf:dirLangString`, `xsd:string`}.
+Define the *generalized RDF (RDFS) closure* **of S towards E** to be the set obtained by the following procedure.
 
 1. Add to S all the RDF (and RDFS) axiomatic triples which do not contain any container membership property IRI.
-2. For each container membership property IRI which occurs in E, add the RDF (and RDFS) axiomatic triples which contain that IRI.
+2. For each container membership property IRI which occurs in S or E, add the RDF (and RDFS) axiomatic triples which contain that IRI.
 3. If no triples were added in step 2, add the RDF (and RDFS) axiomatic triples which contain `rdf:_1`.
-4. Apply the rule GrdfD1 (and rdfs1 and rdfs4) but using E instead of S in the antecedent.
-5. Apply rule Grdfs14.
-6. Apply the rules GrdfD1, rdfD1a, and rdfD2 (and the rules rdfs1 through rdfs13),
-   with D={`rdf:langString`, `rdf:dirLangString`, `xsd:string`},
+4. For each ddd in D, add the triple `_:nnn rdf:type` ddd `.` given by rule rdfD1a,
+   using for each ddd a distinct blank node _:nnn that does not occur in S or E.
+5. Apply the rule GrdfD1 (and rdfs1 and rdfs4) but using E instead of S in the antecedent.
+6. Apply the rules GrdfD1 and rdfD2 (and the rules rdfs1 through rdfs13)
    to the set in all possible ways, to exhaustion.
+7. (Apply rule Grdfs14 to the set in all possible ways, once,
+   and then apply the rules of step 6 again, to exhaustion.)
 
 If these rules are complete, they would give rise to the following completeness result:
 
@@ -1589,7 +1592,7 @@ See [Security Considerations](https://www.w3.org/TR/rdf12-concepts/#security) in
 
 [RDF12-N-TRIPLES]
 
-[RDF 1.2 N-Triples](https://www.w3.org/TR/rdf12-n-triples/). Gregg Kellogg; Dominik Tomaszuk. W3C. 22 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-triples/>
+[RDF 1.2 N-Triples](https://www.w3.org/TR/rdf12-n-triples/). Gregg Kellogg; Dominik Tomaszuk. W3C. 16 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-n-triples/>
 
 [RDF12-NEW]
 
@@ -1609,7 +1612,7 @@ See [Security Considerations](https://www.w3.org/TR/rdf12-concepts/#security) in
 
 [RDF12-XML]
 
-[RDF 1.2 XML Syntax](https://www.w3.org/TR/rdf12-xml/). Gregg Kellogg; Jerven Bolleman. W3C. 25 October 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-xml/>
+[RDF 1.2 XML Syntax](https://www.w3.org/TR/rdf12-xml/). Gregg Kellogg; Jerven Bolleman. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-xml/>
 
 [RIF-OVERVIEW]
 
@@ -1641,7 +1644,7 @@ See [Security Considerations](https://www.w3.org/TR/rdf12-concepts/#security) in
 
 [SPARQL12-QUERY]
 
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 11 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
 
 [SPARQL12-RESULTS-CSV-TSV]
 
@@ -1649,11 +1652,11 @@ See [Security Considerations](https://www.w3.org/TR/rdf12-concepts/#security) in
 
 [SPARQL12-RESULTS-JSON]
 
-[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 9 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
+[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
 
 [SPARQL12-RESULTS-XML]
 
-[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
+[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
 
 [SPARQL12-SERVICE-DESCRIPTION]
 
@@ -2062,7 +2065,7 @@ Permalink
 
 **Referenced in:**
 
-- § A. Entailment rules
+- § A. Entailment rules (2)
 
 Permalink
 
@@ -2080,7 +2083,7 @@ Permalink
 
 **Referenced in:**
 
-- Not referenced in this document.
+- § A. Entailment rules
 
 Permalink
 
@@ -2158,7 +2161,7 @@ Permalink
 
 **Referenced in:**
 
-- § A. Entailment rules (2) (3)
+- § A. Entailment rules (2) (3) (4)
 
 Permalink
 

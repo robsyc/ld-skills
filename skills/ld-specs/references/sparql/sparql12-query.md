@@ -4,8 +4,8 @@ source: https://www.w3.org/TR/sparql12-query/
 family: sparql
 version: "1.2"
 status: W3C Working Draft
-spec_date: 2026-12-11
-fetched: 2026-12-14
+spec_date: 2026-12-20
+fetched: 2026-12-21
 ---
 
 # SPARQL 1.2 Query Language
@@ -240,7 +240,7 @@ patterns, the building blocks from which more complex SPARQL query patterns are 
 Sections 6, 7, and 8 present constructs that combine SPARQL graph patterns into larger graph
 patterns. In particular, Section 6 (§6) introduces the ability to make
 portions of a query optional; Section 7 (§7) introduces the ability to
-express the disjunction of alternative graph patterns; and Section 8 (§8) introduces patterns to test for the absense of information.
+express the disjunction of alternative graph patterns; and Section 8 (§8) introduces patterns to test for the absence of information.
 
 Section 9 (§9) adds property paths to graph pattern matching,
 giving a compact representation of queries and also the ability to match arbitrary length
@@ -249,7 +249,7 @@ paths in the graph.
 Section 10 (§10) describes the forms of assignment possible
 in SPARQL.
 
-Sections 11 (§11) introduces the mechanism to group and
+Section 11 (§11) introduces the mechanism to group and
 aggregate results, which can be incorporated as subqueries as described
 in Section 12 (§12).
 
@@ -1457,11 +1457,11 @@ the syntax and semantics conformance for the SPARQL query.
 
 *SPARQL Version Labels*
 
-| Version Label | Syntax                                                                                                                                             | Semantics                                                                                                                       |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| "1.2"         | SPARQL 1.2 query or update syntax                                                                                                                  | [SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/), [SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/) |
-| "1.2-basic"   | SPARQL 1.2 query or update syntax, without triple terms and without triple patterns that have a triple pattern in their subject or object position | [SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/), [SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/) |
-| "1.1"         | SPARQL 1.1 query or update syntax, except for use of a version directive                                                                           | [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/), [SPARQL 1.1 Update](https://www.w3.org/TR/sparql11-update/) |
+| Version Label | Syntax                                                                                                                                             | Semantics                                                                                                                                                                                                |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "1.2"         | SPARQL 1.2 query or update syntax                                                                                                                  | , [SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/) |
+| "1.2-basic"   | SPARQL 1.2 query or update syntax, without triple terms and without triple patterns that have a triple pattern in their subject or object position | , [SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/) |
+| "1.1"         | SPARQL 1.1 query or update syntax, except for use of a version directive                                                                           | [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/), [SPARQL 1.1 Update](https://www.w3.org/TR/sparql11-update/)                                                                          |
 
 If a query conforms to version "1.1", it also conforms to version "1.2-basic",
 and if a query conforms to version "1.2-basic", it also conforms to version "1.2".
@@ -2408,11 +2408,11 @@ Each of these operators uses the property path expression to try to find a conne
 between subject and object, using the path step a number of times, as restricted by the
 operator.
 
-For example, finding all the the possible types of a resource, including supertypes of
+For example, finding all the possible types of a resource, including supertypes of
 resources, can be achieved with:
 
 ```
-PREFIX  rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+PREFIX  rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX  rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?x ?type
 {
@@ -2828,8 +2828,8 @@ Subqueries are a way to embed SPARQL queries within other queries, normally to a
 results which cannot otherwise be achieved, such as limiting the number of results from some
 sub-expression within the query.
 
-Due to the bottom-up nature of SPARQL query evaluation, the subqueries are evaluated
-logically first, and the results are projected up to the outer query.
+Since SPARQL query evaluation is defined in a bottom-up manner, subqueries are evaluated
+logically first, and their results are projected up to the outer query.
 
 Note that only variables projected out of the subquery will be visible, or in scope (§18.3.1), to the outer query.
 
@@ -3714,32 +3714,32 @@ in `HAVING` or `ORDER BY` clauses).
 > ```
 > <?xml version="1.0"?>
 > <sparql xmlns="http://www.w3.org/2005/sparql-results#">
-> <head>
-> <variable name="nameX"/>
-> <variable name="nameY"/>
-> <variable name="nickY"/>
-> </head>
-> <results>
-> <result>
-> <binding name="nameX">
-> <literal>Alice</literal>
-> </binding>
-> <binding name="nameY">
-> <literal>Bob</literal>
-> </binding>
-> </result>
-> <result>
-> <binding name="nameX">
-> <literal>Alice</literal>
-> </binding>
-> <binding name="nameY">
-> <literal>Clare</literal>
-> </binding>
-> <binding name="nickY">
-> <literal>CT</literal>
-> </binding>
-> </result>
-> </results>
+>   <head>
+>     <variable name="nameX"/>
+>     <variable name="nameY"/>
+>     <variable name="nickY"/>
+>   </head>
+>   <results>
+>     <result>
+>       <binding name="nameX">
+>         <literal>Alice</literal>
+>       </binding>
+>       <binding name="nameY">
+>         <literal>Bob</literal>
+>       </binding>
+>     </result>
+>     <result>
+>       <binding name="nameX">
+>         <literal>Alice</literal>
+>       </binding>
+>       <binding name="nameY">
+>         <literal>Clare</literal>
+>       </binding>
+>       <binding name="nickY">
+>         <literal>CT</literal>
+>       </binding>
+>     </result>
+>   </results>
 > </sparql>
 > ```
 
@@ -3751,7 +3751,7 @@ SELECT expression are the same as for assignment in BIND. The expression combine
 bindings already in the query solution, or defined earlier in the SELECT clause, to produce
 a binding in the query solution.
 
-The scoping for `(expr AS v)` applies immediately. In `SELECT` expressions, the variable may be used in an expression later in the same `SELECT` clause and may not be be assigned again in the same `SELECT` clause.
+The scoping for `(expr AS v)` applies immediately. In `SELECT` expressions, the variable may be used in an expression later in the same `SELECT` clause and may not be assigned again in the same `SELECT` clause.
 
 Example:
 > **Example:**
@@ -4043,10 +4043,10 @@ not a solution exists.
 >
 > ```
 > <?xml version="1.0"?>
->                 <sparql xmlns="http://www.w3.org/2005/sparql-results#">
->                 <head></head>
->                 <boolean>true</boolean>
->                 </sparql>
+> <sparql xmlns="http://www.w3.org/2005/sparql-results#">
+>   <head></head>
+>   <boolean>true</boolean>
+> </sparql>
 > ```
 >
 > On the same data, the following returns no match because Alice's `mbox` is
@@ -6637,10 +6637,6 @@ The variable `v` must not be in-scope at the point of the `(expr AS v)` form. Th
 
 In `BIND (expr AS v)` requires that the variable `v` is not
 in-scope from the preceeding elements in the group graph pattern in which it is used.
-
-In `SELECT`, the variable `v` must not be in-scope in the graph
-pattern of the `SELECT` clause, nor used in another select expression earlier in
-the clause.
 
 #### 18.3.2 Converting Graph Patterns
 
@@ -9433,11 +9429,11 @@ TODO
 
 [RDF12-SEMANTICS]
 
-[RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/). Peter Patel-Schneider; Dörthe Arndt; Enrico Franconi. W3C. 24 September 2026. CRD. URL: <https://www.w3.org/TR/rdf12-semantics/>
+[RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/). Peter Patel-Schneider; Dörthe Arndt; Enrico Franconi. W3C. 17 December 2026. CRD. URL: <https://www.w3.org/TR/rdf12-semantics/>
 
 [RDF12-XML]
 
-[RDF 1.2 XML Syntax](https://www.w3.org/TR/rdf12-xml/). Gregg Kellogg; Jerven Bolleman. W3C. 25 October 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-xml/>
+[RDF 1.2 XML Syntax](https://www.w3.org/TR/rdf12-xml/). Gregg Kellogg; Jerven Bolleman. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-xml/>
 
 [RFC2119]
 
@@ -9503,10 +9499,6 @@ TODO
 
 [SPARQL 1.2 Protocol](https://www.w3.org/TR/sparql12-protocol/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 20 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-protocol/>
 
-[SPARQL12-Query]
-
-[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/). Olaf Hartig; Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 1 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-query/>
-
 [SPARQL12-Update]
 
 [SPARQL 1.2 Update](https://www.w3.org/TR/sparql12-update/). Ruben Taelman; Andy Seaborne; Thomas Pellissier Tanon. W3C. 25 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-update/>
@@ -9567,7 +9559,7 @@ TODO
 
 [RDF12-TURTLE]
 
-[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/). Gregg Kellogg; Andy Seaborne; Dominik Tomaszuk. W3C. 11 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-turtle/>
+[RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/). Gregg Kellogg; Andy Seaborne; Dominik Tomaszuk. W3C. 18 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/rdf12-turtle/>
 
 [SPARQL12-CONCEPTS]
 
@@ -9575,7 +9567,7 @@ TODO
 
 [SPARQL12-ENTAILMENT]
 
-[SPARQL 1.2 Entailment Regimes](https://www.w3.org/TR/sparql12-entailment/). Peter Patel-Schneider. W3C. 9 April 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-entailment/>
+[SPARQL 1.2 Entailment Regimes](https://www.w3.org/TR/sparql12-entailment/). Peter Patel-Schneider. W3C. 17 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-entailment/>
 
 [SPARQL12-FEDERATED-QUERY]
 
@@ -9595,11 +9587,11 @@ TODO
 
 [SPARQL12-RESULTS-JSON]
 
-[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 9 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
+[SPARQL 1.2 Query Results JSON Format](https://www.w3.org/TR/sparql12-results-json/). Andy Seaborne; Ruben Taelman; Gregory Williams; Thomas Pellissier Tanon. W3C. 17 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-json/>
 
 [SPARQL12-RESULTS-XML]
 
-[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 19 November 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
+[SPARQL 1.2 Query Results XML Format](https://www.w3.org/TR/sparql12-results-xml/). Ruben Taelman; Dominik Tomaszuk; Thomas Pellissier Tanon. W3C. 10 December 2026. W3C Working Draft. URL: <https://www.w3.org/TR/sparql12-results-xml/>
 
 [SPARQL12-SERVICE-DESCRIPTION]
 
